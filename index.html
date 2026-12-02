@@ -32138,7 +32138,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   #writeStatusQueryPage .wc-table th:nth-child(1) { width:320px; }
   #writeStatusQueryPage .wc-table th:nth-child(2) { width:220px; }
   #writeStatusQueryPage .wc-table th:nth-child(3) { width:260px; }
-  #writeStatusQueryPage .wc-table th:nth-child(4) { width:140px; }
+  #writeStatusQueryPage .wc-table th:nth-child(4) { width:260px; }
+  #writeStatusQueryPage .wc-table th:nth-child(5) { width:140px; }
   #writeStatusQueryPage .wc-table td { font-variant-numeric:tabular-nums; white-space:nowrap; }
   #writeStatusQueryPage :is(button,input,textarea):focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
   #writeStatusQueryPage ::selection { background:var(--blue-soft); color:var(--ink); }
@@ -32156,16 +32157,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   const entry=document.createElement('button');entry.type='button';entry.id='writeStatusQuerySubItem';entry.className='sub-item';entry.dataset.page=PAGE;entry.textContent='写卡状态查询';document.getElementById('esimWriteApplySubItem').after(entry);
   entry.addEventListener('click',()=>switchBusinessPage(PAGE));
   const state={text:'',error:'',rows:null,queriedAt:'',busy:false,page:1,pageSize:20};let queryToken=0;
-  const columns=[{key:'eid',label:'EID'},{key:'sn',label:'SN'},{key:'originalIccid',label:'原始ICCID'},{key:'writeStatus',label:'写卡状态',render:(value,row)=>E(row.result==='未找到记录'?'未找到记录':value)}];
+  const columns=[{key:'eid',label:'EID'},{key:'sn',label:'SN'},{key:'originalIccid',label:'原始ICCID'},{key:'iccid',label:'写卡后ICCID'},{key:'writeStatus',label:'写卡状态',render:(value,row)=>E(row.result==='未找到记录'?'未找到记录':value)}];
   const fmt=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());
   function parse(text){
     const tokens=String(text??'').split(/\r\n|\n|\r/).map(value=>value.trim()).filter(Boolean);
-    if(!tokens.length)throw Error('请输入 EID、SN 或 ICCID。');
+    if(!tokens.length)throw Error('请输入 EID、SN、原始ICCID或写卡后ICCID。');
     if(tokens.length>100)throw Error('单次最多支持100个号码，当前输入'+tokens.length+'个，请减少后重试。');
     if(tokens.some(value=>/[\s,，;；]/.test(value)))throw Error('请每行输入一个号码，多个号码用换行分隔。');
     const valid=value=>/^[A-Za-z0-9_-]{1,64}$/.test(value);
     const invalid=tokens.filter(value=>!valid(value));
-    if(invalid.length)throw Error('存在'+invalid.length+'个格式错误的号码：'+invalid.slice(0,3).join('、')+'。请检查 EID、SN 或 ICCID 是否完整，号码仅支持字母、数字、下划线或短横线，长度不超过64位。');
+    if(invalid.length)throw Error('存在'+invalid.length+'个格式错误的号码：'+invalid.slice(0,3).join('、')+'。请检查 EID、SN、原始ICCID或写卡后ICCID是否完整，号码仅支持字母、数字、下划线或短横线，长度不超过64位。');
     return [...new Set(tokens)];
   }
   function lookup(text){
@@ -32177,11 +32178,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   }
   function render(){
     root.innerHTML=`<form class="panel wsq-form" aria-label="写卡状态查询条件" novalidate><div class="wsq-fields">
-      <label class="wsq-label" for="wsq-number">查询号码</label><div><textarea class="control" id="wsq-number" placeholder="请输入 EID、SN 或 ICCID，多个号码用换行分隔，每行一个。单次最多100个号码，重复号码自动去重。" spellcheck="false" maxlength="20000" aria-invalid="${Boolean(state.error)}" ${state.error?'aria-describedby="wsq-error"':''}>${E(state.text)}</textarea><p class="wsq-error" id="wsq-error" role="alert" ${state.error?'':'hidden'}>${E(state.error)}</p></div>
+      <label class="wsq-label" for="wsq-number">查询号码</label><div><textarea class="control" id="wsq-number" placeholder="请输入 EID、SN、原始ICCID或写卡后ICCID，多个号码用换行分隔，每行一个。单次最多100个号码，重复号码自动去重。" spellcheck="false" maxlength="20000" aria-invalid="${Boolean(state.error)}" ${state.error?'aria-describedby="wsq-error"':''}>${E(state.text)}</textarea><p class="wsq-error" id="wsq-error" role="alert" ${state.error?'':'hidden'}>${E(state.error)}</p></div>
       <span></span><div class="wsq-buttons"><button class="btn" type="submit" ${state.busy?'disabled':''}>${state.busy?'查询中…':'查询'}</button><button class="btn secondary" type="button" data-wsq="reset">重置</button></div>
       </div></form>
       <div class="wsq-result"><div><h2>查询结果</h2><p>${state.rows?'共 '+state.rows.length+' 条，查询成功 '+state.rows.filter(r=>r.result==='查询成功').length+' 条，未找到 '+state.rows.filter(r=>r.result==='未找到记录').length+' 条 · '+E(state.queriedAt):'输入号码后点击查询，查看写卡状态。'}</p></div></div>
-      ${state.rows?C.grid(state.rows,columns,state,940):'<section class="panel wsq-empty" role="status">请输入查询号码</section>'}`;
+      ${state.rows?C.grid(state.rows,columns,state,1200):'<section class="panel wsq-empty" role="status">请输入查询号码</section>'}`;
     C.bindPager(root,state,render);
   }
   root.addEventListener('input',e=>{if(e.target.id==='wsq-number')state.text=e.target.value;});
@@ -32193,7 +32194,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   });
   root.addEventListener('click',e=>{const action=e.target.closest('[data-wsq]')?.dataset.wsq;if(action==='reset'){queryToken++;Object.assign(state,{text:'',error:'',rows:null,busy:false,queriedAt:'',page:1});render();root.querySelector('#wsq-number').focus();}});
   const previousSwitch=switchBusinessPage;switchBusinessPage=function(id){previousSwitch(id);entry.classList.toggle('active',id===PAGE);if(id===PAGE){document.querySelectorAll('.nav-item.active,.sub-item.active').forEach(el=>{if(el!==entry)el.classList.remove('active');});document.getElementById('esimNavItem').classList.add('active');entry.setAttribute('aria-current','page');setEsimMenuExpanded(true);document.getElementById('pageContent').classList.add('wc-mode');render();}else entry.removeAttribute('aria-current');};
-  const previousDocs=renderPageDocumentation;renderPageDocumentation=function(){previousDocs();if(activeCrumbPage!==PAGE)return;document.getElementById('pageDocTitle').textContent='写卡状态查询';document.getElementById('pageDocBody').innerHTML='<section class="page-doc-section"><h3>使用说明</h3><p>供售后工厂查询空写卡状态。直接输入EID、SN或ICCID，系统自动匹配，支持混合输入多个完整号码进行精确查询，单次最多100个，多个号码仅用换行分隔，每行一个，重复号码自动去重；ICCID支持原始码号和已写入码号。</p><h3>查询结果</h3><p>按顺序展示EID、SN、原始ICCID、写卡状态四个字段。未找到记录表示未匹配到芯片，不代表待写卡；查询成功与芯片写卡成功是不同状态。</p><h3>原型说明</h3><p>查询使用平台现有芯片、SN示例数据，尚未连接真实查询接口及账号权限服务。</p></section>';};
+  const previousDocs=renderPageDocumentation;renderPageDocumentation=function(){previousDocs();if(activeCrumbPage!==PAGE)return;document.getElementById('pageDocTitle').textContent='写卡状态查询';document.getElementById('pageDocBody').innerHTML='<section class="page-doc-section"><h3>使用说明</h3><p>供售后工厂查询空写卡状态。直接输入EID、SN、原始ICCID或写卡后ICCID，系统自动匹配，支持混合输入多个完整号码进行精确查询，单次最多100个，多个号码仅用换行分隔，每行一个，重复号码自动去重；ICCID支持原始ICCID和写卡后ICCID精确查询。</p><h3>查询结果</h3><p>按顺序展示EID、SN、原始ICCID、写卡后ICCID、写卡状态五个字段。未找到记录表示未匹配到芯片，不代表待写卡；查询成功与芯片写卡成功是不同状态。</p><h3>原型说明</h3><p>查询使用平台现有芯片、SN示例数据，尚未连接真实查询接口及账号权限服务。</p></section>';};
   window.WatchWriteStatus={parse,lookup,open(){switchBusinessPage(PAGE);}};
 })(window.WatchCenters);
 </script>
