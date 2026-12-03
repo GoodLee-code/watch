@@ -13026,6 +13026,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         chipSupplier: "中移物联",
         merchant: "华东物联商户",
         agent: "华东物联商户",
+        afterSalesWriteStatus: "已售后写卡",
         writeStatus: "写卡成功",
         originalDataService: false,
         originalDataServiceTime: "",
@@ -23597,14 +23598,17 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       input.style.position = "fixed";
       input.style.left = "-9999px";
       document.body.appendChild(input);
+      const active = document.activeElement;
       input.select();
       try {
-        document.execCommand("copy");
-        showToast(`${label}已复制`, "success");
+        if (document.execCommand("copy")) showToast(`${label}已复制`, "success");
+        else showToast("复制失败，请手动复制", "error");
       } catch (error) {
         showToast("复制失败，请手动复制", "error");
+      } finally {
+        input.remove();
+        active?.focus({ preventScroll: true });
       }
-      input.remove();
     }
 
     function copyText(text, label) {
@@ -23729,7 +23733,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           showToast(`原始卡数据服务已${row.originalDataService ? "开启" : "关闭"}`, "success");
         });
       });
-      body.querySelectorAll(".copy-eid-btn").forEach((button) => {
+      body.querySelectorAll(".copy-eid-btn[data-copy-eid]").forEach((button) => {
         button.addEventListener("click", (event) => {
           event.stopPropagation();
           copyEid(button.dataset.copyEid);
@@ -30551,9 +30555,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       internal.values.dateStart=state.dateStart||'';internal.values.dateEnd=state.dateEnd||'';
       host.classList.add('field','writable-date-range');
       const hadFocus=host.contains(document.activeElement);
-      const dateLabel=prefix.includes('Rule')?'最近触发时间':'触发时间';const outsideLabel=host.closest('.wc-field'),inQuery=Boolean(host.closest('.query-panel'));host.classList.toggle('wc-range-labelled',!outsideLabel&&!inQuery);
-      host.innerHTML=(!outsideLabel&&!inQuery?`<label class="wc-query-date-label" for="${prefix}DateRangeTrigger">${dateLabel}</label>`:'')+renderDateRangeField({idPrefix:prefix,label:inQuery?dateLabel:'',isOpen:internal.dateRangeOpen,start:state.dateStart||'',end:state.dateEnd||'',draftStart:internal.draftStart||'',draftEnd:internal.draftEnd||'',error:internal.dateRangeError||'',viewMonth:internal.dateRangeViewMonth||''});
-      host.querySelector('.date-range-trigger')?.setAttribute('aria-label',prefix.includes('Rule')?'最近触发时间范围':'触发时间范围');
+      const customLabel=host.dataset.wcRangeLabel;
+      const dateLabel=customLabel||(prefix.includes('Rule')?'最近触发时间':'触发时间');const outsideLabel=host.closest('.wc-field'),inQuery=Boolean(host.closest('.query-panel'));host.classList.toggle('wc-range-labelled',!outsideLabel&&!inQuery);
+      host.innerHTML=(!outsideLabel&&!inQuery?`<label class="wc-query-date-label" for="${prefix}DateRangeTrigger">${C.esc(dateLabel)}</label>`:'')+renderDateRangeField({idPrefix:prefix,label:inQuery?C.esc(dateLabel):'',isOpen:internal.dateRangeOpen,start:state.dateStart||'',end:state.dateEnd||'',draftStart:internal.draftStart||'',draftEnd:internal.draftEnd||'',error:internal.dateRangeError||'',viewMonth:internal.dateRangeViewMonth||''});
+      host.querySelector('.date-range-trigger')?.setAttribute('aria-label',dateLabel+(customLabel?'日期范围':'范围'));
       const syncDraw=()=>{state.dateStart=internal.values.dateStart||'';state.dateEnd=internal.values.dateEnd||'';draw();};
       bindDateRangeField({idPrefix:prefix,label:'查询',state:internal,filterWrap:host,render:syncDraw,valueStartKey:'dateStart',valueEndKey:'dateEnd',draftStartKey:'draftStart',draftEndKey:'draftEnd',allowSameDay:true,maxDays:null,onBeforeOpen:()=>{C.closeQuerySelects?.();ranges.forEach((other,key)=>{if(key!==prefix)other.close();});}});
       const menu=host.querySelector('.date-range-menu.open'),trigger=host.querySelector('.date-range-trigger');
@@ -32125,39 +32130,90 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 </script>
 <style id="write-status-query-style">
-  #writeStatusQueryPage .wsq-form { padding:20px; }
-  #writeStatusQueryPage .wsq-fields { display:grid; grid-template-columns:140px minmax(0,1fr); gap:18px 24px; max-width:980px; }
-  #writeStatusQueryPage .wsq-label { padding-top:8px; font-weight:500; }
-  #writeStatusQueryPage #wsq-number { display:block; width:100%; height:118px; padding:10px 12px; resize:vertical; line-height:1.7; caret-color:var(--blue); }
-  #writeStatusQueryPage .wsq-help { margin:7px 0 0; color:var(--muted); line-height:1.8; }
-  #writeStatusQueryPage .wsq-error { margin:10px 0 0; color:var(--red); line-height:1.7; }
-  #writeStatusQueryPage .wsq-buttons { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
-  #writeStatusQueryPage .wsq-result { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin:20px 0 12px; }
-  #writeStatusQueryPage .wsq-result h2 { font-size:14px; margin:0; }
-  #writeStatusQueryPage .wsq-result p { margin:6px 0 0; color:var(--muted); }
-  #writeStatusQueryPage .wc-table th:nth-child(1) { width:320px; }
-  #writeStatusQueryPage .wc-table th:nth-child(2) { width:220px; }
-  #writeStatusQueryPage .wc-table th:nth-child(3) { width:260px; }
-  #writeStatusQueryPage .wc-table th:nth-child(4) { width:260px; }
-  #writeStatusQueryPage .wc-table th:nth-child(5) { width:140px; }
-  #writeStatusQueryPage .wc-table td { font-variant-numeric:tabular-nums; white-space:nowrap; }
-  #writeStatusQueryPage :is(button,input,textarea):focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
-  #writeStatusQueryPage ::selection { background:var(--blue-soft); color:var(--ink); }
-  #writeStatusQueryPage .table-scroll { scrollbar-color:var(--muted) var(--panel); }
-  #writeStatusQueryPage .wsq-empty { padding:42px 16px; text-align:center; color:var(--muted); }
-  #writeStatusQueryPage [hidden] { display:none!important; }
-  @media(max-width:720px) { #writeStatusQueryPage .wsq-fields { grid-template-columns:minmax(0,1fr); gap:8px; } #writeStatusQueryPage .wsq-label { margin-top:8px; } }
+  #writeStatusQueryPage .query-panel { flex:0 0 auto; }
+  #writeStatusQueryPage [data-wsq-advanced][hidden] { display:none; }
+  @media (max-width:720px) {
+    #writeStatusQueryPage [data-wsq-filter] .date-range-body { flex-direction:column; min-height:0; }
+    #writeStatusQueryPage [data-wsq-filter] .date-range-shortcuts { display:grid; flex:0 0 auto; grid-template-columns:repeat(3,minmax(0,1fr)); padding:8px; border-right:0; border-bottom:1px solid var(--line-soft); }
+    #writeStatusQueryPage [data-wsq-filter] .date-range-calendar-wrap { grid-template-columns:minmax(0,1fr); }
+    #writeStatusQueryPage [data-wsq-filter] .date-range-calendar + .date-range-calendar { border-left:0; border-top:1px solid var(--line-soft); }
+  }
+  #writeStatusQueryPage .wsq-message { margin:6px 0 0; color:var(--muted); font-size:12px; line-height:1.8; }
+  #writeStatusQueryPage .wsq-result-card { margin-top:12px; padding:12px 16px; box-shadow:none; }
+  #writeStatusQueryPage .wsq-result-card h3 { margin-bottom:8px; }
+  #writeStatusQueryPage .wsq-result-card [data-result="成功"] { color:var(--green); font-weight:600; }
+  #writeStatusQueryPage .wsq-result-card [data-result="失败"] { color:var(--red); font-weight:600; }
+  @media (max-width:720px) {
+    #writeStatusQueryPage .wsq-result-card .chip-info-grid { grid-template-columns:minmax(0,1fr); }
+  }
+  #writeStatusQueryPage .wsq-result-title { margin:0; font-size:14px; font-weight:600; }
+  #writeStatusQueryPage .batch-actions + .wc-table-panel > .table-scroll { margin-top:0!important; }
+  :is(#writeStatusQueryPage, [data-wsq-draft], [data-wsq-history-list]) .wc-table { table-layout:auto; }
+  :is(#writeStatusQueryPage, [data-wsq-draft], [data-wsq-history-list]) .wc-table :is(th,td) {
+    white-space:nowrap;
+    overflow-wrap:normal;
+    font-variant-numeric:tabular-nums;
+  }
+  #writeStatusQueryPage .wsq-batch-actions { display:inline-flex; align-items:center; gap:12px; white-space:nowrap; }
+  #writeStatusQueryPage .wsq-batch-actions .link-text { margin:0; }
+  #writeStatusQueryPage .wsq-batch-actions button:disabled { color:var(--muted); cursor:not-allowed; text-decoration:none; }
+  .wc-modal [data-wsq-draft] .table-panel { min-height:0; }
+  .wc-modal [data-wsq-history-list] .table-panel { min-height:0; }
 </style>
 <script id="write-status-query-script">
 (function(C){
   'use strict';
   const PAGE='writeStatusQueryPage',E=C.esc;
-  const root=document.createElement('section');root.id=PAGE;root.className='page-view wc-page';root.setAttribute('aria-label','写卡状态查询');document.getElementById('pageContent').appendChild(root);
-  pageLabelMap[PAGE]='写卡状态查询';
-  const entry=document.createElement('button');entry.type='button';entry.id='writeStatusQuerySubItem';entry.className='sub-item';entry.dataset.page=PAGE;entry.textContent='写卡状态查询';document.getElementById('esimWriteApplySubItem').after(entry);
+  const root=document.createElement('section');root.id=PAGE;root.className='page-view';root.setAttribute('aria-label','芯片返厂售后');document.getElementById('pageContent').appendChild(root);
+  pageLabelMap[PAGE]='芯片返厂售后';
+  const entry=document.createElement('button');entry.type='button';entry.id='writeStatusQuerySubItem';entry.className='sub-item';entry.dataset.page=PAGE;entry.textContent='芯片返厂售后';document.getElementById('esimWriteApplySubItem').after(entry);
   entry.addEventListener('click',()=>switchBusinessPage(PAGE));
-  const state={text:'',error:'',rows:null,queriedAt:'',busy:false,page:1,pageSize:20};let queryToken=0;
-  const columns=[{key:'eid',label:'EID'},{key:'sn',label:'SN'},{key:'originalIccid',label:'原始ICCID'},{key:'iccid',label:'写卡后ICCID'},{key:'writeStatus',label:'写卡状态',render:(value,row)=>E(row.result==='未找到记录'?'未找到记录':value)}];
+
+  const STORAGE='watch-chip-return-applications';
+  const demoBatches=[
+    ['RMA-DEMO-006','2026-12-02 15:40:12','演示操作员A','演示商户A',['',''],'部分返厂成功','2026-12-02 16:04:00'],
+    ['RMA-DEMO-005','2026-12-02 15:30:26','演示操作员B','演示商户B',[''],'返厂失败','2026-12-02 15:56:00'],
+    ['RMA-DEMO-004','2026-12-02 15:12:08','演示操作员C','演示商户C',['',''],'返厂成功','2026-12-02 15:43:00'],
+    ['RMA-DEMO-003','2026-12-02 14:35:18','演示操作员A','演示商户A',['','']],
+    ['RMA-DEMO-002','2026-12-02 11:20:45','演示操作员B','演示商户B',['','芯片已完成生产商售后','']],
+    ['RMA-DEMO-001','2026-12-01 16:08:23','演示操作员C','演示商户C',['芯片资料校验失败']]
+  ];
+  const demoReturnFailureReasons={
+    'RMA-DEMO-006':'厂商检测未通过',
+    'RMA-DEMO-005':'厂商拒收，芯片与返厂清单不符'
+  };
+  const demoApplications=demoBatches.map(([id,createdAt,submitter,submitMerchant,reasons,returnStatus,returnedAt])=>{
+    const rows=reasons.map((failureReason,index)=>{
+      const suffix=id.slice(-3)+String(index+1).padStart(2,'0');
+      return {
+        eid:'000000000000000000000000000'+suffix,
+        sn:'DEMO-SN-'+suffix,
+        originalIccid:'00000000000000'+suffix,
+        iccid:'00000000000001'+suffix,
+        submitStatus:failureReason?'失败':'成功',
+        failureReason
+      };
+    });
+    return {id,createdAt,submitter,submitMerchant,rows,returnStatus,returnedAt,returnedBy:returnedAt?submitter:undefined};
+  });
+  function readApplications(fallback=demoApplications){
+    try{
+      const saved=JSON.parse(localStorage.getItem(STORAGE)||'[]');
+      if(Array.isArray(saved)){
+        const ids=new Set(saved.map(batch=>batch.id));
+        return [...saved,...demoApplications.filter(batch=>!ids.has(batch.id))];
+      }
+    }catch{}
+    return fallback;
+  }
+  let applications=readApplications();
+  const state={view:'scan',rows:[],scanResult:null,message:'',page:1,pageSize:20,applicationId:'',returnedOnly:false,filters:{records:{},details:{}},collapsed:{records:false,details:false}};
+  const columns=[
+    {key:'writeStatus',label:'写卡状态'}, {key:'eid',label:'EID'}, {key:'sn',label:'SN'},
+    {key:'originalIccid',label:'原始ICCID'}, {key:'iccid',label:'写卡后ICCID'},
+    {key:'remove',label:'操作',render:(_,row)=>`<button class="danger-link" type="button"
+      data-wsq-remove="${E(row.eid)}" aria-label="移除芯片 ${E(row.eid)}">移除</button>`}
+  ];
   const fmt=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());
   function parse(text){
     const tokens=String(text??'').split(/\r\n|\n|\r/).map(value=>value.trim()).filter(Boolean);
@@ -32169,36 +32225,659 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     if(invalid.length)throw Error('存在'+invalid.length+'个格式错误的号码：'+invalid.slice(0,3).join('、')+'。请检查 EID、SN、原始ICCID或写卡后ICCID是否完整，号码仅支持字母、数字、下划线或短横线，长度不超过64位。');
     return [...new Set(tokens)];
   }
+  function emptyScanResult(input){
+    return {
+      input,result:'未找到记录',sn:'—',eid:'—',originalIccid:'—',iccid:'—',writeStatus:'—',
+      updatedAt:'—',afterSalesWriteStatus:'—',entryResult:'失败'
+    };
+  }
   function lookup(text){
     return parse(text).map(input=>{
       const chip=chipRows.find(c=>c.eid===input||c.originalIccid===input||c.writtenIccid===input||chipSnRows.some(s=>s.eid===c.eid&&s.deviceSn===input));
-      if(!chip)return {input,result:'未找到记录',sn:'—',eid:'—',originalIccid:'—',iccid:'—',writeStatus:'—',updatedAt:'—'};
-      return {input,result:'查询成功',sn:chipSnRows.find(s=>s.eid===chip.eid)?.deviceSn||'—',eid:chip.eid,originalIccid:chip.originalIccid||'—',iccid:chip.writtenIccid==='-'?'—':chip.writtenIccid||'—',writeStatus:chip.writeStatus||'—',updatedAt:chip.updatedAt||'—'};
+      if(!chip)return emptyScanResult(input);
+      const writtenForAfterSales=chip.afterSalesWriteStatus==='已售后写卡';
+      return {
+        input,result:'查询成功',
+        sn:chipSnRows.find(s=>s.eid===chip.eid)?.deviceSn||'—',
+        eid:chip.eid,originalIccid:chip.originalIccid||'—',iccid:chip.writtenIccid==='-'?'—':chip.writtenIccid||'—',
+        writeStatus:chip.writeStatus||'—',updatedAt:chip.updatedAt||'—',
+        afterSalesStatus:chip.afterSalesStatus==='已售后'?'已售后':'未售后',
+        afterSalesWriteStatus:writtenForAfterSales?'已售后写卡':'未售后写卡',
+        entryResult:writtenForAfterSales?'成功':'失败'
+      };
+    });
+  }
+  function renderScanResult(row){
+    if(!row)return '';
+    const fields=[
+      ['EID',row.eid], ['SN',row.sn], ['原始ICCID',row.originalIccid],
+      ['写卡后ICCID',row.iccid], ['售后写卡状态',row.afterSalesWriteStatus], ['录入结果',row.entryResult]
+    ];
+    return `<section class="panel chip-info-section wsq-result-card" aria-labelledby="wsq-scan-result-title">
+      <h3 id="wsq-scan-result-title">本次查询结果</h3>
+      <dl class="sim-detail-grid chip-info-grid">
+        ${fields.map(([label,value])=>`<div class="chip-info-item">
+          <dt>${label}</dt><dd${label==='录入结果'?` data-result="${E(value)}"`:''}>${E(value)}</dd>
+        </div>`).join('')}
+      </dl>
+    </section>`;
+  }
+
+  const submissionColumns=[
+    {key:'createdAt',label:'提交时间'}, {key:'submitter',label:'提交人'}, {key:'submitMerchant',label:'提交商户'}
+  ];
+  const batchColumn={key:'id',label:'批次号'};
+  const clearMerchantColumn={
+    key:'clearMerchantInfo',label:'是否清除商户信息',
+    render:value=>value===true?'是':value===false?'否':'—'
+  };
+  const applicationColumns=[
+    batchColumn,
+    {key:'totalCount',label:'返厂申请芯片总数量',render:(value,row)=>`<button class="link-text" type="button" data-application="${E(row.id)}" aria-label="查看批次 ${E(row.id)} 的 ${value} 条明细">${value}</button>`},
+    {key:'successCount',label:'返厂申请芯片成功数量'}, {key:'failureCount',label:'返厂申请芯片失败数量'},
+    ...submissionColumns,
+    {key:'returnStatus',label:'返厂状态'},
+    {key:'returnTotal',label:'返厂芯片总数量',render:(value,row)=>`<button class="link-text" type="button" data-application="${E(row.id)}" data-returned-only aria-label="查看批次 ${E(row.id)} 的 ${value} 条返厂芯片明细">${value}</button>`},
+    {key:'returnSuccess',label:'返厂成功芯片数量'}, {key:'returnFailure',label:'返厂失败芯片数量'},
+    clearMerchantColumn,
+    {key:'returnedBy',label:'返厂人'}, {key:'returnedAt',label:'返厂时间'},
+    {key:'returnAction',label:'操作',render:(_,row)=>`<div class="wsq-batch-actions">
+      <button class="link-text" type="button" data-edit-batch="${E(row.id)}" aria-label="编辑批次 ${E(row.id)} 的明细" ${canEdit(row)?'':'disabled'}>编辑明细</button>
+      <button class="link-text" type="button" data-return-batch="${E(row.id)}" aria-label="返厂批次 ${E(row.id)}" ${canReturn(row)?'':'disabled'}>返厂</button>
+    </div>`}
+  ];
+  const detailColumns=[
+    batchColumn, {key:'eid',label:'EID'}, {key:'sn',label:'SN'},
+    {key:'originalIccid',label:'原始ICCID'}, {key:'iccid',label:'写卡后ICCID'},
+    {key:'submitStatus',label:'提交状态'}, {key:'failureReason',label:'提交失败原因'},
+    ...submissionColumns,
+    {key:'chipReturnStatus',label:'返厂状态'}, {key:'returnFailureReason',label:'返厂失败原因'},
+    {key:'vendorAfterSalesStatus',label:'厂商是否售后'},
+    clearMerchantColumn, {key:'returnedBy',label:'返厂人'}, {key:'returnedAt',label:'返厂时间'}
+  ];
+  const returnOptions=['待处理','返厂中','返厂成功','返厂失败','部分返厂成功'];
+  const filterOptions={
+    returnStatus:returnOptions,
+    chipReturnStatus:[...returnOptions.filter(status=>status!=='部分返厂成功'),'待确认'],
+    submitStatus:['成功','失败'],
+    vendorAfterSalesStatus:['已售后','未售后'],
+    clearMerchantInfo:['是','否']
+  };
+  const dateFilters={createdAt:'提交',returnedAt:'返厂'};
+  let dateDrafts={};
+  const countFilters=new Set(['totalCount','successCount','failureCount','returnTotal','returnSuccess','returnFailure']);
+  function filterForm(fields,filters,collapsed){
+    const controls=fields.filter(field=>field.key!=='returnAction').map(({key,label},index)=>{
+      const advanced=index>=4?` data-wsq-advanced${collapsed?' hidden':''}`:'';
+      if(dateFilters[key])return `<div class="field writable-date-range"${advanced} data-wsq-range="${key}" data-wc-range-label="${dateFilters[key]}"></div>`;
+      const value=filters[key]||'';
+      const options=filterOptions[key];
+      const attrs=`class="control" id="wsq-filter-${key}" name="${key}" aria-label="${E(label)}"`;
+      if(options)return `<div class="field"${advanced}><select ${attrs}>
+        <option value="">${E(label)}（全部）</option>
+        ${options.map(option=>`<option value="${E(option)}" ${value===option?'selected':''}>${E(option)}</option>`).join('')}
+      </select></div>`;
+      return `<div class="field"${advanced}><input ${attrs} type="text" ${countFilters.has(key)?'inputmode="numeric" pattern="[0-9]+"':''}
+        placeholder="${E(label)}" value="${E(value)}"></div>`;
+    });
+    return `<form class="panel query-panel" data-wsq-filter aria-label="查询条件">
+      <div class="filter-wrap" id="wsq-filter-fields">${controls.join('')}
+        <div class="form-actions"><button class="btn search-btn" type="submit">搜索</button>
+          <button class="btn secondary" type="button" data-wsq-reset>重置</button>
+          <button class="text-toggle-btn${collapsed?'':' expanded'}" type="button" data-wsq-toggle
+            aria-controls="wsq-filter-fields" aria-expanded="${!collapsed}">${collapsed?'展开':'收起'}</button></div>
+      </div></form>`;
+  }
+  function setFiltersCollapsed(form,collapsed){
+    state.collapsed[state.view]=collapsed;
+    form.querySelectorAll('[data-wsq-advanced]').forEach(field=>{field.hidden=collapsed;});
+    const toggle=form.querySelector('[data-wsq-toggle]');
+    toggle.classList.toggle('expanded',!collapsed);
+    toggle.setAttribute('aria-expanded',String(!collapsed));
+    toggle.textContent=collapsed?'展开':'收起';
+  }
+  function matchesFilters(row,filters){
+    return Object.entries(filters).every(([key,value])=>{
+      const field=row[key];
+      if(dateFilters[key])return C.inRange(field,value);
+      if(countFilters.has(key))return field===Number(value);
+      if(key==='clearMerchantInfo')return clearMerchantColumn.render(field)===value;
+      if(filterOptions[key])return field===value;
+      return String(field??'').toLowerCase().includes(value.toLowerCase());
+    });
+  }
+  const submissionStatus=row=>row.submitStatus||'成功';
+  const returnStatus=batch=>batch.returnStatus||'待处理';
+  function chipReturnStatus(batch,row,index){
+    if(submissionStatus(row)!=='成功')return '';
+    if(row.chipReturnStatus)return row.chipReturnStatus;
+    const status=returnStatus(batch);
+    if(status==='待处理')return '';
+    if(status!=='部分返厂成功')return status;
+    if(batch.id==='RMA-DEMO-006')return index===0?'返厂成功':'返厂失败';
+    return '待确认';
+  }
+  function canEdit(batch){
+    return Boolean(batch)&&returnStatus(batch)==='待处理';
+  }
+  function canReturn(batch){
+    return canEdit(batch)&&batch.rows.some(row=>submissionStatus(row)==='成功');
+  }
+  function canApply(row){
+    return row.entryResult==='成功'&&row.afterSalesStatus==='未售后';
+  }
+  function renderAfterBatchChange(){
+    const scrollLeft=root.querySelector('.table-scroll')?.scrollLeft||0;
+    render();
+    const table=root.querySelector('.table-scroll');
+    if(table)table.scrollLeft=scrollLeft;
+  }
+  function openBatchEditor(batchId){
+    const batch=readApplications(applications).find(item=>item.id===batchId);
+    if(!canEdit(batch))return C.toast('只有待处理批次可以编辑明细。','error');
+
+    const originalRows=new Map(batch.rows.map(row=>[row.eid,row]));
+    const draft=new Map(originalRows);
+    const pager={page:1,pageSize:10};
+    const draftColumns=[
+      {key:'eid',label:'EID'}, {key:'sn',label:'SN'}, {key:'originalIccid',label:'原始ICCID'},
+      {key:'iccid',label:'写卡后ICCID'}, {key:'submitStatus',label:'提交状态',render:(_,row)=>E(submissionStatus(row))},
+      {key:'remove',label:'操作',render:(_,row)=>`<button class="danger-link" type="button" data-wsq-draft-remove="${E(row.eid)}" aria-label="移除芯片 ${E(row.eid)}">移除</button>`}
+    ];
+    const modal=C.modal({
+      title:'编辑批次明细',
+      width:1080,
+      saveText:'保存',
+      html:`<p class="wc-note">批次号 ${E(batchId)}</p>
+        <div class="wc-threshold-row">
+          <input class="control" name="queryNumber" autocomplete="off" spellcheck="false" aria-label="查询号码" aria-describedby="wsq-edit-query-help" placeholder="扫码或手动输入号码">
+          <button class="btn secondary" type="button" data-wsq-draft-add>添加</button>
+        </div>
+        <p class="wc-note" id="wsq-edit-query-help">支持 EID、SN、原始ICCID、写卡后ICCID。扫码或输入后按回车，也可点击添加。</p>
+        <p class="wc-note" role="status" data-wsq-draft-message></p>
+        <div data-wsq-draft></div>`,
+      onSave(form,dialog){
+        if(input.value.trim())return dialog.error('请先添加输入框中的号码，或清空输入后再保存。','queryNumber');
+        if(!draft.size)return dialog.error('批次至少保留一条芯片明细。');
+        const current=readApplications(applications);
+        const latest=current.find(item=>item.id===batchId);
+        if(!canEdit(latest))return dialog.error('该批次已进入返厂流程，请关闭弹窗查看最新状态。');
+        if(JSON.stringify(latest.rows)!==JSON.stringify(batch.rows))return dialog.error('该批次明细已更新，请关闭弹窗后重新编辑。');
+
+        const added=Array.from(draft.keys()).filter(eid=>!originalRows.has(eid));
+        const removed=Array.from(originalRows.keys()).filter(eid=>!draft.has(eid));
+        if(!added.length&&!removed.length){
+          dialog.close();
+          return;
+        }
+        const change={operator:currentOperatorName(),time:fmt(),added,removed};
+        const next=current.map(item=>item===latest
+          ?{...item,rows:Array.from(draft.values()),editHistory:[...(item.editHistory||[]),change]}
+          :item);
+        try{localStorage.setItem(STORAGE,JSON.stringify(next));}
+        catch{return dialog.error('无法保存批次明细，请检查浏览器存储后重试。');}
+        applications=next;
+        renderAfterBatchChange();
+        dialog.close();
+        requestAnimationFrame(()=>root.querySelector('[data-edit-batch="'+CSS.escape(batchId)+'"]')?.focus({preventScroll:true}));
+        C.toast('批次明细已保存。','success');
+      }
+    });
+    const input=modal.el.querySelector('input[name="queryNumber"]');
+    const editorError=modal.el.querySelector('.wc-modal-error');
+    input.closest('.wc-threshold-row').after(editorError);
+    const list=modal.el.querySelector('[data-wsq-draft]');
+    const message=modal.el.querySelector('[data-wsq-draft-message]');
+    function drawDraft(){
+      list.innerHTML=C.grid(Array.from(draft.values()),draftColumns,pager,0);
+      C.bindPager(list,pager,drawDraft);
+    }
+    function addChip(){
+      const value=input.value.trim();
+      if(!value)return modal.error('请输入或扫描号码。','queryNumber');
+      let row;
+      try{[row]=lookup(value);}
+      catch(error){return modal.error(error.message,'queryNumber');}
+      if(row.result!=='查询成功')return modal.error('未找到该号码对应的芯片。','queryNumber');
+      if(draft.has(row.eid))return modal.error('该芯片已在当前批次中。','queryNumber');
+      if(row.entryResult!=='成功')return modal.error('该芯片未售后写卡，暂时无法添加。','queryNumber');
+      if(row.afterSalesStatus!=='未售后')return modal.error('该芯片已完成厂商售后，暂时无法添加。','queryNumber');
+      draft.set(row.eid,originalRows.get(row.eid)||{...row,submitStatus:'成功'});
+      input.value='';
+      input.removeAttribute('aria-invalid');
+      input.setAttribute('aria-describedby','wsq-edit-query-help');
+      editorError.hidden=true;
+      message.textContent='已添加 EID '+row.eid+'。';
+      pager.page=Math.ceil(draft.size/pager.pageSize);
+      drawDraft();
+      input.focus();
+    }
+    modal.el.querySelector('[data-wsq-draft-add]').addEventListener('click',addChip);
+    input.addEventListener('keydown',event=>{
+      if(event.key!=='Enter'||event.isComposing||event.keyCode===229)return;
+      event.preventDefault();
+      addChip();
+    });
+    list.addEventListener('click',event=>{
+      const eid=event.target.closest('[data-wsq-draft-remove]')?.dataset.wsqDraftRemove;
+      if(!eid||!draft.has(eid))return;
+      if(draft.size===1)return modal.error('批次至少保留一条芯片明细。');
+      C.confirm('确认移除芯片',`EID：${eid}\n保存批次后，该芯片将从此批次的返厂申请中移除。`,()=>{
+        draft.delete(eid);
+        editorError.hidden=true;
+        message.textContent='已从编辑列表移除 EID '+eid+'。';
+        drawDraft();
+      },'确认移除');
+    });
+    drawDraft();
+  }
+  function openBatchHistory(batchId){
+    const batch=applications.find(item=>item.id===batchId);
+    if(!batch?.editHistory?.length)return;
+    const columns=[
+      {key:'time',label:'修改时间'}, {key:'operator',label:'修改人'},
+      {key:'added',label:'新增 EID',render:values=>values.length?values.map(value=>`<span class="eid-cell">${E(value)}${renderCopyIcon('EID',value,'data-copy-text')}</span>`).join('、'):'—'},
+      {key:'removed',label:'移除 EID',render:values=>values.length?values.map(value=>`<span class="eid-cell">${E(value)}${renderCopyIcon('EID',value,'data-copy-text')}</span>`).join('、'):'—'}
+    ];
+    const pager={page:1,pageSize:10};
+    const modal=C.modal({
+      title:'批次修改记录',
+      width:960,
+      html:`<p class="wc-note">批次号 ${E(batchId)}</p><div data-wsq-history-list></div>`
+    });
+    const list=modal.el.querySelector('[data-wsq-history-list]');
+    const changes=[...batch.editHistory].reverse();
+    function drawHistory(){
+      list.innerHTML=C.grid(changes,columns,pager,0);
+      C.bindPager(list,pager,drawHistory);
+    }
+    drawHistory();
+  }
+  function focusScanner(){ root.querySelector('#wsq-number')?.focus(); }
+  function showSubmissionResult(total,batchId,reason=''){
+    C.modal({
+      title:'提交结果',
+      width:480,
+      html:`<dl class="wc-dl">
+        <dt>申请结果</dt><dd>${batchId?'提交成功':'提交失败'}</dd>
+        ${batchId?`<dt>批次号</dt><dd>${E(batchId)}</dd>`:''}
+        <dt>申请芯片总数量</dt><dd>${total}</dd>
+        <dt>成功数量</dt><dd>${batchId?total:0}</dd>
+        <dt>失败数量</dt><dd>${batchId?0:total}</dd>
+        ${reason?`<dt>失败原因</dt><dd>${E(reason)}</dd>`:''}
+      </dl>`
     });
   }
   function render(){
-    root.innerHTML=`<form class="panel wsq-form" aria-label="写卡状态查询条件" novalidate><div class="wsq-fields">
-      <label class="wsq-label" for="wsq-number">查询号码</label><div><textarea class="control" id="wsq-number" placeholder="请输入 EID、SN、原始ICCID或写卡后ICCID，多个号码用换行分隔，每行一个。单次最多100个号码，重复号码自动去重。" spellcheck="false" maxlength="20000" aria-invalid="${Boolean(state.error)}" ${state.error?'aria-describedby="wsq-error"':''}>${E(state.text)}</textarea><p class="wsq-error" id="wsq-error" role="alert" ${state.error?'':'hidden'}>${E(state.error)}</p></div>
-      <span></span><div class="wsq-buttons"><button class="btn" type="submit" ${state.busy?'disabled':''}>${state.busy?'查询中…':'查询'}</button><button class="btn secondary" type="button" data-wsq="reset">重置</button></div>
-      </div></form>
-      <div class="wsq-result"><div><h2>查询结果</h2><p>${state.rows?'共 '+state.rows.length+' 条，查询成功 '+state.rows.filter(r=>r.result==='查询成功').length+' 条，未找到 '+state.rows.filter(r=>r.result==='未找到记录').length+' 条 · '+E(state.queriedAt):'输入号码后点击查询，查看写卡状态。'}</p></div></div>
-      ${state.rows?C.grid(state.rows,columns,state,1200):'<section class="panel wsq-empty" role="status">请输入查询号码</section>'}`;
+    const chipsByEid=state.view==='details'?new Map(chipRows.map(chip=>[chip.eid,chip])):null;
+    const records=applications.map(application=>{
+      const chipStatuses=application.rows.map((row,index)=>chipReturnStatus(application,row,index));
+      return {
+        ...application,
+        totalCount:application.rows.length,
+        successCount:application.rows.filter(row=>submissionStatus(row)==='成功').length,
+        failureCount:application.rows.filter(row=>submissionStatus(row)==='失败').length,
+        submitter:application.submitter||'—',
+        submitMerchant:application.submitMerchant||'—',
+        returnStatus:returnStatus(application),
+        returnTotal:chipStatuses.filter(Boolean).length,
+        returnSuccess:chipStatuses.filter(status=>status==='返厂成功').length,
+        returnFailure:chipStatuses.filter(status=>status==='返厂失败').length,
+        returnedBy:application.returnedBy||'—',
+        returnedAt:application.returnedAt||'—',
+        chipStatuses
+      };
+    });
+    const details=chipsByEid?records.filter(application=>!state.applicationId||application.id===state.applicationId)
+      .flatMap(application=>application.rows.flatMap((row,index)=>{
+        const status=application.chipStatuses[index];
+        if(state.returnedOnly&&!status)return [];
+        const chip=chipsByEid.get(row.eid);
+        const vendorStatus=chip?.afterSalesStatus||row.afterSalesStatus;
+        return [{
+          ...row,
+          id:application.id,
+          vendorAfterSalesStatus:vendorStatus==='已售后'||row.failureReason==='芯片已完成生产商售后'?'已售后':'未售后',
+          submitStatus:submissionStatus(row),
+          failureReason:row.failureReason||'—',
+          createdAt:application.createdAt,
+          submitter:application.submitter,
+          submitMerchant:application.submitMerchant,
+          chipReturnStatus:status||(submissionStatus(row)==='成功'?'待处理':'—'),
+          returnFailureReason:status==='返厂失败'?(row.returnFailureReason||demoReturnFailureReasons[application.id]||'—'):'—',
+          clearMerchantInfo:status?application.clearMerchantInfo:undefined,
+          returnedBy:status?application.returnedBy:'—',
+          returnedAt:status?application.returnedAt:'—'
+        }];
+      })):[];
+    const views=[
+      ['scan','扫码查询',state.rows,columns],
+      ['records','返厂售后申请记录',records,applicationColumns],
+      ['details','售后返厂申请明细',details,detailColumns]
+    ];
+    const [,label,rows,fields]=views.find(([view])=>view===state.view);
+    const scanning=state.view==='scan';
+    const tableLabel=scanning?'扫码查询记录':label;
+    const filters=state.filters[state.view];
+    const visibleRows=filters?rows.filter(row=>matchesFilters(row,filters)):rows;
+    const selectedBatch=state.applicationId?records.find(batch=>batch.id===state.applicationId):null;
+    root.innerHTML=`<div class="chip-page-tabs" role="group" aria-label="芯片返厂售后页签">
+      ${views.map(([view,title])=>`<button type="button" class="chip-page-tab${state.view===view?' active':''}" data-view="${view}" aria-pressed="${state.view===view}">${title}</button>`).join('')}
+    </div>
+    <section class="chip-page-tab-view active" aria-label="${tableLabel}">
+      ${scanning?`<form class="panel query-panel" aria-label="芯片查询">
+        <div class="filter-wrap">
+          <div class="field">
+            <input class="control" id="wsq-number" autocomplete="off" spellcheck="false" aria-label="查询号码" aria-describedby="wsq-help" placeholder="扫码或手动输入号码">
+          </div>
+          <div class="form-actions"><button class="btn search-btn" type="submit">添加</button></div>
+        </div>
+        <p id="wsq-help" class="wsq-message">支持 EID、SN、原始ICCID、写卡后ICCID。手动输入后点击添加或按回车；扫码枪扫码自动查询。</p>
+        <p class="wsq-message" role="status">${E(state.message)}</p>
+        ${renderScanResult(state.scanResult)}
+      </form>
+      <div class="batch-actions">
+        <button class="btn" type="button" data-apply ${rows.some(canApply)?'':'disabled'}>提交返厂售后申请</button>
+        <h2 class="wsq-result-title">${tableLabel}</h2>
+      </div>`:`${filterForm(fields,filters,state.collapsed[state.view])}
+        ${state.applicationId?`<div class="batch-actions">
+          <h2 class="wsq-result-title">批次号 ${E(state.applicationId)}${state.returnedOnly?' · 返厂芯片':''}</h2>
+          ${selectedBatch?.editHistory?.length?`<button class="btn secondary" type="button" data-wsq-history="${E(selectedBatch.id)}">修改记录</button>`:''}
+        </div>`:''}`}
+      ${C.grid(visibleRows,fields,state,0)}
+    </section>`;
+    if(!scanning){
+      const form=root.querySelector('[data-wsq-filter]');
+      dateDrafts={};
+      form.querySelectorAll('[data-wsq-range]').forEach(host=>{
+        const key=host.dataset.wsqRange;
+        const draft={...filters[key]};
+        dateDrafts[key]=draft;
+        C.range(host,'wsq-'+state.view+'-'+key,draft);
+      });
+      C.adaptQueryUI(form);
+      form.addEventListener('invalid',event=>{
+        if(event.target.closest('[data-wsq-advanced][hidden]'))setFiltersCollapsed(form,false);
+      },true);
+    }
     C.bindPager(root,state,render);
   }
-  root.addEventListener('input',e=>{if(e.target.id==='wsq-number')state.text=e.target.value;});
-  root.addEventListener('submit',async e=>{
-    e.preventDefault();if(state.busy)return;const token=++queryToken;
-    try{const numbers=parse(state.text);state.error='';state.busy=true;render();await new Promise(resolve=>setTimeout(resolve,180));if(token!==queryToken)return;state.rows=lookup(numbers.join('\n'));state.page=1;state.queriedAt=fmt();}
-    catch(err){if(token!==queryToken)return;state.error=err.message;state.rows=null;}
-    finally{if(token===queryToken){state.busy=false;render();}}
+  root.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(event.target.matches('[data-wsq-filter]')){
+      const filters=Object.fromEntries(Array.from(new FormData(event.target),([key,value])=>[key,value.trim()])
+        .filter(([,value])=>value!==''));
+      for(const [key,{dateStart,dateEnd}] of Object.entries(dateDrafts)){
+        if(dateStart||dateEnd)filters[key]={dateStart,dateEnd};
+      }
+      state.filters[state.view]=filters;
+      state.page=1;
+      render();
+      root.querySelector('[data-wsq-filter] .search-btn')?.focus();
+      return;
+    }
+    const input=root.querySelector('#wsq-number').value.trim();
+    if(!input)return;
+    try{
+      const [row]=lookup(input);
+      state.scanResult=row;
+      if(row.entryResult==='成功'){
+        const duplicate=state.rows.some(item=>item.eid===row.eid);
+        if(!duplicate){
+          state.rows.unshift(row);
+          state.page=1;
+        }
+        state.message=duplicate?'该芯片已在录入列表中。':'已录入 '+input;
+      }else{
+        state.message=row.result==='查询成功'?'芯片未售后写卡，录入失败。':'未找到号码 '+input;
+      }
+    }catch(error){
+      state.scanResult=emptyScanResult(input);
+      state.message=error.message;
+    }
+    render();
+    focusScanner();
   });
-  root.addEventListener('click',e=>{const action=e.target.closest('[data-wsq]')?.dataset.wsq;if(action==='reset'){queryToken++;Object.assign(state,{text:'',error:'',rows:null,busy:false,queriedAt:'',page:1});render();root.querySelector('#wsq-number').focus();}});
-  const previousSwitch=switchBusinessPage;switchBusinessPage=function(id){previousSwitch(id);entry.classList.toggle('active',id===PAGE);if(id===PAGE){document.querySelectorAll('.nav-item.active,.sub-item.active').forEach(el=>{if(el!==entry)el.classList.remove('active');});document.getElementById('esimNavItem').classList.add('active');entry.setAttribute('aria-current','page');setEsimMenuExpanded(true);document.getElementById('pageContent').classList.add('wc-mode');render();}else entry.removeAttribute('aria-current');};
-  const previousDocs=renderPageDocumentation;renderPageDocumentation=function(){previousDocs();if(activeCrumbPage!==PAGE)return;document.getElementById('pageDocTitle').textContent='写卡状态查询';document.getElementById('pageDocBody').innerHTML='<section class="page-doc-section"><h3>使用说明</h3><p>供售后工厂查询空写卡状态。直接输入EID、SN、原始ICCID或写卡后ICCID，系统自动匹配，支持混合输入多个完整号码进行精确查询，单次最多100个，多个号码仅用换行分隔，每行一个，重复号码自动去重；ICCID支持原始ICCID和写卡后ICCID精确查询。</p><h3>查询结果</h3><p>按顺序展示EID、SN、原始ICCID、写卡后ICCID、写卡状态五个字段。未找到记录表示未匹配到芯片，不代表待写卡；查询成功与芯片写卡成功是不同状态。</p><h3>原型说明</h3><p>查询使用平台现有芯片、SN示例数据，尚未连接真实查询接口及账号权限服务。</p></section>';};
+  root.addEventListener('click',event=>{
+    const remove=event.target.closest('[data-wsq-remove]');
+    if(remove){
+      const eid=remove.dataset.wsqRemove;
+      C.confirm('确认移除芯片',`EID：${eid}\n确认后将此芯片从本次待提交的返厂售后申请中移除。需要重新加入时，请再次扫码或查询。`,()=>{
+        state.rows=state.rows.filter(row=>row.eid!==eid);
+        state.message='已从录入列表移除 '+eid+'。';
+        render();
+        requestAnimationFrame(focusScanner);
+      },'确认移除');
+      return;
+    }
+    const toggle=event.target.closest('[data-wsq-toggle]');
+    if(toggle){
+      setFiltersCollapsed(toggle.form,!state.collapsed[state.view]);
+      return;
+    }
+    if(event.target.closest('[data-wsq-reset]')){
+      state.filters[state.view]={};
+      state.page=1;
+      render();
+      root.querySelector('[data-wsq-reset]')?.focus();
+      return;
+    }
+    const view=event.target.closest('[data-view]')?.dataset.view;
+    const countLink=event.target.closest('[data-application]');
+    const id=countLink?.dataset.application;
+    if(view||id){
+      if(id)state.filters.details={};
+      Object.assign(state,{view:id?'details':view,applicationId:id||'',returnedOnly:countLink?.hasAttribute('data-returned-only')||false,page:1});
+      render();
+      if(state.view==='scan')focusScanner();
+      else root.querySelector('.chip-page-tab.active')?.focus();
+      return;
+    }
+    const editId=event.target.closest('[data-edit-batch]')?.dataset.editBatch;
+    if(editId){
+      openBatchEditor(editId);
+      return;
+    }
+    const historyId=event.target.closest('[data-wsq-history]')?.dataset.wsqHistory;
+    if(historyId){
+      openBatchHistory(historyId);
+      return;
+    }
+    const returnId=event.target.closest('[data-return-batch]')?.dataset.returnBatch;
+    if(returnId){
+      const batch=readApplications(applications).find(application=>application.id===returnId);
+      if(!batch||!canReturn(batch))return;
+      C.modal({
+        title:'确认返厂',
+        width:480,
+        saveText:'确认返厂',
+        html:`<p class="wc-note">批次号 ${E(returnId)}</p>
+          <label for="wsq-clear-merchant">是否清除商户信息</label>
+          <select id="wsq-clear-merchant" class="control" name="clearMerchantInfo" required>
+            <option value="">请选择</option>
+            <option value="yes">是</option>
+            <option value="no">否</option>
+          </select>`,
+        onSave(form,modal){
+          const choice=form.elements.clearMerchantInfo.value;
+          if(choice!=='yes'&&choice!=='no')return modal.error('请选择是否清除商户信息。','clearMerchantInfo');
+          const current=readApplications(applications);
+          const latest=current.find(application=>application.id===returnId);
+          if(!canReturn(latest))return modal.error('该批次已处理，请关闭弹窗查看最新状态。');
+          if(JSON.stringify(latest.rows)!==JSON.stringify(batch.rows))return modal.error('该批次明细已更新，请关闭弹窗后重新确认。');
+          const next=current.map(application=>application.id===returnId
+            ?{
+              ...application,returnStatus:'返厂中',returnedBy:currentOperatorName(),returnedAt:fmt(),
+              clearMerchantInfo:choice==='yes',
+              rows:application.rows.map(row=>submissionStatus(row)==='成功'?{...row,chipReturnStatus:'返厂中'}:row)
+            }
+            :application);
+          try{localStorage.setItem(STORAGE,JSON.stringify(next));}
+          catch{return modal.error('无法保存返厂操作，请检查浏览器存储后重试。');}
+          applications=next;
+          renderAfterBatchChange();
+          modal.close();
+          C.toast('批次 '+returnId+' 已进入返厂中。','success');
+        }
+      });
+      return;
+    }
+    if(!event.target.closest('[data-apply]'))return;
+    applications=readApplications(applications);
+    const rows=state.rows.filter(canApply);
+    if(!rows.length){
+      state.message='当前列表中的芯片已没有可提交的记录。';
+      render();
+      focusScanner();
+      showSubmissionResult(0,'',state.message);
+      return;
+    }
+    const application={
+      id:'RMA-'+Date.now(),
+      createdAt:fmt(),
+      submitter:currentOperatorName(),
+      returnStatus:'待处理',
+      rows:rows.map(row=>({...row,submitStatus:'成功'}))
+    };
+    const next=[application,...applications];
+    try{localStorage.setItem(STORAGE,JSON.stringify(next));}
+    catch{
+      state.message='无法保存申请，请检查浏览器存储后重试。';
+      render();
+      focusScanner();
+      showSubmissionResult(rows.length,'',state.message);
+      return;
+    }
+    applications=next;
+    const submittedEids=new Set(rows.map(row=>row.eid));
+    state.rows=state.rows.filter(row=>!submittedEids.has(row.eid));
+    state.message='已提交 '+rows.length+' 个芯片的返厂售后申请（'+application.id+'）。';
+    render();
+    focusScanner();
+    showSubmissionResult(rows.length,application.id);
+  });
+  const previousSwitch=switchBusinessPage;switchBusinessPage=function(id){previousSwitch(id);entry.classList.toggle('active',id===PAGE);if(id===PAGE){document.querySelectorAll('.nav-item.active,.sub-item.active').forEach(el=>{if(el!==entry)el.classList.remove('active');});document.getElementById('esimNavItem').classList.add('active');entry.setAttribute('aria-current','page');setEsimMenuExpanded(true);document.getElementById('pageContent').classList.add('wc-mode');render();focusScanner();}else entry.removeAttribute('aria-current');};
+
+  const previousDocs=renderPageDocumentation;
+  renderPageDocumentation=function(){
+    previousDocs();
+    if(activeCrumbPage!==PAGE)return;
+    document.getElementById('pageDocTitle').textContent='芯片返厂售后';
+    document.getElementById('pageDocBody').textContent='扫码或输入号码后，本次结果显示在查询卡片中。已售后写卡的芯片录入列表，其中尚未完成厂商售后的芯片可提交返厂售后申请。同一 EID 可录入不同批次，每个批次只保留一条。待处理批次支持编辑 EID 明细，保存后可在批次明细查看修改记录。确认返厂后锁定明细。点击返厂申请芯片总数量可查看该批次的全部申请明细，点击返厂芯片总数量可查看已进入返厂流程的芯片。对有成功申请芯片的待处理批次确认是否清除商户信息后，记录所选选项、返厂人和返厂时间，状态变为返厂中。';
+  };
   window.WatchWriteStatus={parse,lookup,open(){switchBusinessPage(PAGE);}};
 })(window.WatchCenters);
 </script>
 
+
+
+<style id="watch-list-copy-style">
+  .copy-eid-btn[data-list-identifier-copy] {
+    margin-inline-start:6px;
+    vertical-align:middle;
+    cursor:pointer;
+  }
+
+  .copy-eid-btn:focus-visible {
+    outline:2px solid var(--blue);
+    outline-offset:2px;
+  }
+</style>
+<script id="watch-list-copy-script">
+(() => {
+  const generated = "[data-list-identifier-copy]";
+  const existing = `:is([data-copy-eid], [data-copy-iccid], [data-copy-text]):not(${generated})`;
+  const identifierPattern = /(?:^|[^A-Z0-9])(ICCID|EID|SN)(?![A-Z0-9])/gi;
+  const placeholders = /^(?:[-—–/\s]+|暂无数据|暂无记录|暂无匹配记录|未绑定|无|N\/A)$/i;
+  const copyTemplate = document.createElement("template");
+
+  function identify(label) {
+    if (/数量|总数|条数|计数|占比|去重|文件/.test(label)) return "";
+    return Array.from(new Set(Array.from(label.matchAll(identifierPattern), match => match[1].toUpperCase()))).join("/");
+  }
+
+  function updateCopy(container, label) {
+    const button = container.querySelector(`:scope > ${generated}`);
+    const available = container.querySelector(existing);
+    const value = container.textContent.trim();
+    if (available || !value || placeholders.test(value)) {
+      button?.remove();
+      return;
+    }
+
+    if (button) {
+      if (button.dataset.copyText !== value) button.dataset.copyText = value;
+      return;
+    }
+
+    copyTemplate.innerHTML = renderCopyIcon(label, value, "data-copy-text").trim();
+    const copy = copyTemplate.content.firstElementChild;
+    if (!copy) return;
+    copy.dataset.listIdentifierCopy = "";
+    copy.title = "复制" + label;
+    copy.addEventListener("click", event => {
+      event.stopPropagation();
+      copyText(copy.dataset.copyText, copy.dataset.copyLabel);
+    });
+    container.append(copy);
+  }
+
+  function updateTable(table) {
+    const headers = table.tHead?.rows;
+    const firstRow = table.rows[0];
+    const header = headers?.length ? headers[headers.length - 1]
+      : firstRow?.cells.length && Array.from(firstRow.cells).every(cell => cell.tagName === "TH") ? firstRow : null;
+    if (!header) return;
+    const fields = Array.from(header.cells).flatMap(cell => Array(cell.colSpan).fill(identify(cell.textContent.trim())));
+    if (!fields.some(Boolean)) {
+      table.querySelectorAll(generated).forEach(button => button.remove());
+      return;
+    }
+
+    for (const group of table.tBodies) {
+      for (const row of group.rows) {
+        if (row === header) continue;
+        let index = 0;
+        for (const cell of row.cells) {
+          const label = fields[index];
+          index += cell.colSpan;
+          if (cell.colSpan !== 1 || !label) {
+            cell.querySelectorAll(generated).forEach(button => button.remove());
+            continue;
+          }
+          const stacked = cell.querySelectorAll(".stacked-id-row");
+          if (stacked.length) {
+            stacked.forEach(line => {
+              const field = identify(line.querySelector(".stacked-id-label")?.textContent || "");
+              const value = line.querySelector(".stacked-id-value");
+              if (field && value) updateCopy(value, field);
+            });
+          } else if (!label.includes("/")) {
+            updateCopy(cell, label);
+          }
+        }
+      }
+    }
+  }
+
+  document.querySelectorAll("table").forEach(updateTable);
+  const observer = new MutationObserver(records => {
+    const tables = new Set();
+    for (const record of records) {
+      const target = record.target.nodeType === Node.ELEMENT_NODE ? record.target : record.target.parentElement;
+      const table = target?.closest("table");
+      if (table) tables.add(table);
+      for (const node of record.addedNodes) {
+        if (node.nodeType !== Node.ELEMENT_NODE) continue;
+        if (node.matches("table")) tables.add(node);
+        node.querySelectorAll("table").forEach(table => tables.add(table));
+      }
+    }
+    tables.forEach(table => { if (table.isConnected) updateTable(table); });
+  });
+  observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
+</script>
 
 </body>
 </html>
