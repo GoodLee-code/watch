@@ -32494,20 +32494,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     drawHistory();
   }
   function focusScanner(){ root.querySelector('#wsq-number')?.focus(); }
-  function showSubmissionResult(total,batchId,reason=''){
-    C.modal({
-      title:'提交结果',
-      width:480,
-      html:`<dl class="wc-dl">
-        <dt>申请结果</dt><dd>${batchId?'提交成功':'提交失败'}</dd>
-        ${batchId?`<dt>批次号</dt><dd>${E(batchId)}</dd>`:''}
-        <dt>申请芯片总数量</dt><dd>${total}</dd>
-        <dt>成功数量</dt><dd>${batchId?total:0}</dd>
-        <dt>失败数量</dt><dd>${batchId?0:total}</dd>
-        ${reason?`<dt>失败原因</dt><dd>${E(reason)}</dd>`:''}
-      </dl>`
-    });
-  }
   function render(){
     const chipsByEid=state.view==='details'?new Map(chipRows.map(chip=>[chip.eid,chip])):null;
     const records=applications.map(application=>{
@@ -32578,7 +32564,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       </form>
       <div class="batch-actions">
         <button class="btn" type="button" data-apply ${rows.some(canApply)?'':'disabled'}>提交返厂售后申请</button>
-        <h2 class="wsq-result-title">${tableLabel}</h2>
       </div>`:`${filterForm(fields,filters,state.collapsed[state.view])}
         ${state.applicationId?`<div class="batch-actions">
           <h2 class="wsq-result-title">批次号 ${E(state.applicationId)}${state.returnedOnly?' · 返厂芯片':''}</h2>
@@ -32723,38 +32708,47 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       return;
     }
     if(!event.target.closest('[data-apply]'))return;
-    applications=readApplications(applications);
     const rows=state.rows.filter(canApply);
     if(!rows.length){
       state.message='当前列表中的芯片已没有可提交的记录。';
       render();
       focusScanner();
-      showSubmissionResult(0,'',state.message);
+      C.toast(state.message,'error');
       return;
     }
-    const application={
-      id:'RMA-'+Date.now(),
-      createdAt:fmt(),
-      submitter:currentOperatorName(),
-      returnStatus:'待处理',
-      rows:rows.map(row=>({...row,submitStatus:'成功'}))
-    };
-    const next=[application,...applications];
-    try{localStorage.setItem(STORAGE,JSON.stringify(next));}
-    catch{
-      state.message='无法保存申请，请检查浏览器存储后重试。';
-      render();
-      focusScanner();
-      showSubmissionResult(rows.length,'',state.message);
-      return;
-    }
-    applications=next;
-    const submittedEids=new Set(rows.map(row=>row.eid));
-    state.rows=state.rows.filter(row=>!submittedEids.has(row.eid));
-    state.message='已提交 '+rows.length+' 个芯片的返厂售后申请（'+application.id+'）。';
-    render();
-    focusScanner();
-    showSubmissionResult(rows.length,application.id);
+    C.modal({
+      title:'提交确认',
+      width:480,
+      confirm:true,
+      saveText:'确认提交',
+      html:`<p class="wc-confirm-copy">确认提交以下芯片的返厂售后申请？</p>
+        <dl class="wc-dl"><dt>申请芯片总数量</dt><dd>${rows.length}</dd></dl>`,
+      onSave(form,modal){
+        const currentRows=state.rows.filter(canApply);
+        if(currentRows.length!==rows.length||rows.some(row=>!currentRows.some(item=>item.eid===row.eid))){
+          return modal.error('待提交芯片已发生变化，请关闭弹窗后重新确认。');
+        }
+        applications=readApplications(applications);
+        const application={
+          id:'RMA-'+Date.now(),
+          createdAt:fmt(),
+          submitter:currentOperatorName(),
+          returnStatus:'待处理',
+          rows:rows.map(row=>({...row,submitStatus:'成功'}))
+        };
+        const next=[application,...applications];
+        try{localStorage.setItem(STORAGE,JSON.stringify(next));}
+        catch{return modal.error('无法保存申请，请检查浏览器存储后重试。');}
+        applications=next;
+        const submittedEids=new Set(rows.map(row=>row.eid));
+        state.rows=state.rows.filter(row=>!submittedEids.has(row.eid));
+        state.message='已提交 '+rows.length+' 个芯片的返厂售后申请（'+application.id+'）。';
+        render();
+        modal.close();
+        requestAnimationFrame(focusScanner);
+        C.toast(state.message,'success');
+      }
+    });
   });
   const previousSwitch=switchBusinessPage;switchBusinessPage=function(id){previousSwitch(id);entry.classList.toggle('active',id===PAGE);if(id===PAGE){document.querySelectorAll('.nav-item.active,.sub-item.active').forEach(el=>{if(el!==entry)el.classList.remove('active');});document.getElementById('esimNavItem').classList.add('active');entry.setAttribute('aria-current','page');setEsimMenuExpanded(true);document.getElementById('pageContent').classList.add('wc-mode');render();focusScanner();}else entry.removeAttribute('aria-current');};
 
