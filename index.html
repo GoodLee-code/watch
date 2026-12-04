@@ -32299,7 +32299,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         writeStatus:chip.writeStatus||'—',updatedAt:chip.updatedAt||'—',
         afterSalesStatus:chip.afterSalesStatus==='已售后'?'已售后':'未售后',
         afterSalesWriteStatus:writtenForAfterSales?'已售后写卡':'未售后写卡',
-        entryResult:writtenForAfterSales&&chip.writeStatus==='待写卡'?'成功':'失败'
+        entryResult:writtenForAfterSales?'成功':'失败'
       };
     });
   }
@@ -32307,7 +32307,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     if(!row)return '';
     const fieldHints={
       '售后写卡状态':'最近15天内存在售后写卡记录。',
-      '录入结果':'当售后写卡状态为已售后写卡且写卡状态为待写卡时，录入结果为成功，否则失败。'
+      '录入结果':'当售后写卡状态为已售后写卡时，录入结果为成功，否则失败。'
     };
     const fields=[
       ['EID',row.eid], ['SN',row.sn], ['原始ICCID',row.originalIccid],
@@ -32424,7 +32424,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     return canEdit(batch)&&batch.rows.some(row=>submissionStatus(row)==='成功');
   }
   function canApply(row){
-    return row.entryResult==='成功'&&row.afterSalesWriteStatus==='已售后写卡'&&row.writeStatus==='待写卡'&&row.afterSalesStatus==='未售后';
+    return row.entryResult==='成功'&&row.afterSalesWriteStatus==='已售后写卡'&&row.afterSalesStatus==='未售后';
   }
   function renderAfterBatchChange(){
     const scrollLeft=root.querySelector('.table-scroll')?.scrollLeft||0;
@@ -32500,7 +32500,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       catch(error){return modal.error(error.message,'queryNumber');}
       if(row.result!=='查询成功')return modal.error('未找到该号码对应的芯片。','queryNumber');
       if(draft.has(row.eid))return modal.error('该芯片已在当前批次中。','queryNumber');
-      if(row.entryResult!=='成功')return modal.error('仅售后写卡状态为已售后写卡且写卡状态为待写卡的芯片可添加。','queryNumber');
+      if(row.entryResult!=='成功')return modal.error('仅售后写卡状态为已售后写卡的芯片可添加。','queryNumber');
       if(row.afterSalesStatus!=='未售后')return modal.error('该芯片已完成厂商售后，暂时无法添加。','queryNumber');
       draft.set(row.eid,originalRows.get(row.eid)||{...row,submitStatus:'成功'});
       input.value='';
@@ -32676,7 +32676,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         }
         state.message=duplicate?'该芯片已在录入列表中。':'已录入 '+input;
       }else{
-        state.message=row.result==='查询成功'?'仅售后写卡状态为已售后写卡且写卡状态为待写卡时录入成功，当前芯片录入失败。':'未找到号码 '+input;
+        state.message=row.result==='查询成功'?'芯片未售后写卡，录入失败。':'未找到号码 '+input;
       }
     }catch(error){
       state.scanResult=emptyScanResult(input);
