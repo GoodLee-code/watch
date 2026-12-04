@@ -32625,6 +32625,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           <h2 class="wsq-result-title">批次号 ${E(state.applicationId)}${state.returnedOnly?' · 返厂芯片':''}</h2>
           ${selectedBatch?.editHistory?.length?`<button class="btn secondary" type="button" data-wsq-history="${E(selectedBatch.id)}">修改记录</button>`:''}
         </div>`:''}`}
+      ${state.view==='details'?`<div class="batch-actions"><button class="btn" type="button" data-wsq-export ${visibleRows.length?'':'disabled'}>导出</button></div>`:''}
       ${C.grid(visibleRows,fields,state,0)}
     </section>`;
     if(!scanning){
@@ -32641,6 +32642,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         if(event.target.closest('[data-wsq-advanced][hidden]'))setFiltersCollapsed(form,false);
       },true);
     }
+    root.querySelector('[data-wsq-export]')?.addEventListener('click',()=>{
+      if(!visibleRows.length)return;
+      const exportColumns=fields.map(({key,label})=>({
+        key,label,
+        export:row=>key==='clearMerchantInfo'?clearMerchantColumn.render(row[key]):row[key]??'—'
+      }));
+      C.csv('售后返厂申请明细-'+fmt().replace(/[: ]/g,'-')+'.csv',exportColumns,visibleRows);
+      C.toast('已导出 '+visibleRows.length+' 条售后返厂申请明细。','success');
+    });
     C.bindPager(root,state,render);
   }
   root.addEventListener('submit',event=>{
