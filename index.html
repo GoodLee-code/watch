@@ -32334,10 +32334,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   const applicationColumns=[
     batchColumn,
     {key:'totalCount',label:'返厂申请芯片总数量',render:(value,row)=>`<button class="link-text" type="button" data-application="${E(row.id)}" aria-label="查看批次 ${E(row.id)} 的 ${value} 条明细">${value}</button>`},
-    {key:'successCount',label:'返厂申请芯片成功数量'}, {key:'failureCount',label:'返厂申请芯片失败数量'},
     ...submissionColumns,
     {key:'returnStatus',label:'返厂状态'},
-    {key:'returnTotal',label:'返厂芯片总数量',render:(value,row)=>`<button class="link-text" type="button" data-application="${E(row.id)}" data-returned-only aria-label="查看批次 ${E(row.id)} 的 ${value} 条返厂芯片明细">${value}</button>`},
     {key:'returnSuccess',label:'返厂成功芯片数量'}, {key:'returnFailure',label:'返厂失败芯片数量'},
     clearMerchantColumn,
     {key:'returnedBy',label:'返厂人'}, {key:'returnedAt',label:'返厂时间'},
@@ -32349,7 +32347,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   const detailColumns=[
     batchColumn, {key:'eid',label:'EID'}, {key:'sn',label:'SN'},
     {key:'originalIccid',label:'原始ICCID'}, {key:'iccid',label:'写卡后ICCID'},
-    {key:'submitStatus',label:'提交状态'}, {key:'failureReason',label:'提交失败原因'},
     ...submissionColumns,
     {key:'chipReturnStatus',label:'返厂状态'}, {key:'returnFailureReason',label:'返厂失败原因'},
     {key:'vendorAfterSalesStatus',label:'厂商是否售后'},
@@ -32359,13 +32356,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   const filterOptions={
     returnStatus:returnOptions,
     chipReturnStatus:[...returnOptions.filter(status=>status!=='部分返厂成功'),'待确认'],
-    submitStatus:['成功','失败'],
     vendorAfterSalesStatus:['已售后','未售后'],
     clearMerchantInfo:['是','否']
   };
   const dateFilters={createdAt:'提交',returnedAt:'返厂'};
   let dateDrafts={};
-  const countFilters=new Set(['totalCount','successCount','failureCount','returnTotal','returnSuccess','returnFailure']);
+  const countFilters=new Set(['totalCount','returnSuccess','returnFailure']);
   function filterForm(fields,filters,collapsed){
     const controls=fields.filter(field=>field.key!=='returnAction').map(({key,label},index)=>{
       const advanced=index>=4?` data-wsq-advanced${collapsed?' hidden':''}`:'';
