@@ -32349,14 +32349,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     {key:'originalIccid',label:'原始ICCID'}, {key:'iccid',label:'写卡后ICCID'},
     ...submissionColumns,
     {key:'chipReturnStatus',label:'返厂状态'}, {key:'returnFailureReason',label:'返厂失败原因'},
-    {key:'vendorAfterSalesStatus',label:'厂商是否售后'},
     clearMerchantColumn, {key:'returnedBy',label:'返厂人'}, {key:'returnedAt',label:'返厂时间'}
   ];
   const returnOptions=['待处理','返厂中','返厂成功','返厂失败','部分返厂成功'];
   const filterOptions={
     returnStatus:returnOptions,
     chipReturnStatus:[...returnOptions.filter(status=>status!=='部分返厂成功'),'待确认'],
-    vendorAfterSalesStatus:['已售后','未售后'],
     clearMerchantInfo:['是','否']
   };
   const dateFilters={createdAt:'提交',returnedAt:'返厂'};
