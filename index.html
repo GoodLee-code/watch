@@ -7247,35 +7247,20 @@
       :is(#speedLimitRecordDateField, #speedLimitReportDateField, #simManualSpeedDateField, #simDetailSpeedLimitDateField) .date-range-calendar + .date-range-calendar { border-left: 0; border-top: 1px solid var(--line-soft); }
     }
 
-    #speedLimitReportPanel .speed-limit-report-query { padding: 12px; border: 1px solid var(--line-soft); border-radius: 5px; box-shadow: none; }
+    #speedLimitReportPanel .speed-limit-report-query { padding: 12px; border: 0; border-top: 1px solid var(--line-soft); border-radius: 5px; box-shadow: none; }
     /* Keep query ancestors uncontained: the shared calendar menu uses viewport-fixed coordinates. */
-    #speedLimitReportFilterWrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-    #speedLimitReportFilterWrap > #speedLimitReportDateField { flex: 0 1 337px; width: 337px; min-width: 0; max-width: 100%; border-left: 1px solid var(--line); padding-left: 16px; }
+    #speedLimitReportFilterWrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 12px 16px; }
+    #speedLimitReportFilterWrap > #speedLimitReportDateField { flex: 0 1 320px; width: 320px; min-width: 0; max-width: 100%; }
     #speedLimitReportDateRangeTrigger { width: 100%; min-width: 0; height: var(--control-h); min-height: var(--control-h); max-height: var(--control-h); font-size: 12px; }
-    #speedLimitReportFilterWrap > .form-actions { flex: 0 0 auto; align-self: center; padding: 0 0 0 16px; border-left: 1px solid var(--line); flex-wrap: nowrap; }
-    #speedLimitReportModes { display: inline-flex; flex: 0 0 auto; gap: 0; padding: 0; border: 0; overflow: visible; }
-    #speedLimitReportModes .writable-status-tab { height: var(--control-h); min-width: 98px; border: 1px solid var(--line); border-radius: 0; background: var(--panel); }
-    #speedLimitReportModes .writable-status-tab + .writable-status-tab { margin-left: -1px; }
-    #speedLimitReportModes .writable-status-tab:first-child { border-radius: 4px 0 0 4px; }
-    #speedLimitReportModes .writable-status-tab:last-child { border-radius: 0 4px 4px 0; }
-    #speedLimitReportModes .writable-status-tab.active { position: relative; z-index: 1; border-color: #bfdbfe; background: var(--blue-soft); color: var(--blue-strong); }
-    #speedLimitReportModes .writable-status-tab:not(.active):hover { color: var(--blue-strong); background: var(--blue-soft); }
+    #speedLimitReportFilterWrap > .form-actions { flex: 0 0 auto; align-self: center; padding: 0; flex-wrap: nowrap; }
     #speedLimitReportSearchBtn { color: #fff; background: var(--blue); border-color: var(--blue); }
     #speedLimitReportSearchBtn:hover { background: var(--blue-strong); border-color: var(--blue-strong); }
     #speedLimitReportFilterWrap button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-    @media (max-width: 760px) {
-      #speedLimitReportFilterWrap > #speedLimitReportDateField { flex-basis: 320px; width: 320px; border-left: 0; padding-left: 0; }
-    }
-    @media (max-width: 480px) {
-      #speedLimitReportFilterWrap > .form-actions { border-left: 0; padding-left: 0; }
-    }
-    @media (max-width: 1428px) {
-      .main.doc-open #speedLimitReportFilterWrap > #speedLimitReportDateField { flex-basis: 320px; width: 320px; border-left: 0; padding-left: 0; }
-    }
-    @media (min-width: 981px) and (max-width: 1148px), (max-width: 898px) {
-      .main.doc-open #speedLimitReportFilterWrap > .form-actions { border-left: 0; padding-left: 0; }
-    }
-    #speedLimitPage .speed-limit-report-help { margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    #speedLimitReportPanel > .batch-actions { padding: 12px; }
+    #speedLimitReportPanel > .speed-limit-report-summary { flex: 0 0 auto; min-height: 0; padding-bottom: 12px; }
+    #speedLimitReportPanel > .speed-limit-report-details { border-top: 1px solid var(--line-soft); }
+    #speedLimitReportPanel .table-title { margin: 0; padding: 12px; }
+    #speedLimitReportPanel .table-panel > .table-scroll { margin-top: 0; }
     #speedLimitReportDateField .speed-limit-report-custom-range { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; gap: 8px; align-items: end; padding: 12px; border-top: 1px solid var(--line-soft); }
     #speedLimitReportDateField .speed-limit-report-custom-title { grid-column: 1 / -1; color: var(--ink); font-size: 12px; font-weight: 500; }
     #speedLimitReportDateField .speed-limit-report-custom-range label { display: grid; gap: 6px; min-width: 0; color: var(--muted); font-size: 12px; }
@@ -7295,6 +7280,7 @@
     #speedLimitPage .speed-limit-report-table td { width: 180px; text-align: center; font-variant-numeric: tabular-nums; }
     #speedLimitPage .speed-limit-report-table .link-text { min-width: 44px; min-height: 32px; }
     #speedLimitPage .speed-limit-report-table th { white-space: normal; }
+    #speedLimitPage .speed-limit-report-table td.speed-limit-empty { text-align: left; }
     #speedLimitPage .speed-limit-report-table th:first-child,
     #speedLimitPage .speed-limit-report-table td:first-child { min-width: 140px; width: 140px; white-space: nowrap; }
     #speedLimitPage .speed-limit-report-table th:nth-child(2),
@@ -8320,19 +8306,24 @@
           <section class="admin-tab-panel" id="speedLimitReportPanel" role="tabpanel" aria-labelledby="speedLimitReportTab" hidden>
             <section class="panel query-panel speed-limit-report-query" aria-label="限速统计报告查询区域">
               <div class="filter-wrap" id="speedLimitReportFilterWrap">
-            <div class="writable-status-tabs speed-limit-report-modes" id="speedLimitReportModes" role="group" aria-label="统计方式">
-              <button class="writable-status-tab active" id="speedLimitReportDailyMode" type="button" data-speed-limit-report-mode="daily" aria-pressed="true">按日统计</button>
-              <button class="writable-status-tab" id="speedLimitReportPeriodMode" type="button" data-speed-limit-report-mode="period" aria-pressed="false">周期统计</button>
-            </div>
                 <div class="field writable-date-range" id="speedLimitReportDateField" data-key="reportDate"></div>
                 <div class="form-actions"><button class="btn search-btn" id="speedLimitReportSearchBtn" type="button">搜索</button><button class="btn secondary" id="speedLimitReportResetBtn" type="button">重置</button></div>
               </div>
-              <p class="speed-limit-report-help" id="speedLimitReportSummaryHelp" hidden>按日统计：按日期展示每日数据，可点击限速或解除限速SIM卡总次数查看当天详情。</p>
+              <p id="speedLimitReportSummaryHelp" hidden>周期汇总和按日统计默认使用最近7天（含今天）。清空日期后统计全部数据。点击总次数可查看对应日期范围的操作详情。</p>
             </section>
-            <div class="batch-actions" aria-label="限速统计报告操作"><button class="btn" id="speedLimitReportExportBtn" type="button">导出</button></div>
-            <section class="panel table-panel" aria-label="限速统计报告列表">
-              <div class="table-scroll" tabindex="0" aria-label="限速统计报告列表，可横向滚动查看全部字段">
-                <table class="speed-limit-report-table" aria-label="限速统计报告列表"><thead><tr id="speedLimitReportTableHeader"></tr></thead><tbody id="speedLimitReportTableBody"></tbody></table>
+            <div class="batch-actions" role="group" aria-label="限速统计报告操作">
+              <button class="btn" id="speedLimitReportExportBtn" type="button">导出</button>
+            </div>
+            <section class="panel table-panel speed-limit-report-summary" aria-labelledby="speedLimitReportSummaryTitle">
+              <h2 class="table-title" id="speedLimitReportSummaryTitle">周期汇总</h2>
+              <div class="table-scroll" tabindex="0" aria-label="周期汇总，可横向滚动查看全部字段">
+                <table class="speed-limit-report-table is-period" aria-labelledby="speedLimitReportSummaryTitle"><thead><tr id="speedLimitReportSummaryHeader"></tr></thead><tbody id="speedLimitReportSummaryBody"></tbody></table>
+              </div>
+            </section>
+            <section class="panel table-panel speed-limit-report-details" aria-labelledby="speedLimitReportDetailsTitle">
+              <h2 class="table-title" id="speedLimitReportDetailsTitle">按日统计</h2>
+              <div class="table-scroll" tabindex="0" aria-label="按日统计，可横向滚动查看全部字段">
+                <table class="speed-limit-report-table" aria-labelledby="speedLimitReportDetailsTitle"><thead><tr id="speedLimitReportTableHeader"></tr></thead><tbody id="speedLimitReportTableBody"></tbody></table>
               </div>
               <div class="pager" id="speedLimitReportPager" aria-label="限速统计报告分页"></div>
             </section>
@@ -12910,6 +12901,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       { key: "releaseFailed", label: "SIM卡解除限速失败次数" },
       { key: "releaseRate", label: "解除SIM卡限速成功率", tip: "解除限速SIM卡成功率=SIM卡解除限速成功次数/解除限速SIM卡总次数", tipPortal: true }
     ];
+    const speedLimitReportPeriodColumns = speedLimitReportColumns.map(column => column.key === "date" ? { ...column, label: "统计周期" } : column);
     const speedLimitReportRows = [
       { date: "2026-10-15", limitCardCount: 1180, releaseCardCount: 1090, limitTotal: 1280, limitSuccess: 1268, limitFailed: 12, releaseTotal: 1160, releaseSuccess: 1152, releaseFailed: 8 },
       { date: "2026-10-14", limitCardCount: 1240, releaseCardCount: 1150, limitTotal: 1356, limitSuccess: 1340, limitFailed: 16, releaseTotal: 1248, releaseSuccess: 1238, releaseFailed: 10 },
@@ -12924,7 +12916,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       releaseCardIccids: createSpeedLimitReportSampleIccids(row.releaseCardCount, index * 40 + 20, speedLimitReleaseRows.filter(item => item.createdAt.slice(0, 10) === row.date).map(item => item.iccid))
     }));
     const speedLimitReportState = {
-      mode: "daily", values: {}, appliedValues: {}, page: 1, pageSize: 20, exporting: false,
+      values: {}, appliedValues: {}, page: 1, pageSize: 20, exporting: false,
       dateRangeOpen: false, draftStart: "", draftEnd: "", dateRangeError: "", dateRangeViewMonth: ""
     };
     const simManualSpeedState = {
@@ -22237,13 +22229,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     function exportSpeedLimitRecords() { exportSpeedLimitHistory("record"); }
     function bindSpeedLimitRecordEvents() { bindSpeedLimitHistoryEvents("record"); }
 
-    function speedLimitReportDisplayColumns() {
-      return speedLimitReportColumns.map(column => column.key === "date" && speedLimitReportState.mode === "period" ? { ...column, label: "统计周期" } : column);
-    }
-
-    function speedLimitReportDateError(query, mode = speedLimitReportState.mode) {
+    function speedLimitReportDateError(query, required = false) {
       const { dateStart: start, dateEnd: end } = query;
-      if (!start && !end) return mode === "period" ? "请选择统计周期的开始日期和结束日期" : "";
+      if (!start && !end) return required ? "请选择统计周期的开始日期和结束日期" : "";
       if (!start || !end) return "请选择完整的统计日期范围";
       const valid = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && parseDateRangeValue(value) && dateRangeToValue(parseDateRangeValue(value)) === value;
       if (!valid(start) || !valid(end)) return "请输入有效的统计日期";
@@ -22260,7 +22248,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       const start = document.getElementById("speedLimitReportCustomStart"), end = document.getElementById("speedLimitReportCustomEnd");
       const apply = () => {
         state.draftStart = start.value; state.draftEnd = end.value;
-        state.dateRangeError = speedLimitReportDateError({ dateStart: start.value, dateEnd: end.value }, "period");
+        state.dateRangeError = speedLimitReportDateError({ dateStart: start.value, dateEnd: end.value }, true);
         if (!state.dateRangeError) {
           state.values.dateStart = start.value; state.values.dateEnd = end.value;
           state.dateRangeViewMonth = dateRangeMonthKey(dateRangeMonthFromValue(start.value)); state.dateRangeOpen = false;
@@ -22276,17 +22264,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229) { event.preventDefault(); apply(); }
         });
       });
-    }
-
-    function switchSpeedLimitReportMode(mode) {
-      const state = speedLimitReportState;
-      if (!["daily", "period"].includes(mode) || mode === state.mode) return;
-      const query = { ...state.values };
-      if (mode === "period" && !query.dateStart && !query.dateEnd) [query.dateStart, query.dateEnd] = shortcutDateRange("最近一周");
-      const error = speedLimitReportDateError(query, mode);
-      if (error) { showToast(error, "error"); document.getElementById("speedLimitReportDateRangeTrigger").focus(); return; }
-      Object.assign(state, { mode, values: query, appliedValues: { ...query }, page: 1, dateRangeOpen: false, draftStart: query.dateStart || "", draftEnd: query.dateEnd || "", dateRangeError: "", dateRangeViewMonth: query.dateStart ? dateRangeMonthKey(dateRangeMonthFromValue(query.dateStart)) : "" });
-      renderSpeedLimitDateRange("report"); renderSpeedLimitReportTable();
     }
 
     function speedLimitReportCellText(row, column) {
@@ -22326,41 +22303,70 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     }
 
     function filteredSpeedLimitReportRows() {
-      const state = speedLimitReportState, query = state.appliedValues;
+      const query = speedLimitReportState.appliedValues;
       if (speedLimitReportDateError(query)) return [];
-      const rows = speedLimitReportRows.filter(row => (!query.dateStart || row.date >= query.dateStart) && (!query.dateEnd || row.date <= query.dateEnd));
-      if (state.mode !== "period") return rows.map(row => ({ ...row, ...speedLimitReportCardCounts([row]) })).sort((left, right) => right.date.localeCompare(left.date));
-      const total = { date: `${query.dateStart} 至 ${query.dateEnd}`, limitTotal: 0, limitSuccess: 0, limitFailed: 0, releaseTotal: 0, releaseSuccess: 0, releaseFailed: 0 };
+      return speedLimitReportRows
+        .filter(row => (!query.dateStart || row.date >= query.dateStart) && (!query.dateEnd || row.date <= query.dateEnd))
+        .map(row => ({ ...row, ...speedLimitReportCardCounts([row]) }))
+        .sort((left, right) => right.date.localeCompare(left.date));
+    }
+
+    function speedLimitReportPeriodRange(rows) {
+      const query = speedLimitReportState.appliedValues;
+      return {
+        dateStart: query.dateStart || rows.at(-1)?.date,
+        dateEnd: query.dateEnd || rows[0]?.date
+      };
+    }
+
+    function summarizeSpeedLimitReportRows(rows) {
+      const { dateStart, dateEnd } = speedLimitReportPeriodRange(rows);
+      if (!dateStart || !dateEnd) return null;
+      const total = { date: `${dateStart} 至 ${dateEnd}`, dateStart, dateEnd, limitTotal: 0, limitSuccess: 0, limitFailed: 0, releaseTotal: 0, releaseSuccess: 0, releaseFailed: 0 };
       rows.forEach(row => { ["limitTotal", "limitSuccess", "limitFailed", "releaseTotal", "releaseSuccess", "releaseFailed"].forEach(key => { total[key] += Number(row[key]) || 0; }); });
-      return [{ ...total, ...speedLimitReportCardCounts(rows) }];
+      return { ...total, ...speedLimitReportCardCounts(rows) };
+    }
+
+    function renderSpeedLimitReportRow(row, columns) {
+      const dateStart = escapeHtml(row.dateStart || row.date);
+      const dateEnd = escapeHtml(row.dateEnd || row.date);
+      const dateLabel = escapeHtml(row.date);
+      return `<tr>${columns.map(column => {
+        const text = escapeHtml(speedLimitReportCellText(row, column));
+        if (column.key === "limitTotal") {
+          return `<td><button class="link-text" type="button" data-speed-limit-report-record-date="${dateStart}" data-speed-limit-report-end-date="${dateEnd}" aria-label="查看${dateLabel}的限速操作详情（限速），限速SIM卡总次数${text}">${text}</button></td>`;
+        }
+        if (column.key === "releaseTotal") {
+          return `<td><button class="link-text" type="button" data-speed-limit-report-release-date="${dateStart}" data-speed-limit-report-end-date="${dateEnd}" aria-label="查看${dateLabel}的限速操作详情（解除限速），解除限速SIM卡总次数${text}">${text}</button></td>`;
+        }
+        return `<td>${text}</td>`;
+      }).join("")}</tr>`;
     }
 
     function renderSpeedLimitReportTable() {
-      const state = speedLimitReportState, rows = filteredSpeedLimitReportRows(), columns = speedLimitReportDisplayColumns();
-      const period = state.mode === "period", pageCount = Math.max(1, Math.ceil(rows.length / state.pageSize));
+      const state = speedLimitReportState, rows = filteredSpeedLimitReportRows();
+      const summary = summarizeSpeedLimitReportRows(rows);
+      const pageCount = Math.max(1, Math.ceil(rows.length / state.pageSize));
       state.page = Math.min(Math.max(1, state.page), pageCount);
-      document.getElementById("speedLimitReportModes").querySelectorAll("[data-speed-limit-report-mode]").forEach(button => {
-        const selected = button.dataset.speedLimitReportMode === state.mode;
-        button.classList.toggle("active", selected); button.setAttribute("aria-pressed", String(selected));
-      });
-      document.getElementById("speedLimitReportSummaryHelp").textContent = period ? "周期统计：SIM卡数量按所选区间内的ICCID去重，操作次数按每日次数累加；SIM卡限速成功率按成功次数÷（成功次数+失败次数）计算，解除SIM卡限速成功率按成功次数÷总次数计算；可点击总次数查看该周期详情。" : "按日统计：按日期展示每日数据，可点击限速或解除限速SIM卡总次数查看当天详情。";
-      document.getElementById("speedLimitReportTableHeader").closest("table").classList.toggle("is-period", period);
-      document.getElementById("speedLimitReportTableHeader").innerHTML = columns.map(column => `<th scope="col">${renderTableHeaderCell(column)}</th>`).join("");
-      document.getElementById("speedLimitReportTableBody").innerHTML = rows.length ? rows.slice((state.page - 1) * state.pageSize, state.page * state.pageSize).map(row => `<tr>${columns.map(column => column.key === "limitTotal"
-        ? `<td><button class="link-text" type="button" data-speed-limit-report-record-date="${escapeHtml(period ? state.appliedValues.dateStart : row.date)}" data-speed-limit-report-end-date="${escapeHtml(period ? state.appliedValues.dateEnd : row.date)}" aria-label="查看${escapeHtml(row.date)}的限速操作详情（限速），限速SIM卡总次数${row.limitTotal}">${escapeHtml(speedLimitReportCellText(row, column))}</button></td>`
-        : column.key === "releaseTotal"
-          ? `<td><button class="link-text" type="button" data-speed-limit-report-release-date="${escapeHtml(period ? state.appliedValues.dateStart : row.date)}" data-speed-limit-report-end-date="${escapeHtml(period ? state.appliedValues.dateEnd : row.date)}" aria-label="查看${escapeHtml(row.date)}的限速操作详情（解除限速），解除限速SIM卡总次数${row.releaseTotal}">${escapeHtml(speedLimitReportCellText(row, column))}</button></td>`
-          : `<td>${escapeHtml(speedLimitReportCellText(row, column))}</td>`).join("")}</tr>`).join("") : `<tr><td class="speed-limit-empty" colspan="${columns.length}"><span role="status">${period ? "请选择统计日期范围后搜索" : Object.values(state.appliedValues).some(Boolean) ? "暂无匹配的限速统计报告，请调整查询日期" : "暂无限速统计报告"}</span></td></tr>`;
-      document.getElementById("speedLimitReportPager").innerHTML = `<span role="status" aria-live="polite">共 ${rows.length} 条${period && rows.length ? "（周期合计）" : ""}</span><span>${state.pageSize}条/页</span><button class="page-btn" type="button" data-speed-limit-report-page="${state.page - 1}" aria-label="上一页" ${state.page === 1 ? "disabled" : ""}>‹</button><span class="page-btn active scientific-calculation-current-page" aria-current="page">${state.page}</span><button class="page-btn" type="button" data-speed-limit-report-page="${state.page + 1}" aria-label="下一页" ${state.page === pageCount ? "disabled" : ""}>›</button>`;
+      document.getElementById("speedLimitReportSummaryHeader").innerHTML = speedLimitReportPeriodColumns.map(column => `<th scope="col">${renderTableHeaderCell(column)}</th>`).join("");
+      document.getElementById("speedLimitReportSummaryBody").innerHTML = summary
+        ? renderSpeedLimitReportRow(summary, speedLimitReportPeriodColumns)
+        : `<tr><td class="speed-limit-empty" colspan="${speedLimitReportPeriodColumns.length}"><span role="status">暂无周期汇总数据</span></td></tr>`;
+      document.getElementById("speedLimitReportTableHeader").innerHTML = speedLimitReportColumns.map(column => `<th scope="col">${renderTableHeaderCell(column)}</th>`).join("");
+      document.getElementById("speedLimitReportTableBody").innerHTML = rows.length
+        ? rows.slice((state.page - 1) * state.pageSize, state.page * state.pageSize).map(row => renderSpeedLimitReportRow(row, speedLimitReportColumns)).join("")
+        : `<tr><td class="speed-limit-empty" colspan="${speedLimitReportColumns.length}"><span role="status">${state.appliedValues.dateStart ? "暂无匹配的限速统计报告，请调整查询日期" : "暂无限速统计报告"}</span></td></tr>`;
+      document.getElementById("speedLimitReportPager").innerHTML = `<span role="status" aria-live="polite">共 ${rows.length} 条</span><span>${state.pageSize}条/页</span><button class="page-btn" type="button" data-speed-limit-report-page="${state.page - 1}" aria-label="上一页" ${state.page === 1 ? "disabled" : ""}>‹</button><span class="page-btn active scientific-calculation-current-page" aria-current="page">${state.page}</span><button class="page-btn" type="button" data-speed-limit-report-page="${state.page + 1}" aria-label="下一页" ${state.page === pageCount ? "disabled" : ""}>›</button>`;
     }
 
 
     function openSpeedLimitHistoryByDate(key, date, dateEnd = date) {
-      if (!["record", "release"].includes(key) || speedLimitReportDateError({ dateStart: date, dateEnd }, "period")) return;
+      if (!["record", "release"].includes(key) || speedLimitReportDateError({ dateStart: date, dateEnd }, true)) return;
       const knownDay = date === dateEnd && speedLimitReportRows.some(row => row.date === date);
-      const report = speedLimitReportState;
-      const knownPeriod = report.mode === "period" && report.appliedValues.dateStart === date && report.appliedValues.dateEnd === dateEnd;
-      if (!knownDay && !knownPeriod) return;
+      if (!knownDay) {
+        const period = speedLimitReportPeriodRange(filteredSpeedLimitReportRows());
+        if (date !== period.dateStart || dateEnd !== period.dateEnd) return;
+      }
       const { state, fields } = speedLimitHistoryConfigs.record;
       const operation = key === "release" ? "release" : "limit";
       const query = { operation, dateStart: date, dateEnd };
@@ -22385,24 +22391,36 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       showToast("限速统计报告查询完成", "success");
     }
 
+    function setDefaultSpeedLimitReportRange() {
+      const [dateStart, dateEnd] = shortcutDateRange("最近一周");
+      const query = { dateStart, dateEnd };
+      Object.assign(speedLimitReportState, {
+        values: query, appliedValues: { ...query }, page: 1, dateRangeOpen: false,
+        draftStart: dateStart, draftEnd: dateEnd, dateRangeError: "",
+        dateRangeViewMonth: dateRangeMonthKey(dateRangeMonthFromValue(dateStart))
+      });
+    }
+
     function resetSpeedLimitReportFilters() {
-      const query = {};
-      if (speedLimitReportState.mode === "period") [query.dateStart, query.dateEnd] = shortcutDateRange("最近一周");
-      Object.assign(speedLimitReportState, { values: query, appliedValues: { ...query }, page: 1, dateRangeOpen: false, draftStart: query.dateStart || "", draftEnd: query.dateEnd || "", dateRangeError: "", dateRangeViewMonth: query.dateStart ? dateRangeMonthKey(dateRangeMonthFromValue(query.dateStart)) : "" });
+      setDefaultSpeedLimitReportRange();
       renderSpeedLimitDateRange("report"); renderSpeedLimitReportTable();
-      showToast("统计报告查询条件已清空", "info");
+      showToast("已恢复最近7天统计", "info");
     }
 
     function exportSpeedLimitReports() {
       const state = speedLimitReportState;
       if (state.exporting) return;
-      const rows = filteredSpeedLimitReportRows();
-      if (!rows.length) { showToast("当前查询结果为空，暂无可导出的限速统计报告", "info"); return; }
+      const dailyRows = filteredSpeedLimitReportRows();
+      const summary = summarizeSpeedLimitReportRows(dailyRows);
+      if (!summary) { showToast("当前查询结果为空，暂无可导出的限速统计报告", "info"); return; }
       const button = document.getElementById("speedLimitReportExportBtn");
       state.exporting = true; button.disabled = true; button.setAttribute("aria-busy", "true");
       try {
-        downloadAdminCsv(createAdminTableCsv(speedLimitReportDisplayColumns(), rows, speedLimitReportCellText), `限速统计报告-${state.mode === "period" ? `周期统计-${state.appliedValues.dateStart}至${state.appliedValues.dateEnd}` : `按日统计-${dateRangeToValue(new Date())}`}.csv`);
-        showToast(`已导出 ${rows.length} 条限速统计报告`, "success");
+        const [dateColumn, ...metricColumns] = speedLimitReportColumns;
+        const columns = [{ ...dateColumn, label: "日期 / 统计周期" }, ...metricColumns];
+        const csv = createAdminTableCsv(columns, [summary, ...dailyRows], speedLimitReportCellText);
+        downloadAdminCsv(csv, `限速统计报告-${summary.dateStart}至${summary.dateEnd}.csv`);
+        showToast("已导出限速统计报告", "success");
       } catch {
         showToast("限速统计报告导出失败，请重试", "error");
       } finally {
@@ -22411,14 +22429,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     }
 
     function bindSpeedLimitReportEvents() {
-      document.getElementById("speedLimitReportModes").addEventListener("click", event => {
-        const button = event.target.closest("[data-speed-limit-report-mode]");
-        if (button && !button.disabled) switchSpeedLimitReportMode(button.dataset.speedLimitReportMode);
-      });
       document.getElementById("speedLimitReportSearchBtn").addEventListener("click", searchSpeedLimitReports);
       document.getElementById("speedLimitReportResetBtn").addEventListener("click", resetSpeedLimitReportFilters);
       document.getElementById("speedLimitReportExportBtn").addEventListener("click", exportSpeedLimitReports);
-      document.getElementById("speedLimitReportTableBody").addEventListener("click", event => {
+      document.getElementById("speedLimitReportPanel").addEventListener("click", event => {
         const button = event.target.closest("[data-speed-limit-report-record-date], [data-speed-limit-report-release-date]");
         if (!button || button.disabled) return;
         if (button.dataset.speedLimitReportReleaseDate) openSpeedLimitReleasesByDate(button.dataset.speedLimitReportReleaseDate, button.dataset.speedLimitReportEndDate);
@@ -22431,6 +22445,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         if (!Number.isInteger(page) || page < 1) return;
         speedLimitReportState.page = page; renderSpeedLimitReportTable();
       });
+      setDefaultSpeedLimitReportRange();
       bindSpeedLimitDateRangeEvents("report"); renderSpeedLimitReportTable();
     }
 
@@ -28126,11 +28141,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       },
       speedLimitPage: {
         page: { title: "限速管理", purpose: "通过限速统计报告、限速操作记录、限速操作详情三个一级页签查询批次、卡片详情及按日、按周期统计；限速策略统一在规则中心创建和维护；详情页在同一列表展示限速与解除限速，通过操作类型区分。" },
-        queries: ["限速操作记录：批次号（支持关联触发记录ID）、操作类型、操作来源、操作状态", "限速操作详情：批次号（支持关联触发记录ID）、ICCID、操作类型、操作来源、限速等级、次月恢复、操作状态、记录日期", "限速统计报告：统计方式（按日统计、周期统计）、开始日期、结束日期；支持最近一周、最近一个月、最近三个月、最近半年、最近一年、上月、本月及自定义区间"],
+        queries: ["限速操作记录：批次号（支持关联触发记录ID）、操作类型、操作来源、操作状态", "限速操作详情：批次号（支持关联触发记录ID）、ICCID、操作类型、操作来源、限速等级、次月恢复、操作状态、记录日期", "限速统计报告：开始日期、结束日期，周期汇总和按日统计共用日期范围；支持最近一周、最近一个月、最近三个月、最近半年、最近一年、上月、本月及自定义区间"],
         fields: [...docFieldsFrom(speedLimitBatchColumns, { batchNo: "每次批量操作保留唯一处理批次号；规则中心限速规则触发的批次展示关联触发记录ID，点击进入该触发记录的触发明细；每行只展示一个编号；同一处理批次触发多条规则时，按触发记录拆分行并分别统计，未关联触发记录的操作单独按原批次号展示。其他批次点击进入限速操作详情。查询同时支持原处理批次号与关联触发记录ID。", operation: "区分限速与解除限速。", source: "区分系统执行与手动提交，手动解除策略限速仍属于手动来源。", operationStatus: "有未完成卡片为处理中；全部结束后按成功、失败数量显示成功、失败或部分成功。", total: "本批次实际操作的ICCID去重数。", success: "本批次处理成功的卡片数。", failed: "本批次处理失败的卡片数。", pending: "尚未返回处理结果的卡片数，总数等于成功数加失败数加处理中数加已取消数；取消不计入成功、失败或处理中。", remark: "本次操作填写的备注，支持多行长文本。", completedAt: "本批次全部卡片处理结束的最晚完成时间；处理中、空批次或历史完成时间缺失显示--，不使用后续解除的更新时间。" }), ...docFieldsFrom(speedLimitRecordColumns, { batchNo: "该操作所属批次；规则限速展示本条操作对应的触发记录ID并支持跳转触发明细，其他操作保留原批次号；查询同时支持原处理批次号及触发记录ID，导出与列表展示一致。", iccid: "完整展示并以文本导出，避免号码精度丢失。", operation: "区分限速与解除限速，两类数据合并展示并可筛选。", operationSource: "按当前操作展示手动操作、策略限速或系统恢复；手动解除策略限速仍显示手动操作。", strategyName: "仅限速操作展示策略名称；解除操作显示--。", speed: "限速操作展示该次执行的限速值；解除操作显示--。", type: "限速操作展示原记录等级；解除操作显示--。", restoreNextMonth: "本次限速保存的次月恢复设置，恢复或不恢复；解除记录保留原限速设置，支持筛选和导出。", completedAt: "本次操作完成时刻；执行中或历史完成时刻缺失显示--，不挪用后续解除的更新时间。", result: "限速取限速处理结果，解除取本次解除处理结果。", failureReason: "失败操作单独展示失败原因；其余显示--。", operationBy: "限速发起人或本次解除操作人。", startTime: "原限速计划开始时间，也是限速记录的日期查询依据。", endTime: "原限速计划结束时间。", createdAt: "本次操作创建时间；解除记录以此日期作为查询依据。", remark: "当前操作独立保存的备注。" }), ...docFieldsFrom(speedLimitReportColumns, { limitCardCount: "所选单日或周期内发起限速的ICCID去重数量，同一卡多次操作只计一张；包含处理中、成功和失败操作。", releaseCardCount: "所选单日或周期内发起解除限速的ICCID去重数量，同一卡多次操作只计一张；包含处理中、成功和失败操作。", date: "按日统计展示日期并倒序排列；周期统计展示完整的起止日期区间。", limitTotal: "按日及周期统计均可点击进入限速操作详情，带入限速操作类型及该行单日或完整周期；周期总数为区间内每日限速总数之和。", releaseTotal: "按日及周期统计均可点击进入限速操作详情，带入解除限速操作类型及该行单日或完整周期；周期总数为区间内每日解除总数之和。", limitRate: "SIM卡限速成功次数÷（SIM卡限速成功次数+SIM卡限速失败次数），保留两位小数；成功次数与失败次数之和为0时显示--。", releaseRate: "SIM卡解除限速成功次数÷解除限速SIM卡总次数，保留两位小数；总次数为0时显示--。" })],
-        functions: ["限速操作记录：按批次展示系统或手动操作的卡片数量、成功、失败、处理中及备注；规则限速批次展示触发记录ID并跳转触发明细；其他批次点击批次号进入限速操作详情并带入批次号与操作类型查询，支持搜索、重置、分页和导出。", "限速统计报告：支持按日统计和周期统计，支持7个快捷日期范围及自定义起止日期；统计方式、日期区间、搜索、重置在同一查询栏展示；按日展示每日数据，周期累加所选区间内的每日总数并展示一行合计，导出与当前统计方式和已提交日期保持一致。", "限速SIM卡总次数：按日或周期统计均可点击进入限速操作详情，带入限速操作类型及该行日期区间查询。", "解除限速SIM卡总次数：按日或周期统计均可点击进入限速操作详情，带入解除限速操作类型及该行日期区间查询。", "统一详情导出：按当前已提交查询条件导出全部匹配的限速及解除记录，包含列表17个字段，ICCID以文本保留。"],
-        businessRules: ["策略名称不可重复，新增和编辑均校验同名策略。", "用量限速初始为一级，支持添加或删除层级，至少保留一级，最多支持三级；开启时，已配置层级的月流量阈值与限速值均必填，流量单位 MB。", "月流量阈值按已配置层级递增；限速值支持 1Kb/s、64Kb/s、128kb/s、256Kb/s、512Kb/s、1Mb/s、3Mb/s、5Mb/s。", "限速策略仅支持月用量限速；历史记录保留原始限速类型及快照。", "月用量限速开关只控制是否生效，停用时仍可编辑、增删及保存配置。", "未完成配置的策略开启限速前须先补充参数。", "一次手动提交生成一个唯一批次号，号码去重后关联该批次；未创建新卡片操作时不生成空批次。", "批次成功、失败、处理中数量按关联卡片的实际处理结果汇总；创建请求不预先标记成功。完成时间仅在本批次全部卡片均已处理结束且完成时间齐全时显示最晚完成时间，处理中或历史完成时间缺失显示--。", "批次操作来源独立于原限速策略来源，系统和手动操作分别记录。", "限速记录为独立历史快照，策略编辑、删除或状态切换不改写已有记录。", "操作来源为手动操作、策略限速、系统恢复，按当前操作来源识别；限速等级仅提供月一级限速、月二级限速、月三级限速；历史月等级按统一文案展示，其他旧等级显示--，不改写原始快照。限速日期按开始时间日期筛选，首尾日期均包含，支持同一天。", "限速记录和解除限速记录合并在同一列表，保留独立操作快照；解除类型仅收录已发起的解除操作，不将未解除或无需解除的限速记录重复生成为解除操作，创建待限速请求不新增解除记录。", "统一记录日期对限速按开始日期筛选，对解除按解除记录创建日期筛选，包含首尾日期；两类数据共用查询条件及分页；记录日期支持跨月、跨年区间，以承接统计报告完整周期。解除操作的限速策略名称、限速值、限速等级在列表与导出中均显示--，原始历史数据仍独立保留。完成时间仅展示当前操作的完成时刻，执行中显示--。", "记录页使用示例数据，未连接运营商限速接口；导出当前统一查询的全部记录，ICCID按文本保留。", "限速统计报告初始使用每日汇总示例数据；手动创建限速后，按开始日期将新增ICCID计入限速SIM卡总次数。待处理记录不计入成功或失败次数，成功次数与失败次数之和不大于总次数；SIM卡限速成功率为成功次数÷（成功次数+失败次数），解除SIM卡限速成功率为成功次数÷总次数；成功率保留两位小数，各自分母为0时显示--。", "报告日期筛选包含首尾日期，支持同一天及跨月、跨年自定义范围；按日统计默认展示全部日报，周期统计首次切换或重置时默认最近一周。限速SIM卡数量和解除限速SIM卡数量分别按所选单日或完整周期内的ICCID去重；两类操作的总次数按每日次数累加，同一卡多次操作分别计次；SIM卡限速成功率按周期成功次数÷（周期成功次数+周期失败次数）计算，解除SIM卡限速成功率按周期成功次数÷周期总次数计算，各自分母为0时显示--。清空周期日期后须重新选择再搜索；导出当前已提交查询条件下的全部报告，周期统计导出一行合计。"],
-        interactions: ["一级页签仅保留限速统计报告、限速操作记录、限速操作详情，默认打开限速统计报告。详情页不再使用二级页签，同一列表按操作类型区分。", "规则限速批次的触发记录ID链接跳转对应触发明细，清空旧筛选并回到第一页；其他批次点击批次号后带入批次号和操作类型，清空旧筛选及日期、回到第一页；统计报告总数跳转带入对应操作类型及已提交查询的单日或完整周期区间，包含首尾日期；清空批次号和其他旧条件、回到第一页，返回报告保留原统计方式和查询。", "离开统一详情再返回保留已提交查询条件和分页；返回批次或统计报告保留各自原查询。一级页签支持左右方向键、Home、End。", "查询支持组合条件、单项清空、重置及按当前全部匹配结果导出；批次页每页20条，页码居中、窄屏可换行，上一页、当前页、下一页保持一组。筛选后回到第一页，数据减少时自动调整到有效页，翻页后聚焦当前页码。", "限速策略的新增、编辑及启停统一通过规则中心维护；原策略ID和历史记录保留。"]
+        functions: ["限速操作记录：按批次展示系统或手动操作的卡片数量、成功、失败、处理中及备注；规则限速批次展示触发记录ID并跳转触发明细；其他批次点击批次号进入限速操作详情并带入批次号与操作类型查询，支持搜索、重置、分页和导出。", "限速统计报告：查询栏支持7个快捷日期范围及自定义起止日期。周期汇总位于按日统计上方，展示一行合计；按日统计按日期展示明细。两个区域使用同一已提交日期范围。操作区的导出按钮将周期汇总与按日明细写入同一文件。", "限速SIM卡总次数：按日或周期统计均可点击进入限速操作详情，带入限速操作类型及该行日期区间查询。", "解除限速SIM卡总次数：按日或周期统计均可点击进入限速操作详情，带入解除限速操作类型及该行日期区间查询。", "统一详情导出：按当前已提交查询条件导出全部匹配的限速及解除记录，包含列表17个字段，ICCID以文本保留。"],
+        businessRules: ["策略名称不可重复，新增和编辑均校验同名策略。", "用量限速初始为一级，支持添加或删除层级，至少保留一级，最多支持三级；开启时，已配置层级的月流量阈值与限速值均必填，流量单位 MB。", "月流量阈值按已配置层级递增；限速值支持 1Kb/s、64Kb/s、128kb/s、256Kb/s、512Kb/s、1Mb/s、3Mb/s、5Mb/s。", "限速策略仅支持月用量限速；历史记录保留原始限速类型及快照。", "月用量限速开关只控制是否生效，停用时仍可编辑、增删及保存配置。", "未完成配置的策略开启限速前须先补充参数。", "一次手动提交生成一个唯一批次号，号码去重后关联该批次；未创建新卡片操作时不生成空批次。", "批次成功、失败、处理中数量按关联卡片的实际处理结果汇总；创建请求不预先标记成功。完成时间仅在本批次全部卡片均已处理结束且完成时间齐全时显示最晚完成时间，处理中或历史完成时间缺失显示--。", "批次操作来源独立于原限速策略来源，系统和手动操作分别记录。", "限速记录为独立历史快照，策略编辑、删除或状态切换不改写已有记录。", "操作来源为手动操作、策略限速、系统恢复，按当前操作来源识别；限速等级仅提供月一级限速、月二级限速、月三级限速；历史月等级按统一文案展示，其他旧等级显示--，不改写原始快照。限速日期按开始时间日期筛选，首尾日期均包含，支持同一天。", "限速记录和解除限速记录合并在同一列表，保留独立操作快照；解除类型仅收录已发起的解除操作，不将未解除或无需解除的限速记录重复生成为解除操作，创建待限速请求不新增解除记录。", "统一记录日期对限速按开始日期筛选，对解除按解除记录创建日期筛选，包含首尾日期；两类数据共用查询条件及分页；记录日期支持跨月、跨年区间，以承接统计报告完整周期。解除操作的限速策略名称、限速值、限速等级在列表与导出中均显示--，原始历史数据仍独立保留。完成时间仅展示当前操作的完成时刻，执行中显示--。", "记录页使用示例数据，未连接运营商限速接口；导出当前统一查询的全部记录，ICCID按文本保留。", "限速统计报告初始使用每日汇总示例数据；手动创建限速后，按开始日期将新增ICCID计入限速SIM卡总次数。待处理记录不计入成功或失败次数，成功次数与失败次数之和不大于总次数；SIM卡限速成功率为成功次数÷（成功次数+失败次数），解除SIM卡限速成功率为成功次数÷总次数；成功率保留两位小数，各自分母为0时显示--。", "报告日期筛选包含首尾日期，支持同一天及跨月、跨年自定义范围；打开报告或点击重置时默认统计最近7天（含今天）。清空日期后统计全部数据，汇总区间取最早与最晚的日报日期。限速SIM卡数量和解除限速SIM卡数量分别按所选单日或完整周期内的ICCID去重；两类操作的总次数按每日次数累加，同一卡多次操作分别计次；SIM卡限速成功率按周期成功次数÷（周期成功次数+周期失败次数）计算，解除SIM卡限速成功率按周期成功次数÷周期总次数计算，各自分母为0时显示--。导出文件第一条为周期合计，随后为当前筛选条件下的所有日报。"],
+        interactions: ["一级页签仅保留限速统计报告、限速操作记录、限速操作详情，默认打开限速统计报告。详情页不再使用二级页签，同一列表按操作类型区分。", "规则限速批次的触发记录ID链接跳转对应触发明细，清空旧筛选并回到第一页；其他批次点击批次号后带入批次号和操作类型，清空旧筛选及日期、回到第一页；统计报告总数跳转带入对应操作类型及已提交查询的单日或完整周期区间，包含首尾日期；清空批次号和其他旧条件、回到第一页，返回报告保留原查询和分页。", "离开统一详情再返回保留已提交查询条件和分页；返回批次或统计报告保留各自原查询。一级页签支持左右方向键、Home、End。", "查询支持组合条件、单项清空、重置及按当前全部匹配结果导出；批次页每页20条，页码居中、窄屏可换行，上一页、当前页、下一页保持一组。筛选后回到第一页，数据减少时自动调整到有效页，翻页后聚焦当前页码。", "限速策略的新增、编辑及启停统一通过规则中心维护；原策略ID和历史记录保留。"]
       },
       userPackagePage: {
         page: { title: "用户套餐管理", purpose: "用于维护用户套餐、价格、流量、语音和上下架状态。" },
@@ -30517,7 +30532,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   C.grid=(rows,columns,state,minWidth=1400)=>{
     state.pageSize=state.pageSize||20;const pages=Math.max(1,Math.ceil(rows.length/state.pageSize));state.page=Math.max(1,Math.min(pages,Number(state.page)||1));
     const pageRows=rows.slice((state.page-1)*state.pageSize,state.page*state.pageSize);
-    return `<div class="panel table-panel wc-table-panel"><div class="table-scroll" tabindex="0" aria-label="列表，可横向滚动"><table class="wc-table" style="min-width:${Number(minWidth)}px"><thead><tr>${columns.map(c=>`<th scope="col">${C.esc(c.label)}</th>`).join('')}</tr></thead><tbody>${pageRows.length?pageRows.map(row=>`<tr data-wc-row="${C.esc(row.id||'')}" class="${row._highlight?'wc-highlight':''}">${columns.map(c=>`<td>${c.render?c.render(row[c.key],row):C.esc(row[c.key]??'--')}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${columns.length}" class="wc-empty" role="status">暂无匹配记录</td></tr>`}</tbody></table></div><div class="pager wc-pager"><span role="status">共 ${rows.length} 条</span><span>${state.pageSize}条/页</span><button type="button" class="page-btn" data-wc-page="${state.page-1}" aria-label="上一页" ${state.page===1?'disabled':''}>‹</button><span class="page-btn active" aria-current="page">${state.page}</span><span>/ ${pages}</span><button type="button" class="page-btn" data-wc-page="${state.page+1}" aria-label="下一页" ${state.page===pages?'disabled':''}>›</button></div></div>`;
+    return `<div class="panel table-panel wc-table-panel"><div class="table-scroll" tabindex="0" aria-label="列表，可横向滚动"><table class="wc-table" style="min-width:${Number(minWidth)}px"><thead><tr>${columns.map(c=>`<th scope="col">${c.tip?renderTableHeaderCell(c):C.esc(c.label)}</th>`).join('')}</tr></thead><tbody>${pageRows.length?pageRows.map(row=>`<tr data-wc-row="${C.esc(row.id||'')}" class="${row._highlight?'wc-highlight':''}">${columns.map(c=>`<td>${c.render?c.render(row[c.key],row):C.esc(row[c.key]??'--')}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${columns.length}" class="wc-empty" role="status">暂无匹配记录</td></tr>`}</tbody></table></div><div class="pager wc-pager"><span role="status">共 ${rows.length} 条</span><span>${state.pageSize}条/页</span><button type="button" class="page-btn" data-wc-page="${state.page-1}" aria-label="上一页" ${state.page===1?'disabled':''}>‹</button><span class="page-btn active" aria-current="page">${state.page}</span><span>/ ${pages}</span><button type="button" class="page-btn" data-wc-page="${state.page+1}" aria-label="下一页" ${state.page===pages?'disabled':''}>›</button></div></div>`;
   };
   C.bindPager=(host,state,render)=>host.querySelectorAll('[data-wc-page]').forEach(button=>button.addEventListener('click',()=>{if(button.disabled)return;const p=Number(button.dataset.wcPage);if(Number.isInteger(p)&&p>0){state.page=p;render();host.querySelector('[aria-current="page"]')?.focus();}}));
   const tooltip=document.createElement('div');tooltip.id='wcSharedTooltip';tooltip.className='wc-tooltip-portal';tooltip.setAttribute('role','tooltip');tooltip.hidden=true;document.body.appendChild(tooltip);
@@ -32140,16 +32155,67 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     #writeStatusQueryPage [data-wsq-filter] .date-range-calendar + .date-range-calendar { border-left:0; border-top:1px solid var(--line-soft); }
   }
   #writeStatusQueryPage .wsq-message { margin:6px 0 0; color:var(--muted); font-size:12px; line-height:1.8; }
-  #writeStatusQueryPage .wsq-result-card { margin-top:12px; padding:12px 16px; box-shadow:none; }
-  #writeStatusQueryPage .wsq-result-card h3 { margin-bottom:8px; }
-  #writeStatusQueryPage .wsq-field-help { width:16px; height:16px; padding:0; border:0; border-radius:50%; background:var(--blue); color:#fff; font-size:11px; font-weight:700; line-height:1; }
-  #writeStatusQueryPage .wsq-field-help:hover, #writeStatusQueryPage .wsq-field-help:focus-visible { color:#fff; background:var(--blue-strong); }
-  #writeStatusQueryPage .wsq-field-help:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
-
-  #writeStatusQueryPage .wsq-result-card [data-result="成功"] { color:var(--green); font-weight:600; }
-  #writeStatusQueryPage .wsq-result-card [data-result="失败"] { color:var(--red); font-weight:600; }
+  #writeStatusQueryPage .wsq-result-card {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) clamp(218px,27%,300px);
+    grid-template-areas:"title decision" "identifiers decision";
+    margin-top:12px;
+    padding:0;
+    overflow:hidden;
+    box-shadow:none;
+  }
+  #writeStatusQueryPage .wsq-result-card h3 { grid-area:title; margin:0; padding:16px 20px 0; font-size:15px; }
+  #writeStatusQueryPage .wsq-result-identifiers {
+    grid-area:identifiers;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px 24px;
+    margin:0;
+    padding:12px 20px 16px;
+  }
+  #writeStatusQueryPage .wsq-result-card dt { color:var(--muted); font-size:12px; }
+  #writeStatusQueryPage .wsq-result-card dd { margin:3px 0 0; }
+  #writeStatusQueryPage .wsq-result-identifiers dd {
+    color:var(--ink);
+    font-size:13px;
+    font-variant-numeric:tabular-nums;
+    overflow-wrap:anywhere;
+    user-select:text;
+  }
+  #writeStatusQueryPage .wsq-result-status {
+    grid-area:decision;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:12px;
+    margin:0;
+    padding:16px 20px;
+    border-inline-start:1px solid var(--line-soft);
+    background:#f8fafc;
+  }
+  #writeStatusQueryPage .wsq-result-status[data-required="true"] { color:#b42318; background:#fef3f2; }
+  #writeStatusQueryPage .wsq-result-status[data-required="false"] { color:#166534; background:#ecfdf3; }
+  #writeStatusQueryPage .wsq-write-need { font-size:22px; font-weight:700; line-height:1.35; }
+  #writeStatusQueryPage .wsq-result-write-state { display:flex; align-items:baseline; gap:8px; }
+  #writeStatusQueryPage .wsq-result-write-state dd { margin:0; color:var(--ink); font-size:13px; }
   @media (max-width:720px) {
-    #writeStatusQueryPage .wsq-result-card .chip-info-grid { grid-template-columns:minmax(0,1fr); }
+    #writeStatusQueryPage .wsq-result-card { grid-template-columns:minmax(0,1fr); grid-template-areas:"title" "decision" "identifiers"; }
+    #writeStatusQueryPage .wsq-result-card h3 { padding:12px 16px; }
+    #writeStatusQueryPage .wsq-result-status {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      grid-template-areas:"state outcome";
+      gap:8px;
+      align-items:end;
+      padding:10px 16px;
+      border-inline-start:0;
+      border-block:1px solid var(--line-soft);
+    }
+    #writeStatusQueryPage .wsq-result-outcome { grid-area:outcome; text-align:right; }
+    #writeStatusQueryPage .wsq-result-write-state { grid-area:state; display:block; }
+    #writeStatusQueryPage .wsq-result-write-state dd { margin-top:3px; }
+    #writeStatusQueryPage .wsq-result-identifiers { grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); padding:12px 16px 16px; }
+    #writeStatusQueryPage .wsq-write-need { font-size:19px; }
   }
   #writeStatusQueryPage .wsq-result-title { margin:0; font-size:14px; font-weight:600; }
   #writeStatusQueryPage .batch-actions + .wc-table-panel > .table-scroll { margin-top:0!important; }
@@ -32216,56 +32282,23 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   let savedRows=[];
   try{
     const draft=JSON.parse(localStorage.getItem(DRAFT_STORAGE)||'[]');
-    if(Array.isArray(draft))savedRows=draft.filter(row=>row&&typeof row.eid==='string'&&row.entryResult==='成功');
+    if(Array.isArray(draft))savedRows=draft.filter(row=>row?.result==='查询成功'&&typeof row.eid==='string');
   }catch{}
   const cloneRows=rows=>rows.map(row=>({...row}));
   const state={view:'scan',rows:cloneRows(savedRows),scanResult:null,message:'',page:1,pageSize:20,applicationId:'',returnedOnly:false,filters:{records:{},details:{}},collapsed:{records:false,details:false}};
-  function hasUnsavedRows(){
-    return JSON.stringify(state.rows)!==JSON.stringify(savedRows);
-  }
-  function saveScanDraft(rows=state.rows){
+  function saveScanDraft(rows){
     localStorage.setItem(DRAFT_STORAGE,JSON.stringify(rows));
     savedRows=cloneRows(rows);
   }
-  let leavePrompt=null;
-  function leaveScan(action){
-    if(activeCrumbPage!==PAGE||state.view!=='scan'||!hasUnsavedRows())return action();
-    if(leavePrompt?.el.isConnected)return;
-    const modal=C.modal({
-      title:'是否保存扫码查询数据？',
-      width:480,
-      confirm:true,
-      saveText:'保存并离开',
-      html:`<p class="wc-confirm-copy">当前扫码查询列表有未保存的改动。是否保存后离开？</p>`,
-      onSave(form,dialog){
-        try{saveScanDraft();}
-        catch{return dialog.error('无法保存扫码查询数据，请检查浏览器存储后重试。');}
-        state.message='已保存 '+state.rows.length+' 条芯片数据。';
-        dialog.close();
-        setTimeout(action,0);
-      }
-    });
-    leavePrompt=modal;
-    modal.el.querySelector('[data-wc-cancel]').textContent='继续留在此页';
-    const discard=document.createElement('button');
-    discard.type='button';
-    discard.className='btn secondary';
-    discard.textContent='不保存离开';
-    discard.dataset.wsqDiscard='';
-    modal.el.querySelector('[data-wc-save]').before(discard);
-    discard.addEventListener('click',()=>{
-      if(modal.busy)return;
-      state.rows=cloneRows(savedRows);
-      state.scanResult=null;
-      state.message=savedRows.length?'已恢复上次保存的 '+savedRows.length+' 条芯片数据。':'';
-      state.page=1;
-      modal.close();
-      render();
-      action();
-    });
-  }
+  const afterSalesWriteColumn={
+    key:'needsAfterSalesWrite',label:'是否需要售后写卡',
+    tip:'当写卡状态为待写卡或待开机上电时，需要售后写卡。',tipPortal:true,
+    render:(value,row)=>value??afterSalesWriteLabel(needsAfterSalesWrite(row.writeStatus))
+  };
   const columns=[
-    {key:'writeStatus',label:'写卡状态'}, {key:'eid',label:'EID'}, {key:'sn',label:'SN'},
+    {key:'writeStatus',label:'写卡状态'},
+    afterSalesWriteColumn,
+    {key:'eid',label:'EID'}, {key:'sn',label:'SN'},
     {key:'originalIccid',label:'原始ICCID'}, {key:'iccid',label:'写卡后ICCID'},
     {key:'remove',label:'操作',render:(_,row)=>`<button class="danger-link" type="button"
       data-wsq-remove="${E(row.eid)}" aria-label="移除芯片 ${E(row.eid)}">移除</button>`}
@@ -32281,43 +32314,51 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     if(invalid.length)throw Error('存在'+invalid.length+'个格式错误的号码：'+invalid.slice(0,3).join('、')+'。请检查 EID、SN、原始ICCID或写卡后ICCID是否完整，号码仅支持字母、数字、下划线或短横线，长度不超过64位。');
     return [...new Set(tokens)];
   }
-  function emptyScanResult(input){
+  function needsAfterSalesWrite(writeStatus){
+    return writeStatus==='待写卡'||writeStatus==='待开机上电';
+  }
+  function afterSalesWriteLabel(required){
+    return required?'需要售后写卡':'不需要售后写卡';
+  }
+  function emptyScanResult(input,result='未找到记录'){
     return {
-      input,result:'未找到记录',sn:'—',eid:'—',originalIccid:'—',iccid:'—',writeStatus:'—',
-      updatedAt:'—',afterSalesWriteStatus:'—',entryResult:'失败'
+      input,result,sn:'—',eid:'—',originalIccid:'—',iccid:'—',writeStatus:'—',updatedAt:'—'
     };
   }
   function lookup(text){
     return parse(text).map(input=>{
+      if(input==='-')return emptyScanResult(input);
       const chip=chipRows.find(c=>c.eid===input||c.originalIccid===input||c.writtenIccid===input||chipSnRows.some(s=>s.eid===c.eid&&s.deviceSn===input));
       if(!chip)return emptyScanResult(input);
-      const writtenForAfterSales=chip.afterSalesWriteStatus==='已售后写卡';
       return {
         input,result:'查询成功',
         sn:chipSnRows.find(s=>s.eid===chip.eid)?.deviceSn||'—',
         eid:chip.eid,originalIccid:chip.originalIccid||'—',iccid:chip.writtenIccid==='-'?'—':chip.writtenIccid||'—',
         writeStatus:chip.writeStatus||'—',updatedAt:chip.updatedAt||'—',
-        afterSalesStatus:chip.afterSalesStatus==='已售后'?'已售后':'未售后',
-        afterSalesWriteStatus:writtenForAfterSales?'已售后写卡':'未售后写卡',
-        entryResult:writtenForAfterSales?'成功':'失败'
+        afterSalesStatus:chip.afterSalesStatus==='已售后'?'已售后':'未售后'
       };
     });
   }
   function renderScanResult(row){
     if(!row)return '';
-    const fieldHints={
-      '售后写卡状态':'最近15天内存在售后写卡记录。',
-      '录入结果':'当售后写卡状态为已售后写卡时，录入结果为成功，否则失败。'
-    };
+    const required=needsAfterSalesWrite(row.writeStatus);
+    const found=row.result==='查询成功';
     const fields=[
-      ['EID',row.eid], ['SN',row.sn], ['原始ICCID',row.originalIccid],
-      ['写卡后ICCID',row.iccid], ['售后写卡状态',row.afterSalesWriteStatus], ['写卡状态',row.writeStatus], ['录入结果',row.entryResult]
+      ['EID',row.eid], ['SN',row.sn],
+      ['原始ICCID',row.originalIccid], ['写卡后ICCID',row.iccid]
     ];
     return `<section class="panel chip-info-section wsq-result-card" aria-labelledby="wsq-scan-result-title">
       <h3 id="wsq-scan-result-title">本次查询结果</h3>
-      <dl class="sim-detail-grid chip-info-grid">
-        ${fields.map(([label,value])=>`<div class="chip-info-item">
-          <dt>${label}${fieldHints[label]?`<button type="button" class="wc-tooltip wsq-field-help" aria-label="${E(label+'说明：'+fieldHints[label])}" data-wc-tooltip="${E(fieldHints[label])}">i</button>`:''}</dt><dd${label==='录入结果'?` data-result="${E(value)}"`:''}>${E(value)}</dd>
+      <dl class="wsq-result-status"${found?` data-required="${required}"`:''}>
+        <div class="wsq-result-outcome">
+          <dt>${afterSalesWriteColumn.label}</dt>
+          <dd>${found?`<strong class="wsq-write-need">${afterSalesWriteLabel(required)}</strong>`:'—'}</dd>
+        </div>
+        <div class="wsq-result-write-state"><dt>写卡状态</dt><dd>${E(row.writeStatus)}</dd></div>
+      </dl>
+      <dl class="wsq-result-identifiers">
+        ${fields.map(([label,value])=>`<div>
+          <dt>${label}</dt><dd>${E(value)}</dd>
         </div>`).join('')}
       </dl>
     </section>`;
@@ -32334,6 +32375,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   const applicationColumns=[
     batchColumn,
     {key:'totalCount',label:'返厂申请芯片总数量',render:(value,row)=>`<button class="link-text" type="button" data-application="${E(row.id)}" aria-label="查看批次 ${E(row.id)} 的 ${value} 条明细">${value}</button>`},
+    {key:'successCount',label:'返厂申请成功数量'}, {key:'failureCount',label:'返厂申请失败数量'},
+    {key:'applicationSubmitStatus',label:'提交状态'},
     ...submissionColumns,
     {key:'returnStatus',label:'返厂状态'},
     {key:'returnSuccess',label:'返厂成功芯片数量'}, {key:'returnFailure',label:'返厂失败芯片数量'},
@@ -32347,19 +32390,24 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   const detailColumns=[
     batchColumn, {key:'eid',label:'EID'}, {key:'sn',label:'SN'},
     {key:'originalIccid',label:'原始ICCID'}, {key:'iccid',label:'写卡后ICCID'},
-    ...submissionColumns,
+    afterSalesWriteColumn, ...submissionColumns,
+    {key:'submitStatus',label:'提交状态'}, {key:'failureReason',label:'提交失败原因'},
     {key:'chipReturnStatus',label:'返厂状态'}, {key:'returnFailureReason',label:'返厂失败原因'},
     clearMerchantColumn, {key:'returnedBy',label:'返厂人'}, {key:'returnedAt',label:'返厂时间'}
   ];
   const returnOptions=['待处理','返厂中','返厂成功','返厂失败','部分返厂成功'];
+  const submitOptions=['成功','失败'];
   const filterOptions={
+    applicationSubmitStatus:[...submitOptions,'部分成功'],
+    submitStatus:submitOptions,
+    needsAfterSalesWrite:[afterSalesWriteLabel(true),afterSalesWriteLabel(false)],
     returnStatus:returnOptions,
     chipReturnStatus:[...returnOptions.filter(status=>status!=='部分返厂成功'),'待确认'],
     clearMerchantInfo:['是','否']
   };
   const dateFilters={createdAt:'提交',returnedAt:'返厂'};
   let dateDrafts={};
-  const countFilters=new Set(['totalCount','returnSuccess','returnFailure']);
+  const countFilters=new Set(['totalCount','successCount','failureCount','returnSuccess','returnFailure']);
   function filterForm(fields,filters,collapsed){
     const controls=fields.filter(field=>field.key!=='returnAction').map(({key,label},index)=>{
       const advanced=index>=4?` data-wsq-advanced${collapsed?' hidden':''}`:'';
@@ -32417,8 +32465,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   function canReturn(batch){
     return canEdit(batch)&&batch.rows.some(row=>submissionStatus(row)==='成功');
   }
-  function canApply(row){
-    return row.entryResult==='成功'&&row.afterSalesWriteStatus==='已售后写卡'&&row.afterSalesStatus==='未售后';
+  function submissionFailureReason(row){
+    if(needsAfterSalesWrite(row.writeStatus))return '需要售后写卡';
+    if(row.afterSalesStatus==='已售后')return '芯片已完成生产商售后';
+    return '';
   }
   function renderAfterBatchChange(){
     const scrollLeft=root.querySelector('.table-scroll')?.scrollLeft||0;
@@ -32426,14 +32476,73 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     const table=root.querySelector('.table-scroll');
     if(table)table.scrollLeft=scrollLeft;
   }
+  function openBatchReturn(batchId){
+    const batch=readApplications(applications).find(application=>application.id===batchId);
+    if(!canReturn(batch))return;
+    C.modal({
+      title:'确认返厂',
+      width:480,
+      saveText:'下一步',
+      html:`<p class="wc-note">批次号 ${E(batchId)}</p>
+        <label for="wsq-clear-merchant">是否清除商户信息</label>
+        <select id="wsq-clear-merchant" class="control" name="clearMerchantInfo" required>
+          <option value="">请选择</option>
+          <option value="yes">是</option>
+          <option value="no">否</option>
+        </select>`,
+      onSave(form,optionsModal){
+        const selection=form.elements.clearMerchantInfo;
+        const choice=selection.value;
+        if(choice!=='yes'&&choice!=='no')return optionsModal.error('请选择是否清除商户信息。','clearMerchantInfo');
+        form.querySelector('.wc-modal-error').hidden=true;
+        selection.removeAttribute('aria-invalid');
+        selection.removeAttribute('aria-describedby');
+        const clearMerchantInfo=choice==='yes';
+        const confirmation=C.modal({
+          title:'再次确认返厂',
+          width:480,
+          confirm:true,
+          saveText:'确认返厂',
+          html:`<dl class="wc-dl">
+            <dt>批次号</dt><dd>${E(batchId)}</dd>
+            <dt>是否清除商户信息</dt><dd><strong>${clearMerchantInfo?'是，清除商户信息':'否，保留商户信息'}</strong></dd>
+          </dl>`,
+          onSave(_,dialog){
+            const current=readApplications(applications);
+            const latest=current.find(application=>application.id===batchId);
+            if(!canReturn(latest))return dialog.error('该批次已处理，请关闭弹窗查看最新状态。');
+            if(JSON.stringify(latest.rows)!==JSON.stringify(batch.rows))return dialog.error('该批次明细已更新，请关闭弹窗后重新确认。');
+            const next=current.map(application=>application.id===batchId
+              ?{
+                ...application,returnStatus:'返厂中',returnedBy:currentOperatorName(),returnedAt:fmt(),
+                clearMerchantInfo,
+                rows:application.rows.map(row=>submissionStatus(row)==='成功'?{...row,chipReturnStatus:'返厂中'}:row)
+              }
+              :application);
+            try{localStorage.setItem(STORAGE,JSON.stringify(next));}
+            catch{return dialog.error('无法保存返厂操作，请检查浏览器存储后重试。');}
+            applications=next;
+            renderAfterBatchChange();
+            optionsModal.close();
+            dialog.close();
+            C.toast('批次 '+batchId+' 已进入返厂中。','success');
+          }
+        });
+        const summary=confirmation.el.querySelector('.wc-dl');
+        summary.id=confirmation.el.id+'-return-summary';
+        confirmation.el.querySelector('[role="alertdialog"]').setAttribute('aria-describedby',summary.id);
+        const back=confirmation.el.querySelector('[data-wc-cancel]');
+        back.textContent='返回修改';
+        back.addEventListener('click',()=>selection.focus());
+      }
+    });
+  }
   function openBatchEditor(batchId){
-    const batch=readApplications(applications).find(item=>item.id===batchId);
+    let batch=readApplications(applications).find(item=>item.id===batchId);
     if(!canEdit(batch))return C.toast('只有待处理批次可以编辑明细。','error');
 
-    const originalRows=new Map(batch.rows.map(row=>[row.eid,row]));
-    const draft=new Map(originalRows);
     const pager={page:1,pageSize:10};
-    const draftColumns=[
+    const editorColumns=[
       {key:'eid',label:'EID'}, {key:'sn',label:'SN'}, {key:'originalIccid',label:'原始ICCID'},
       {key:'iccid',label:'写卡后ICCID'}, {key:'submitStatus',label:'提交状态',render:(_,row)=>E(submissionStatus(row))},
       {key:'remove',label:'操作',render:(_,row)=>`<button class="danger-link" type="button" data-wsq-draft-remove="${E(row.eid)}" aria-label="移除芯片 ${E(row.eid)}">移除</button>`}
@@ -32441,50 +32550,47 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     const modal=C.modal({
       title:'编辑批次明细',
       width:1080,
-      saveText:'保存',
       html:`<p class="wc-note">批次号 ${E(batchId)}</p>
         <div class="wc-threshold-row">
           <input class="control" name="queryNumber" autocomplete="off" spellcheck="false" aria-label="查询号码" aria-describedby="wsq-edit-query-help" placeholder="扫码或手动输入号码">
           <button class="btn secondary" type="button" data-wsq-draft-add>添加</button>
         </div>
-        <p class="wc-note" id="wsq-edit-query-help">支持 EID、SN、原始ICCID、写卡后ICCID。扫码或输入后按回车，也可点击添加。</p>
+        <p class="wc-note" id="wsq-edit-query-help">支持 EID、SN、原始ICCID、写卡后ICCID。添加或确认移除后立即保存。</p>
         <p class="wc-note" role="status" data-wsq-draft-message></p>
-        <div data-wsq-draft></div>`,
-      onSave(form,dialog){
-        if(input.value.trim())return dialog.error('请先添加输入框中的号码，或清空输入后再保存。','queryNumber');
-        if(!draft.size)return dialog.error('批次至少保留一条芯片明细。');
-        const current=readApplications(applications);
-        const latest=current.find(item=>item.id===batchId);
-        if(!canEdit(latest))return dialog.error('该批次已进入返厂流程，请关闭弹窗查看最新状态。');
-        if(JSON.stringify(latest.rows)!==JSON.stringify(batch.rows))return dialog.error('该批次明细已更新，请关闭弹窗后重新编辑。');
-
-        const added=Array.from(draft.keys()).filter(eid=>!originalRows.has(eid));
-        const removed=Array.from(originalRows.keys()).filter(eid=>!draft.has(eid));
-        if(!added.length&&!removed.length){
-          dialog.close();
-          return;
-        }
-        const change={operator:currentOperatorName(),time:fmt(),added,removed};
-        const next=current.map(item=>item===latest
-          ?{...item,rows:Array.from(draft.values()),editHistory:[...(item.editHistory||[]),change]}
-          :item);
-        try{localStorage.setItem(STORAGE,JSON.stringify(next));}
-        catch{return dialog.error('无法保存批次明细，请检查浏览器存储后重试。');}
-        applications=next;
-        renderAfterBatchChange();
-        dialog.close();
-        requestAnimationFrame(()=>root.querySelector('[data-edit-batch="'+CSS.escape(batchId)+'"]')?.focus({preventScroll:true}));
-        C.toast('批次明细已保存。','success');
-      }
+        <div data-wsq-draft></div>`
     });
+    modal.el.querySelector('.wc-modal-footer').remove();
+    const closeEditor=modal.close;
+    modal.close=()=>{
+      closeEditor();
+      if(!modal.el.isConnected)root.querySelector('[data-edit-batch="'+CSS.escape(batchId)+'"]')?.focus({preventScroll:true});
+    };
     const input=modal.el.querySelector('input[name="queryNumber"]');
+    input.form.addEventListener('submit',event=>event.preventDefault());
     const editorError=modal.el.querySelector('.wc-modal-error');
     input.closest('.wc-threshold-row').after(editorError);
     const list=modal.el.querySelector('[data-wsq-draft]');
     const message=modal.el.querySelector('[data-wsq-draft-message]');
-    function drawDraft(){
-      list.innerHTML=C.grid(Array.from(draft.values()),draftColumns,pager,0);
-      C.bindPager(list,pager,drawDraft);
+    function drawDetails(){
+      list.innerHTML=C.grid(batch.rows,editorColumns,pager,0);
+      C.bindPager(list,pager,drawDetails);
+    }
+    function saveDetails(rows,{added=[],removed=[]},dialog=modal){
+      const current=readApplications(applications);
+      const latest=current.find(item=>item.id===batchId);
+      if(!canEdit(latest))return dialog.error('该批次已进入返厂流程，请关闭弹窗查看最新状态。');
+      if(JSON.stringify(latest.rows)!==JSON.stringify(batch.rows))return dialog.error('该批次明细已更新，请关闭弹窗后重新编辑。');
+
+      const change={operator:currentOperatorName(),time:fmt(),added,removed};
+      const updated={...latest,rows,editHistory:[...(latest.editHistory||[]),change]};
+      const next=current.map(item=>item===latest?updated:item);
+      try{localStorage.setItem(STORAGE,JSON.stringify(next));}
+      catch{return dialog.error('无法保存批次明细，请检查浏览器存储后重试。');}
+      batch=updated;
+      applications=next;
+      renderAfterBatchChange();
+      editorError.hidden=true;
+      return true;
     }
     function addChip(){
       const value=input.value.trim();
@@ -32493,17 +32599,17 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       try{[row]=lookup(value);}
       catch(error){return modal.error(error.message,'queryNumber');}
       if(row.result!=='查询成功')return modal.error('未找到该号码对应的芯片。','queryNumber');
-      if(draft.has(row.eid))return modal.error('该芯片已在当前批次中。','queryNumber');
-      if(row.entryResult!=='成功')return modal.error('仅售后写卡状态为已售后写卡的芯片可添加。','queryNumber');
-      if(row.afterSalesStatus!=='未售后')return modal.error('该芯片已完成厂商售后，暂时无法添加。','queryNumber');
-      draft.set(row.eid,originalRows.get(row.eid)||{...row,submitStatus:'成功'});
+      if(batch.rows.some(item=>item.eid===row.eid))return modal.error('该芯片已在当前批次中。','queryNumber');
+      const failureReason=submissionFailureReason(row);
+      if(failureReason)return modal.error(failureReason,'queryNumber');
+      const rows=[...batch.rows,{...row,submitStatus:'成功'}];
+      if(!saveDetails(rows,{added:[row.eid]}))return;
       input.value='';
       input.removeAttribute('aria-invalid');
       input.setAttribute('aria-describedby','wsq-edit-query-help');
-      editorError.hidden=true;
       message.textContent='已添加 EID '+row.eid+'。';
-      pager.page=Math.ceil(draft.size/pager.pageSize);
-      drawDraft();
+      pager.page=Math.ceil(batch.rows.length/pager.pageSize);
+      drawDetails();
       input.focus();
     }
     modal.el.querySelector('[data-wsq-draft-add]').addEventListener('click',addChip);
@@ -32514,16 +32620,24 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     });
     list.addEventListener('click',event=>{
       const eid=event.target.closest('[data-wsq-draft-remove]')?.dataset.wsqDraftRemove;
-      if(!eid||!draft.has(eid))return;
-      if(draft.size===1)return modal.error('批次至少保留一条芯片明细。');
-      C.confirm('确认移除芯片',`EID：${eid}\n保存批次后，该芯片将从此批次的返厂申请中移除。`,()=>{
-        draft.delete(eid);
-        editorError.hidden=true;
-        message.textContent='已从编辑列表移除 EID '+eid+'。';
-        drawDraft();
-      },'确认移除');
+      if(!eid||!batch.rows.some(row=>row.eid===eid))return;
+      if(batch.rows.length===1)return modal.error('批次至少保留一条芯片明细。');
+      C.modal({
+        title:'确认移除芯片',
+        width:480,
+        confirm:true,
+        saveText:'确认移除',
+        html:`<p class="wc-confirm-copy">EID：${E(eid)}\n确认后，该芯片将从此批次的返厂申请中移除。</p>`,
+        onSave(_,dialog){
+          const rows=batch.rows.filter(row=>row.eid!==eid);
+          if(!saveDetails(rows,{removed:[eid]},dialog))return;
+          message.textContent='已移除 EID '+eid+'。';
+          drawDetails();
+          dialog.close();
+        }
+      });
     });
-    drawDraft();
+    drawDetails();
   }
   function openBatchHistory(batchId){
     const batch=applications.find(item=>item.id===batchId);
@@ -32552,11 +32666,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     const chipsByEid=state.view==='details'?new Map(chipRows.map(chip=>[chip.eid,chip])):null;
     const records=applications.map(application=>{
       const chipStatuses=application.rows.map((row,index)=>chipReturnStatus(application,row,index));
+      const failureCount=application.rows.filter(row=>submissionStatus(row)==='失败').length;
+      const successCount=application.rows.length-failureCount;
       return {
         ...application,
         totalCount:application.rows.length,
-        successCount:application.rows.filter(row=>submissionStatus(row)==='成功').length,
-        failureCount:application.rows.filter(row=>submissionStatus(row)==='失败').length,
+        successCount,failureCount,
+        applicationSubmitStatus:failureCount?(successCount?'部分成功':'失败'):'成功',
         submitter:application.submitter||'—',
         submitMerchant:application.submitMerchant||'—',
         returnStatus:returnStatus(application),
@@ -32574,10 +32690,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         if(state.returnedOnly&&!status)return [];
         const chip=chipsByEid.get(row.eid);
         const vendorStatus=chip?.afterSalesStatus||row.afterSalesStatus;
+        const writeStatus=row.writeStatus&&row.writeStatus!=='—'?row.writeStatus:chip?.writeStatus;
         return [{
           ...row,
           id:application.id,
           vendorAfterSalesStatus:vendorStatus==='已售后'||row.failureReason==='芯片已完成生产商售后'?'已售后':'未售后',
+          needsAfterSalesWrite:writeStatus&&writeStatus!=='—'?afterSalesWriteLabel(needsAfterSalesWrite(writeStatus)):'—',
           submitStatus:submissionStatus(row),
           failureReason:row.failureReason||'—',
           createdAt:application.createdAt,
@@ -32593,7 +32711,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     const views=[
       ['scan','扫码查询',state.rows,columns],
       ['records','返厂售后申请记录',records,applicationColumns],
-      ['details','售后返厂申请明细',details,detailColumns]
+      ['details','返厂售后申请明细',details,detailColumns]
     ];
     const [,label,rows,fields]=views.find(([view])=>view===state.view);
     const scanning=state.view==='scan';
@@ -32617,8 +32735,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         ${renderScanResult(state.scanResult)}
       </form>
       <div class="batch-actions">
-        <button class="btn" type="button" data-apply ${rows.some(canApply)?'':'disabled'}>提交返厂售后申请</button>
-        <button class="btn secondary" type="button" data-wsq-save ${hasUnsavedRows()?'':'disabled'}>保存</button>
+        <button class="btn" type="button" data-apply ${rows.length?'':'disabled'}>提交返厂售后申请</button>
         <button class="btn secondary" type="button" data-wsq-clear ${rows.length||state.scanResult?'':'disabled'}>清空</button>
       </div>`:`${filterForm(fields,filters,state.collapsed[state.view])}
         ${state.applicationId?`<div class="batch-actions">
@@ -32648,8 +32765,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         key,label,
         export:row=>key==='clearMerchantInfo'?clearMerchantColumn.render(row[key]):row[key]??'—'
       }));
-      C.csv('售后返厂申请明细-'+fmt().replace(/[: ]/g,'-')+'.csv',exportColumns,visibleRows);
-      C.toast('已导出 '+visibleRows.length+' 条售后返厂申请明细。','success');
+      C.csv('返厂售后申请明细-'+fmt().replace(/[: ]/g,'-')+'.csv',exportColumns,visibleRows);
+      C.toast('已导出 '+visibleRows.length+' 条返厂售后申请明细。','success');
     });
     C.bindPager(root,state,render);
   }
@@ -32672,33 +32789,24 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     try{
       const [row]=lookup(input);
       state.scanResult=row;
-      if(row.entryResult==='成功'){
+      if(row.result==='查询成功'){
         const duplicate=state.rows.some(item=>item.eid===row.eid);
         if(!duplicate){
           state.rows.unshift(row);
           state.page=1;
         }
-        state.message=duplicate?'该芯片已在录入列表中。':'已录入 '+input;
+        state.message=duplicate?'该芯片已在扫码列表中。':'已加入扫码列表 '+input;
       }else{
-        state.message=row.result==='查询成功'?'芯片未售后写卡，录入失败。':'未找到号码 '+input;
+        state.message='未找到号码 '+input;
       }
     }catch(error){
-      state.scanResult=emptyScanResult(input);
+      state.scanResult=emptyScanResult(input,'查询失败');
       state.message=error.message;
     }
     render();
     focusScanner();
   });
   root.addEventListener('click',event=>{
-    if(event.target.closest('[data-wsq-save]')){
-      try{saveScanDraft();}
-      catch{return C.toast('无法保存扫码查询数据，请检查浏览器存储后重试。','error');}
-      state.message='已保存 '+state.rows.length+' 条芯片数据。';
-      render();
-      focusScanner();
-      C.toast(state.message,'success');
-      return;
-    }
     if(event.target.closest('[data-wsq-clear]')){
       try{saveScanDraft([]);}
       catch{return C.toast('无法清空暂存数据，请检查浏览器存储后重试。','error');}
@@ -32737,16 +32845,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     const countLink=event.target.closest('[data-application]');
     const id=countLink?.dataset.application;
     if(view||id){
-      const nextView=id?'details':view;
-      const changeView=()=>{
-        if(id)state.filters.details={};
-        Object.assign(state,{view:nextView,applicationId:id||'',returnedOnly:countLink?.hasAttribute('data-returned-only')||false,page:1});
-        render();
-        if(state.view==='scan')focusScanner();
-        else root.querySelector('.chip-page-tab.active')?.focus();
-      };
-      if(state.view==='scan'&&nextView!=='scan')leaveScan(changeView);
-      else changeView();
+      if(id)state.filters.details={};
+      Object.assign(state,{view:id?'details':view,applicationId:id||'',returnedOnly:countLink?.hasAttribute('data-returned-only')||false,page:1});
+      render();
+      if(state.view==='scan')focusScanner();
+      else root.querySelector('.chip-page-tab.active')?.focus();
       return;
     }
     const editId=event.target.closest('[data-edit-batch]')?.dataset.editBatch;
@@ -32761,45 +32864,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     }
     const returnId=event.target.closest('[data-return-batch]')?.dataset.returnBatch;
     if(returnId){
-      const batch=readApplications(applications).find(application=>application.id===returnId);
-      if(!batch||!canReturn(batch))return;
-      C.modal({
-        title:'确认返厂',
-        width:480,
-        saveText:'确认返厂',
-        html:`<p class="wc-note">批次号 ${E(returnId)}</p>
-          <label for="wsq-clear-merchant">是否清除商户信息</label>
-          <select id="wsq-clear-merchant" class="control" name="clearMerchantInfo" required>
-            <option value="">请选择</option>
-            <option value="yes">是</option>
-            <option value="no">否</option>
-          </select>`,
-        onSave(form,modal){
-          const choice=form.elements.clearMerchantInfo.value;
-          if(choice!=='yes'&&choice!=='no')return modal.error('请选择是否清除商户信息。','clearMerchantInfo');
-          const current=readApplications(applications);
-          const latest=current.find(application=>application.id===returnId);
-          if(!canReturn(latest))return modal.error('该批次已处理，请关闭弹窗查看最新状态。');
-          if(JSON.stringify(latest.rows)!==JSON.stringify(batch.rows))return modal.error('该批次明细已更新，请关闭弹窗后重新确认。');
-          const next=current.map(application=>application.id===returnId
-            ?{
-              ...application,returnStatus:'返厂中',returnedBy:currentOperatorName(),returnedAt:fmt(),
-              clearMerchantInfo:choice==='yes',
-              rows:application.rows.map(row=>submissionStatus(row)==='成功'?{...row,chipReturnStatus:'返厂中'}:row)
-            }
-            :application);
-          try{localStorage.setItem(STORAGE,JSON.stringify(next));}
-          catch{return modal.error('无法保存返厂操作，请检查浏览器存储后重试。');}
-          applications=next;
-          renderAfterBatchChange();
-          modal.close();
-          C.toast('批次 '+returnId+' 已进入返厂中。','success');
-        }
-      });
+      openBatchReturn(returnId);
       return;
     }
     if(!event.target.closest('[data-apply]'))return;
-    const rows=state.rows.filter(canApply);
+    const rows=[...state.rows];
     if(!rows.length){
       state.message='当前列表中的芯片已没有可提交的记录。';
       render();
@@ -32815,17 +32884,27 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       html:`<p class="wc-confirm-copy">确认提交以下芯片的返厂售后申请？</p>
         <dl class="wc-dl"><dt>申请芯片总数量</dt><dd>${rows.length}</dd></dl>`,
       onSave(form,modal){
-        const currentRows=state.rows.filter(canApply);
-        if(currentRows.length!==rows.length||rows.some(row=>!currentRows.some(item=>item.eid===row.eid))){
+        if(state.rows.length!==rows.length||rows.some(row=>!state.rows.some(item=>item.eid===row.eid))){
           return modal.error('待提交芯片已发生变化，请关闭弹窗后重新确认。');
         }
+        const chips=new Map(chipRows.map(chip=>[chip.eid,chip]));
+        const submittedRows=rows.map(row=>{
+          const chip=chips.get(row.eid);
+          const snapshot={
+            ...row,
+            writeStatus:chip?.writeStatus||row.writeStatus,
+            afterSalesStatus:chip?.afterSalesStatus||row.afterSalesStatus
+          };
+          const failureReason=submissionFailureReason(snapshot);
+          return {...snapshot,submitStatus:failureReason?'失败':'成功',failureReason};
+        });
         applications=readApplications(applications);
         const application={
           id:'RMA-'+Date.now(),
           createdAt:fmt(),
           submitter:currentOperatorName(),
           returnStatus:'待处理',
-          rows:rows.map(row=>({...row,submitStatus:'成功'}))
+          rows:submittedRows
         };
         const next=[application,...applications];
         const submittedEids=new Set(rows.map(row=>row.eid));
@@ -32843,48 +32922,30 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         }
         applications=next;
         state.rows=state.rows.filter(row=>!submittedEids.has(row.eid));
-        state.message='已提交 '+rows.length+' 个芯片的返厂售后申请（'+application.id+'）。';
+        const failureCount=submittedRows.filter(row=>row.submitStatus==='失败').length;
+        const successCount=submittedRows.length-failureCount;
+        state.message=`批次 ${application.id} 已记录，提交成功 ${successCount} 个，失败 ${failureCount} 个。`;
         render();
         modal.close();
         requestAnimationFrame(focusScanner);
-        C.toast(state.message,'success');
+        C.toast(state.message,failureCount?(successCount?'info':'error'):'success');
       }
     });
   });
   const previousSwitch=switchBusinessPage;
   switchBusinessPage=function(id){
-    const changePage=()=>{
-      previousSwitch(id);
-      entry.classList.toggle('active',id===PAGE);
-      if(id===PAGE){
-        document.querySelectorAll('.nav-item.active,.sub-item.active').forEach(el=>{if(el!==entry)el.classList.remove('active');});
-        document.getElementById('esimNavItem').classList.add('active');
-        entry.setAttribute('aria-current','page');
-        setEsimMenuExpanded(true);
-        document.getElementById('pageContent').classList.add('wc-mode');
-        render();
-        if(state.view==='scan')focusScanner();
-      }else entry.removeAttribute('aria-current');
-    };
-    if(id!==PAGE)return leaveScan(changePage);
-    return changePage();
+    previousSwitch(id);
+    entry.classList.toggle('active',id===PAGE);
+    if(id===PAGE){
+      document.querySelectorAll('.nav-item.active,.sub-item.active').forEach(el=>{if(el!==entry)el.classList.remove('active');});
+      document.getElementById('esimNavItem').classList.add('active');
+      entry.setAttribute('aria-current','page');
+      setEsimMenuExpanded(true);
+      document.getElementById('pageContent').classList.add('wc-mode');
+      render();
+      if(state.view==='scan')focusScanner();
+    }else entry.removeAttribute('aria-current');
   };
-  const previousShowPage=showPageOnly;
-  showPageOnly=function(id,...args){
-    if(id!==PAGE)return leaveScan(()=>previousShowPage(id,...args));
-    return previousShowPage(id,...args);
-  };
-  const previousCloseCrumb=closeCrumbPage;
-  closeCrumbPage=function(id){
-    if(id===PAGE&&activeCrumbPage===PAGE)return leaveScan(()=>previousCloseCrumb(id));
-    return previousCloseCrumb(id);
-  };
-  window.addEventListener('beforeunload',event=>{
-    if(!hasUnsavedRows())return;
-    event.preventDefault();
-    event.returnValue='';
-  });
-
   const previousDocs=renderPageDocumentation;
   renderPageDocumentation=function(){
     previousDocs();
