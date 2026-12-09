@@ -32291,7 +32291,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 <script id="chip-return-inspection-script">
 (function(C){
   'use strict';
-  const PAGE='chipReturnInspectionPage',LABEL='芯片返厂检测',E=C.esc;
+  const PAGE='chipReturnInspectionPage',LABEL='芯片售后写卡检测',E=C.esc;
   function mountPage(id,label,entryId,anchor){
     const page=document.createElement('section');
     page.id=id;
@@ -32419,7 +32419,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   ];
   const filterOptions={
     writeStatus:chipFields.find(field=>field.key==='writeStatus').options,
-    dataUnboundStatus:['已解绑','未解绑']
+    dataUnboundStatus:['已解绑','未解绑','解绑中','解绑失败']
   };
   function filterForm(filters,collapsed,prefix){
     const controls=inspectionRecordFilters.map(({key,label},index)=>{
@@ -32496,11 +32496,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       if(needsAfterSalesWrite)return [];
       const dataUnboundAt=String(row.dataUnboundAt??'').trim();
       const hasUnboundTime=Boolean(dataUnboundAt&&!/^[-—–]+$/.test(dataUnboundAt));
+      const dataUnboundStatus=filterOptions.dataUnboundStatus.includes(row.dataUnboundStatus)
+        ?row.dataUnboundStatus
+        :(hasUnboundTime?'已解绑':'未解绑');
       return [{
         eid:row.eid,sn:row.sn||'—',originalIccid:row.originalIccid||chip?.originalIccid||'—',
         ...metadata,
         returnedAt,
-        dataUnboundStatus:hasUnboundTime?'已解绑':'未解绑',
+        dataUnboundStatus,
         dataUnboundAt:hasUnboundTime?dataUnboundAt:'—'
       }];
     })).sort((left,right)=>{
@@ -32536,7 +32539,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       ?`${filterForm(filters,recordFiltersCollapsed,'wsq-inspection-record')}
         ${C.grid(readDataUnbindRecords().filter(row=>matchesFilters(row,filters)),inspectionRecordColumns,inspectionRecordsPager,0)}`
       :renderInspectionQuery();
-    root.innerHTML=`<div id="wsq-inspection-tabs" class="chip-page-tabs" role="tablist" aria-label="芯片返厂检测页签">
+    root.innerHTML=`<div id="wsq-inspection-tabs" class="chip-page-tabs" role="tablist" aria-label="${E(LABEL)}页签">
       ${inspectionTabs.map(([view,label])=>{
         const selected=view===inspectionView;
         return `<button type="button" class="chip-page-tab${selected?' active':''}" id="wsq-inspection-tab-${view}"
