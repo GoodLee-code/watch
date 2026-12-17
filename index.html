@@ -53,7 +53,8 @@
     }
 
     .app-shell {
-      min-height: 100vh;
+      height: 100vh;
+      height: 100dvh;
       display: grid;
       grid-template-columns: 226px minmax(0, 1fr);
       grid-template-rows: 65px minmax(0, 1fr);
@@ -122,6 +123,7 @@
       border-right: 1px solid #e5eaf1;
       padding: 0 0 22px;
       overflow: auto;
+      overscroll-behavior-y: contain;
       line-height: 1.5;
     }
 
@@ -429,6 +431,7 @@
       flex: 1 1 auto;
       padding: 28px 28px 28px;
       overflow: auto;
+      overscroll-behavior-y: contain;
       display: flex;
       flex-direction: column;
       min-height: 0;
@@ -1387,9 +1390,62 @@
       overflow: auto;
     }
 
-    .smart-refund-page .modal-form-row,
-    .smart-refund-modal .modal-form-row {
+    .smart-refund-page .modal-form-row {
       grid-template-columns: 124px minmax(0, 1fr);
+    }
+
+    .smart-refund-modal .modal-form-row {
+      grid-template-columns: 156px minmax(0, 1fr);
+    }
+
+    .smart-refund-amount-control {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .smart-refund-amount-input {
+      position: relative;
+      min-width: 0;
+    }
+
+    .smart-refund-amount-input .batch-select {
+      padding-inline-end: 36px;
+    }
+
+    #smartRefundAmount[readonly] {
+      background-color: #eef1f5;
+      color: #46566b;
+      caret-color: transparent;
+      cursor: default;
+    }
+
+    .smart-refund-amount-unit {
+      position: absolute;
+      inset-inline-end: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #526176;
+      pointer-events: none;
+    }
+
+    .smart-refund-settlement-note {
+      margin: 0;
+      color: #526176;
+      font-size: 12px;
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .smart-refund-modal .batch-select[aria-invalid="true"] {
+      border-color: var(--red);
+    }
+
+    @media (max-width: 640px) {
+      .smart-refund-modal .modal-form-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
     }
 
     .smart-refund-page .modal-label,
@@ -7623,7 +7679,7 @@
 @media (max-width:720px){.main.doc-open .wc-page .wc-query-wrap{grid-template-columns:minmax(0,1fr)}}
 
 
-/* Preserve the existing list/table scroll chain; long rule forms keep document scrolling. */
+/* Preserve nested table scrolling while long rule forms scroll in the content pane. */
 .wc-page:not(#rcRuleFormPage){flex:1 1 auto;min-height:0}
 .wc-page > .wc-module{display:flex;flex:1 1 auto;flex-direction:column;min-width:0;min-height:0}
 .wc-page :is([data-wcr-table],#wc-channel-list,#wc-template-list,[data-wc-record-grid]){display:flex;flex:1 1 auto;flex-direction:column;min-width:0;min-height:360px}
@@ -7651,10 +7707,69 @@
 #rcRuleFormPage .wc-field>.wc-field-label{padding:0;font-weight:500;font-size:13px;color:#455266;line-height:1.6}
 #rcRuleFormPage .wc-field>.wc-field-label:empty{display:none}
 #rcRuleFormPage .wc-field-value{min-width:0}
-#rcRuleFormPage .wc-monitor-scope-config{min-width:0}
-#rcRuleFormPage .wc-monitor-condition-config{margin-top:4px;padding-top:22px;border-top:1px solid var(--line-soft)}
-#rcRuleFormPage .wc-editor-section-base>.wc-editor-section-content,#rcRuleFormPage .wc-monitor-scope-config{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-items:start}
-#rcRuleFormPage .wc-editor-section-base [data-wcr-field="rule-remark"],#rcRuleFormPage .wc-monitor-scope-config>.wc-field:is([data-wcr-field="scope-mode"],[data-wcr-field="scope-entry"],[data-wcr-field="scope-manual"],[data-wcr-field="scope-file"]){grid-column:1/-1}
+#rcRuleFormPage .wc-editor-section-base :is([data-wcr-field="rule-type"],[data-wcr-field="rule-name"]){max-width:520px}
+#rcRuleFormPage .wc-scope-modes{display:inline-flex;flex-wrap:wrap;max-width:100%;gap:3px;padding:3px;border:1px solid var(--line-soft);border-radius:7px;background:#f4f6f9}
+#rcRuleFormPage .wc-scope-modes label{position:relative;cursor:pointer}
+#rcRuleFormPage .wc-scope-modes input{position:absolute;width:1px;height:1px;opacity:0}
+#rcRuleFormPage .wc-scope-modes span{display:flex;min-height:32px;align-items:center;justify-content:center;padding:4px 16px;border:1px solid transparent;border-radius:5px;color:#46566b;font-weight:500}
+#rcRuleFormPage .wc-scope-modes label:hover span{background:#eaf0f8}
+#rcRuleFormPage .wc-scope-modes input:checked+span{border-color:#c8def6;background:#fff;color:#18588e}
+#rcRuleFormPage .wc-scope-modes input:focus-visible+span{outline:2px solid var(--blue);outline-offset:1px}
+#rcRuleFormPage .wc-scope-description{margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+#rcRuleFormPage .wc-scope-iccid{display:grid;gap:14px;max-width:620px;margin-top:16px}
+#rcRuleFormPage .wc-scope-iccid .wc-field{margin:0}
+#rcRuleFormPage .wc-scope-iccid .control{min-height:96px}
+#rcRuleFormPage .wc-iccid-guide{text-align:end}
+#rcRuleFormPage .wc-iccid-guide output{white-space:nowrap;font-variant-numeric:tabular-nums}
+#rcRuleFormPage .wc-iccid-guide output.wc-danger{color:var(--red)}
+#rcRuleFormPage .wc-iccid-file-status{min-width:0;overflow-wrap:anywhere}
+.wc-iccid-detail{max-height:216px;overflow:auto}
+#rcRuleFormPage .wc-scope-selection{margin-top:16px;border:1px solid var(--line-soft);border-radius:7px}
+#rcRuleFormPage .wc-scope-summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:12px 14px;background:#f8fafc;border-radius:6px}
+#rcRuleFormPage .wc-scope-summary strong{font-weight:500;color:#46566b}
+#rcRuleFormPage .wc-scope-summary .btn{min-height:32px;flex:none}
+#rcRuleFormPage .wc-scope-selection>.wc-rule-error{margin:0;padding:8px 14px}
+#rcRuleFormPage .wc-scope-table{min-width:0;table-layout:fixed;border:0;border-top:1px solid var(--line-soft);border-radius:0 0 6px 6px;overflow:hidden;font:inherit}
+#rcRuleFormPage .wc-scope-table :is(th,td){height:auto;padding:9px 14px;border:0;white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+#rcRuleFormPage .wc-scope-table thead th{border-bottom:1px solid var(--line-soft);background:#f2f5f9;color:#46566b;font-weight:600}
+#rcRuleFormPage .wc-scope-table thead th:first-child{width:26%}
+#rcRuleFormPage .wc-scope-table tbody th{font-weight:500;color:var(--ink)}
+#rcRuleFormPage .wc-scope-table tbody td{color:#46566b}
+#rcRuleFormPage .wc-scope-table tbody tr+tr>*{border-top:1px solid var(--line-soft)}
+.wc-scope-picker{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,1.7fr);border:1px solid var(--line-soft);border-radius:7px;overflow:hidden}
+.wc-scope-picker.wc-scope-agent-picker{display:block}
+.wc-scope-agent-picker>.wc-scope-picker-head{background:#f8fafc}
+.wc-scope-picker-pane{min-width:0;display:flex;flex-direction:column}
+.wc-scope-picker-pane:first-child{border-right:1px solid var(--line-soft);background:#f8fafc}
+.wc-scope-picker-head{display:grid;gap:8px;padding:12px;border-bottom:1px solid var(--line-soft)}
+.wc-scope-picker-head h3{margin:0;min-width:0;color:var(--ink);font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.wc-scope-picker-head .control{width:100%;margin:0;background:#fff}
+.wc-scope-select-all{display:flex;align-items:center;gap:10px;min-height:36px;padding:6px 17px;border-bottom:1px solid var(--line-soft);background:#f8fafc;color:#46566b;font-weight:500;cursor:pointer}
+.wc-scope-select-all:has(input:disabled){color:var(--muted);cursor:default}
+.wc-scope-picker-list{min-height:208px;max-height:min(320px,38dvh);overflow:auto;overscroll-behavior:contain;padding:6px}
+.wc-scope-merchant,.wc-scope-package{display:flex;width:100%;align-items:center;gap:10px;min-height:40px;padding:8px 10px;border:1px solid transparent;border-radius:5px;text-align:start;line-height:1.55;color:var(--ink);background:transparent;overflow-wrap:anywhere}
+.wc-scope-merchant{justify-content:space-between;font:inherit}
+.wc-scope-package{cursor:pointer}
+.wc-scope-merchant:hover,.wc-scope-package:hover{background:#f0f5fc}
+.wc-scope-merchant[aria-pressed="true"],.wc-scope-package:has(input:checked){border-color:#d5e6f9;background:#edf5fd;color:#18588e}
+.wc-scope-picker .wc-scope-merchant:focus-visible{outline-offset:-2px}
+.wc-scope-merchant small{flex:none;color:#46566b;font-variant-numeric:tabular-nums}
+.wc-scope-package+ .wc-scope-package{margin-top:3px}
+:is(.wc-scope-package,.wc-scope-select-all) input{width:15px;height:15px;margin:0;flex:none;accent-color:var(--blue)}
+.wc-scope-package span{min-width:0}
+.wc-scope-package small{display:block;color:#46566b;font-size:12px}
+.wc-scope-picker-empty{margin:8px;color:var(--muted);line-height:1.6}
+.wc-scope-picker-count{display:flex;align-items:center;gap:6px;margin-right:auto;color:#46566b;font-size:13px;line-height:1.5}
+@media(max-width:600px){
+  #rcRuleFormPage .wc-scope-modes span{padding-inline:9px}
+  #rcRuleFormPage .wc-scope-table thead th:first-child{width:36%}
+  #rcRuleFormPage .wc-scope-table :is(th,td){padding:8px 10px}
+  .wc-scope-picker{grid-template-columns:minmax(0,1fr)}
+  .wc-scope-picker-pane:first-child{border-right:0;border-bottom:1px solid var(--line-soft)}
+  .wc-scope-picker-list{min-height:0;max-height:160px}
+  .wc-scope-picker-count{font-size:12px}
+  .wc-scope-picker-count+.btn{margin-left:auto}
+}
 #rcRuleFormPage .control{height:38px;min-height:38px;padding:0 12px;border-color:#dce2eb;border-radius:6px;background:#fff;font-size:13px;line-height:normal;box-shadow:none}
 #rcRuleFormPage .control:hover:not(:disabled){border-color:#bdc9da}
 #rcRuleFormPage .control:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,145,241,.1)}
@@ -7669,7 +7784,6 @@
 #rcRuleFormPage .wc-radio-line input{margin:0;width:14px;height:14px;flex:0 0 auto;accent-color:var(--blue)}
 #rcRuleFormPage .wc-inline-config{gap:10px 12px}
 #rcRuleFormPage .wc-inline-config .control{flex:0 1 150px;width:150px}
-#rcRuleFormPage [data-wcr-field="scope-file"]>.wc-field-value{padding:16px;border:1px dashed #c9d4e3;border-radius:6px;background:#fafbfd}
 #rcRuleFormPage .wc-threshold-row{gap:8px 10px;min-width:0;margin:0 0 12px;padding:12px;border:1px solid var(--line-soft);border-radius:6px;background:#fafbfd}
 #rcRuleFormPage .wc-threshold-row .control{flex:0 1 144px;width:144px}
 #rcRuleFormPage .wc-setting-card{margin:18px 0 0;padding:20px;border:1px solid var(--line-soft);border-radius:6px;background:#fafbfd}
@@ -7692,7 +7806,7 @@
 #rcRuleFormPage .wc-rule-footer{position:sticky;bottom:0;z-index:8;display:flex;align-items:center;justify-content:flex-end;gap:20px;min-height:76px;margin-top:24px;padding:16px 22px;border:1px solid var(--line-soft);border-radius:var(--radius);background:rgba(255,255,255,.98);box-shadow:0 -3px 14px rgba(31,41,55,.025)}
 #rcRuleFormPage .wc-editor-footer-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
 #rcRuleFormPage .wc-rule-footer .btn{height:36px;min-width:96px;border-radius:6px;font-size:13px}
-@media(max-width:720px){#rcRuleFormPage .wc-rule-form{padding:16px!important}#rcRuleFormPage .wc-editor-sections{gap:16px}#rcRuleFormPage .wc-editor-section-head{padding:16px}#rcRuleFormPage .wc-editor-section-content{padding:18px 16px}#rcRuleFormPage .wc-editor-section-base>.wc-editor-section-content,#rcRuleFormPage .wc-monitor-scope-config,#rcRuleFormPage .wc-method{grid-template-columns:minmax(0,1fr)}#rcRuleFormPage .wc-setting-card{padding:14px}#rcRuleFormPage .wc-method{padding:14px}#rcRuleFormPage .wc-rule-footer{margin-top:16px;padding:14px;gap:10px}#rcRuleFormPage .wc-rule-footer .btn{min-width:84px}}
+@media(max-width:720px){#rcRuleFormPage .wc-rule-form{padding:16px!important}#rcRuleFormPage .wc-editor-sections{gap:16px}#rcRuleFormPage .wc-editor-section-head{padding:16px}#rcRuleFormPage .wc-editor-section-content{padding:18px 16px}#rcRuleFormPage .wc-editor-section-base>.wc-editor-section-content,#rcRuleFormPage .wc-method{grid-template-columns:minmax(0,1fr)}#rcRuleFormPage .wc-setting-card{padding:14px}#rcRuleFormPage .wc-method{padding:14px}#rcRuleFormPage .wc-rule-footer{margin-top:16px;padding:14px;gap:10px}#rcRuleFormPage .wc-rule-footer .btn{min-width:84px}}
 @media(prefers-reduced-motion:reduce){#rcRuleFormPage *{scroll-behavior:auto!important;transition:none!important}}
 
 /* Rule content uses the shared tooltip and the table's existing horizontal scroller. */
@@ -9420,8 +9534,25 @@
           </div>
 
           <div class="modal-form-row">
-            <label class="modal-label" for="smartRefundAmount">退款金额</label>
-            <input class="batch-select smart-refund-readonly" id="smartRefundAmount" type="text" placeholder="系统计算" readonly />
+            <label class="modal-label" for="smartRefundAmount">系统结算可退款金额</label>
+            <div class="smart-refund-amount-control">
+              <div class="smart-refund-amount-input">
+                <input class="batch-select smart-refund-readonly" id="smartRefundAmount" type="text" placeholder="选择订单后显示" aria-describedby="smartRefundAmountUnit smartRefundSettlementBreakdown" readonly />
+                <span class="smart-refund-amount-unit" id="smartRefundAmountUnit">元</span>
+              </div>
+              <p class="smart-refund-settlement-note" id="smartRefundSettlementBreakdown" role="status" hidden></p>
+            </div>
+          </div>
+
+          <div class="modal-form-row">
+            <label class="modal-label" for="smartRefundActualAmount"><span class="required">*</span>实际退款金额</label>
+            <div class="smart-refund-amount-control">
+              <div class="smart-refund-amount-input">
+                <input class="batch-select" id="smartRefundActualAmount" type="text" inputmode="decimal" placeholder="请输入实际退款金额" aria-describedby="smartRefundActualAmountUnit smartRefundActualAmountError" required disabled />
+                <span class="smart-refund-amount-unit" id="smartRefundActualAmountUnit">元</span>
+              </div>
+              <div class="modal-field-error" id="smartRefundActualAmountError" aria-live="polite" hidden></div>
+            </div>
           </div>
 
           <div class="modal-form-row">
@@ -12929,7 +13060,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     const simDetailSpeedLimitState = { iccid: "", values: { rate: "", restoreNextMonth: true, remark: "" }, errors: {}, submitting: false, bound: false, appliedValues: {}, page: 1,
       dateRangeOpen: false, draftStart: "", draftEnd: "", dateRangeError: "", dateRangeViewMonth: "", returnFocus: null, previousBodyOverflow: "", previousBackgroundInert: false };
 
-    const simManualSpeedTemplateBase64 = "UEsDBBQAAAAIAOp4T11EroPn/wAAAJYCAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbK2Sy07DMBBFf8XytoqdskAIJemCxxJYlA8w9iSx4pc8bkn/HsctLFChm65G9r1zz2g0zWa2huwhovaupWtWUwJOeqXd0NL37XN1Rzddsz0EQJKtDls6phTuOUc5ghXIfACXld5HK1J+xoEHIScxAL+p61suvUvgUpWWDNo1j9CLnUnkac7fR2wEg5Q8HI0Lq6UiBKOlSFnne6d+UaoTgeXO4sFRB1xlA+VnCYvyN+DU95r3ELUC8iZiehE2u/hs+KeP04f3E/s/5MyUvu+1BOXlzuYWhiGCUDgCJGtYqcwK7VaX+cWMvJT1lQf5yb8wB6aDAbz2FkroN5mXQ+u+AFBLAwQUAAAACADqeE9dHEn3vqQAAAAWAQAACwAAAF9yZWxzLy5yZWxzjc/BDsIgDAbgVyG9O6YHY8zYLsZkVzMfAFnHyAYlgDrfXo7OePDY9P+/plWz2Jk9MERDTsC2KIGhU9QbpwVcu/PmAE1dXXCWKSfiaHxkueKigDElf+Q8qhGtjAV5dHkzULAy5TFo7qWapEa+K8s9D58GrE3W9gJC22+BdS+P/9g0DEbhidTdoks/TnwlsiyDxiRgmfmTwnQjmoqMAq8rvnqwfgNQSwMEFAAAAAgA6nhPXfqaw5HDAAAAEAEAAA8AAAB4bC93b3JrYm9vay54bWyNjz2OwkAMha8ycg8TKFYoSkKDkFJstXCAIXHIiMw4smeBkgsg0VIhDkfBLRjx01PZ1rO/55dN965TW2Sx5HMYDRNQ6CuqrV/nsFzMBxOYFtmOeLMi2qi47SWHNoQ+1VqqFp2RIfXoo9IQOxPiyGstPaOppUUMrtPjJPnRzlgPL0LK3zCoaWyFM6r+HfrwgjB2JsRfpbW9QJE9HeRdlTcOc/grf2/H6/18uh8uoJ5KWcdwoDi1seGyHoEuMv051p98xQNQSwMEFAAAAAgA6nhPXQPQUtK3AAAAlgEAABoAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc62QywrCMBBFfyXM3k7bhYiYuhHBregHhHT6oG0SMvH19wbFR6ELF66GO49zL7NaX4denMlza42ELElBkNG2bE0t4XjYzhawLlZ76lWIG9y0jkU8MSyhCcEtEVk3NChOrCMTJ5X1gwpR+hqd0p2qCfM0naP/ZsCYKXalBL8rMxCHm6Nf2LaqWk0bq08DmTBhgRfrO26IQoQqX1OQ8G4xPkqWRCrgdJj8n2E43HriT5Knftnj6MHFHVBLAwQUAAAACADqeE9df4gc6C8BAADuAQAAGAAAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbE2R3WrDMAyFX8XofnUaRhkjTiktY4VdDLqfazdRG9PYDrbWtHv6yS4LvUgiS0ffOSbV8mJ7ccYQjXcK5rMCBLrGt8YdFXx+vDw8wbKuRh9OsUMkwXIXFXREw7OUsenQ6jjzAzqeHHywmvgYjjIOAXWbl2wvy6JYSKuNg7rKvS+DY7yrRbLYe39Kh22roGDloB2K627oDXE2EOSHNzzQGvtewaoEoRsyZ3xnmYK9J/I2zUFE0sStQ/C/6EDWlZyM7msO0Pj+9hbWuGxi9SV/R9NSp6BcgGh+IqO/b415wl97TFUi3wiZudGk6yr4UYSs6zh2+fi//4rm2OWLsGFSrNKVFBjXG4c7CgxmPU8NA6nertfbTSWJPVJDNvwwezIoJ06ZN29xskLexZHTz6v/AFBLAwQUAAAACADqeE9dZmhXQ50BAAAhBAAADQAAAHhsL3N0eWxlcy54bWydk01PwzAMhv9KlDtk7QYC1BYhRCQuXACJa9q6XaR8VEmGNn49TtNtnYT4ujS24/ex4ybF7VYr8g7OS2tKmp0vKAHT2FaavqSvL/zsit5WhQ87Bc9rgEAw3/iSrkMYbhjzzRq08Od2AIM7nXVaBHRdz/zgQLQ+irRi+WJxybSQhlZFZ03wpLEbE0qaTwEs8kHehcImMsqqwggNyb8XStZOxiBLmelbs19pGqusI66vS8p5frFcrLIZalw8IqVSh56WNAWqYhAhgDMcHTLZL7sBSmqsgYQZ837I7p3YZfnF7wXeKtnGLvr7efsPd3zFecTU04Y0LWyhLenlaqTPiIda44JnrK1r8U/vT5nRfagqFHQB5U7267gGO8QaNgSr0Wil6K0RKhbYKyYDsQ0o9RwvyFt3wt52xGw01+ER28N7FSe9N7GhyUyY5ET+nJbYM+zyX1iy7Q78E/Xq+k9yIoZB7Z42ugbHx5seD/odNDtC82+h3KapTR5qjt4XBdk0l9nwT0Z/iJL4JEr6FMVqVrTeSBWk+WLsyGTH5159AlBLAQIUAxQAAAAIAOp4T11EroPn/wAAAJYCAAATAAAAAAAAAAAAAACAAQAAAABbQ29udGVudF9UeXBlc10ueG1sUEsBAhQDFAAAAAgA6nhPXRxJ976kAAAAFgEAAAsAAAAAAAAAAAAAAIABMAEAAF9yZWxzLy5yZWxzUEsBAhQDFAAAAAgA6nhPXfqaw5HDAAAAEAEAAA8AAAAAAAAAAAAAAIAB/QEAAHhsL3dvcmtib29rLnhtbFBLAQIUAxQAAAAIAOp4T10D0FLStwAAAJYBAAAaAAAAAAAAAAAAAACAAe0CAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1BLAQIUAxQAAAAIAOp4T11/iBzoLwEAAO4BAAAYAAAAAAAAAAAAAACAAdwDAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxQSwECFAMUAAAACADqeE9dZmhXQ50BAAAhBAAADQAAAAAAAAAAAAAAgAFBBQAAeGwvc3R5bGVzLnhtbFBLBQYAAAAABgAGAIABAAAJBwAAAAA=";
+    const iccidImportTemplateBase64 = "UEsDBBQAAAAIAOp4T11EroPn/wAAAJYCAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbK2Sy07DMBBFf8XytoqdskAIJemCxxJYlA8w9iSx4pc8bkn/HsctLFChm65G9r1zz2g0zWa2huwhovaupWtWUwJOeqXd0NL37XN1Rzddsz0EQJKtDls6phTuOUc5ghXIfACXld5HK1J+xoEHIScxAL+p61suvUvgUpWWDNo1j9CLnUnkac7fR2wEg5Q8HI0Lq6UiBKOlSFnne6d+UaoTgeXO4sFRB1xlA+VnCYvyN+DU95r3ELUC8iZiehE2u/hs+KeP04f3E/s/5MyUvu+1BOXlzuYWhiGCUDgCJGtYqcwK7VaX+cWMvJT1lQf5yb8wB6aDAbz2FkroN5mXQ+u+AFBLAwQUAAAACADqeE9dHEn3vqQAAAAWAQAACwAAAF9yZWxzLy5yZWxzjc/BDsIgDAbgVyG9O6YHY8zYLsZkVzMfAFnHyAYlgDrfXo7OePDY9P+/plWz2Jk9MERDTsC2KIGhU9QbpwVcu/PmAE1dXXCWKSfiaHxkueKigDElf+Q8qhGtjAV5dHkzULAy5TFo7qWapEa+K8s9D58GrE3W9gJC22+BdS+P/9g0DEbhidTdoks/TnwlsiyDxiRgmfmTwnQjmoqMAq8rvnqwfgNQSwMEFAAAAAgA6nhPXY7IbBKvAAAACQEAAA8AAAB4bC93b3JrYm9vay54bWyNj7sOwjAMRX8l8g4pDAhVfQxFSN3hA0Lr0qhNHNnh8flELexMtq/tY9+ifrtZPZHFki9ht81Aoe+ot/5ewvVy3hyhrooX8XQjmlSa9lLCGGPItZZuRGdkSwF96gzEzsRU8l1LYDS9jIjRzXqfZQftjPWwEnL+h0HDYDs8Ufdw6OMKYZxNTL/KaINAVSwX5BuVNw5LaJumPYFapLZPrkBxblPCbb8DXRX6t6V/xqoPUEsDBBQAAAAIAOp4T10D0FLStwAAAJYBAAAaAAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHOtkMsKwjAQRX8lzN5O24WImLoRwa3oB4R0+qBtEjLx9fcGxUehCxeuhjuPcy+zWl+HXpzJc2uNhCxJQZDRtmxNLeF42M4WsC5We+pViBvctI5FPDEsoQnBLRFZNzQoTqwjEyeV9YMKUfoandKdqgnzNJ2j/2bAmCl2pQS/KzMQh5ujX9i2qlpNG6tPA5kwYYEX6ztuiEKEKl9TkPBuMT5KlkQq4HSY/J9hONx64k+Sp37Z4+jBxR1QSwMEFAAAAAgA6nhPXX+IHOgvAQAA7gEAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxNkd1qwzAMhV/F6H51GkYZI04pLWOFXQy6n2s3URvT2A621rR7+skuC71IIktH3zkm1fJie3HGEI13CuazAgS6xrfGHRV8frw8PMGyrkYfTrFDJMFyFxV0RMOzlLHp0Oo48wM6nhx8sJr4GI4yDgF1m5dsL8uiWEirjYO6yr0vg2O8q0Wy2Ht/Sodtq6Bg5aAdiutu6A1xNhDkhzc80Br7XsGqBKEbMmd8Z5mCvSfyNs1BRNLErUPwv+hA1pWcjO5rDtD4/vYW1rhsYvUlf0fTUqegXIBofiKjv2+NecJfe0xVIt8ImbnRpOsq+FGErOs4dvn4v/+K5tjli7BhUqzSlRQY1xuHOwoMZj1PDQOp3q7X200liT1SQzb8MHsyKCdOmTdvcbJC3sWR08+r/wBQSwMEFAAAAAgA6nhPXWZoV0OdAQAAIQQAAA0AAAB4bC9zdHlsZXMueG1snZNNT8MwDIb/SpQ7ZO0GAtQWIUQkLlwAiWvaul2kfFRJhjZ+PU7TbZ2E+Lo0tuP3seMmxe1WK/IOzktrSpqdLygB09hWmr6kry/87IreVoUPOwXPa4BAMN/4kq5DGG4Y880atPDndgCDO511WgR0Xc/84EC0Poq0Yvliccm0kIZWRWdN8KSxGxNKmk8BLPJB3oXCJjLKqsIIDcm/F0rWTsYgS5npW7NfaRqrrCOur0vKeX6xXKyyGWpcPCKlUoeeljQFqmIQIYAzHB0y2S+7AUpqrIGEGfN+yO6d2GX5xe8F3irZxi76+3n7D3d8xXnE1NOGNC1soS3p5Wqkz4iHWuOCZ6yta/FP70+Z0X2oKhR0AeVO9uu4BjvEGjYEq9FopeitESoW2CsmA7ENKPUcL8hbd8LedsRsNNfhEdvDexUnvTexoclMmORE/pyW2DPs8l9Ysu0O/BP16vpPciKGQe2eNroGx8ebHg/6HTQ7QvNvodymqU0eao7eFwXZNJfZ8E9Gf4iS+CRK+hTFala03kgVpPli7Mhkx+defQJQSwECFAMUAAAACADqeE9dRK6D5/8AAACWAgAAEwAAAAAAAAAAAAAAgAEAAAAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLAQIUAxQAAAAIAOp4T10cSfe+pAAAABYBAAALAAAAAAAAAAAAAACAATABAABfcmVscy8ucmVsc1BLAQIUAxQAAAAIAOp4T12OyGwSrwAAAAkBAAAPAAAAAAAAAAAAAACAAf0BAAB4bC93b3JrYm9vay54bWxQSwECFAMUAAAACADqeE9dA9BS0rcAAACWAQAAGgAAAAAAAAAAAAAAgAHZAgAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHNQSwECFAMUAAAACADqeE9df4gc6C8BAADuAQAAGAAAAAAAAAAAAAAAgAHIAwAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sUEsBAhQDFAAAAAgA6nhPXWZoV0OdAQAAIQQAAA0AAAAAAAAAAAAAAIABLQUAAHhsL3N0eWxlcy54bWxQSwUGAAAAAAYABgCAAQAA9QYAAAAA";
 
     const speedLimitDateConfigs = {
       record: { state: speedLimitRecordState, prefix: "speedLimitRecord", label: "记录", maxDays: null, renderTable: renderSpeedLimitRecordTable },
@@ -13675,7 +13806,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     const smartRefundState = {
       iccid: "",
       packageOrderNo: "",
-      refundAmount: "",
+      settlement: null,
+      actualRefundAmount: "",
       screenshotName: "",
       customerNick: "",
       refundReason: "",
@@ -13731,6 +13863,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         packagePrice: "30.00",
         discountPrice: "5.00",
         actualPayPrice: "25.00",
+        settlement: { monthlyCents: 2500, usedMonths: 0.2, deductionCents: 500 },
         wechatPayNo: "WX202608180001",
         payTime: "2026-08-18 09:24:16",
         orderStatus: "已支付"
@@ -13744,6 +13877,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         packagePrice: "19.00",
         discountPrice: "0.00",
         actualPayPrice: "19.00",
+        settlement: { monthlyCents: 1900, usedMonths: 0, deductionCents: 0 },
         wechatPayNo: "WX202607220026",
         payTime: "2026-07-22 16:42:09",
         orderStatus: "已支付"
@@ -13757,6 +13891,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         packagePrice: "89.00",
         discountPrice: "10.00",
         actualPayPrice: "79.00",
+        settlement: { monthlyCents: 2633, usedMonths: 0, deductionCents: 0 },
         wechatPayNo: "WX202606150018",
         payTime: "2026-06-15 10:18:33",
         orderStatus: "已支付"
@@ -13770,6 +13905,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         packagePrice: "15.00",
         discountPrice: "0.00",
         actualPayPrice: "15.00",
+        settlement: { monthlyCents: 1500, usedMonths: 1, deductionCents: 1500 },
         wechatPayNo: "WX202605280012",
         payTime: "2026-05-28 14:06:45",
         orderStatus: "已退款"
@@ -13802,6 +13938,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         auditStatus: "未审核",
         refundStatus: "未退费",
         refundAmount: "25.00",
+        settlement: { rechargeCents: 2500, monthlyCents: 2500, usedMonths: 0, deductionCents: 0, refundableCents: 2500 },
         paymentScreenshot: "pay-202608180001.png",
         customerNick: "小熊手表用户",
         refundReason: "客户个人原因不想使用",
@@ -14016,6 +14153,48 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         createdAt: "2025-12-18 11:57:39"
       },
       {
+        packageName: "半年畅享套餐",
+        packageType: "半年套餐",
+        price: "69",
+        monthlyPrice: "11.50",
+        discountPrice: "65",
+        giftDays: "0",
+        wechatMonthlyPrice: "10.83",
+        validDays: "180",
+        voiceMinutes: "100",
+        trafficMb: "6144",
+        wechatVisible: true,
+        status: "上架",
+        merchant: "纽曼旺达京东专营店",
+        description: "180 天语音与流量套餐",
+        sort: "5",
+        rechargePolicy: "无",
+        remark: "-",
+        creator: "张楠",
+        createdAt: "2026-01-12 10:00:00"
+      },
+      {
+        packageName: "月度基础套餐",
+        packageType: "月套餐",
+        price: "19",
+        monthlyPrice: "19.00",
+        discountPrice: "16",
+        giftDays: "0",
+        wechatMonthlyPrice: "16.00",
+        validDays: "30",
+        voiceMinutes: "30",
+        trafficMb: "1024",
+        wechatVisible: true,
+        status: "上架",
+        merchant: "纽曼旺达京东专营店",
+        description: "30 天基础语音与流量套餐",
+        sort: "6",
+        rechargePolicy: "无",
+        remark: "-",
+        creator: "张楠",
+        createdAt: "2026-01-12 10:05:00"
+      },
+      {
         packageName: "年度守护套餐",
         packageType: "年套餐",
         price: "129",
@@ -14088,7 +14267,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       merchant: "",
       packageType: "",
       mode: "create",
-      editPackageName: ""
+      editPackageName: "",
+      speedStrategyId: ""
     };
     const userPackageDetailState = {
       packageName: ""
@@ -15491,11 +15671,42 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       input.focus();
     }
 
+    function smartRefundCents(value) {
+      const text = String(value ?? "").trim();
+      if (!/^\d+(?:\.\d{1,2})?$/.test(text)) return null;
+      const [yuan, fraction = ""] = text.split(".");
+      const cents = Number(yuan) * 100 + Number(fraction.padEnd(2, "0"));
+      return Number.isSafeInteger(cents) ? cents : null;
+    }
+
+    function smartRefundYuan(cents) {
+      return (cents / 100).toFixed(2);
+    }
+
+    function smartRefundOrderSettlement(order) {
+      if (!order?.settlement) return null;
+      const rechargeCents = smartRefundCents(order.actualPayPrice);
+      if (rechargeCents === null) return null;
+      const { monthlyCents, usedMonths, deductionCents } = order.settlement;
+      return { rechargeCents, monthlyCents, usedMonths, deductionCents, refundableCents: Math.max(0, rechargeCents - deductionCents) };
+    }
+
+    function setSmartRefundAmountError(message = "") {
+      const input = document.getElementById("smartRefundActualAmount");
+      const error = document.getElementById("smartRefundActualAmountError");
+      input.setAttribute("aria-invalid", String(Boolean(message)));
+      error.textContent = message;
+      error.hidden = !message;
+      if (message) input.focus();
+    }
+
     function resetSmartRefundForm(keepIccid = true) {
       const currentIccid = keepIccid ? smartRefundState.iccid : "";
       smartRefundState.iccid = currentIccid;
       smartRefundState.packageOrderNo = "";
-      smartRefundState.refundAmount = "";
+      smartRefundState.settlement = null;
+      smartRefundState.actualRefundAmount = "";
+      setSmartRefundAmountError();
       smartRefundState.screenshotName = "";
       smartRefundState.customerNick = "";
       smartRefundState.refundReason = "";
@@ -15516,7 +15727,19 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       const remarkInput = document.getElementById("smartRefundApplicantRemark");
       if (iccidInput) iccidInput.value = smartRefundState.iccid;
       if (orderInput) orderInput.value = smartRefundState.packageOrderNo;
-      if (amountInput) amountInput.value = smartRefundState.refundAmount;
+      const settlement = smartRefundState.settlement;
+      if (amountInput) amountInput.value = settlement ? smartRefundYuan(settlement.refundableCents) : "";
+      const breakdown = document.getElementById("smartRefundSettlementBreakdown");
+      if (settlement) {
+        const { rechargeCents, monthlyCents, usedMonths, deductionCents, refundableCents } = settlement;
+        breakdown.textContent = `充值金额${smartRefundYuan(rechargeCents)}元，月均${smartRefundYuan(monthlyCents)}元，已使用${usedMonths}月，扣除${smartRefundYuan(deductionCents)}元，可退${smartRefundYuan(refundableCents)}元`;
+      } else {
+        breakdown.textContent = smartRefundState.packageOrderNo ? "暂无该订单的系统结算明细" : "";
+      }
+      breakdown.hidden = !breakdown.textContent;
+      const actualInput = document.getElementById("smartRefundActualAmount");
+      actualInput.value = smartRefundState.actualRefundAmount;
+      actualInput.disabled = !smartRefundState.packageOrderNo;
       if (screenshotName) screenshotName.textContent = smartRefundState.screenshotName || "未选择图片";
       if (customerInput) customerInput.value = smartRefundState.customerNick;
       if (reasonSelect) {
@@ -15532,7 +15755,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       smartRefundState.iccid = editRow ? editRow.iccid : (iccid || "");
       if (editRow) {
         smartRefundState.packageOrderNo = editRow.packageOrderNo || "";
-        smartRefundState.refundAmount = editRow.refundAmount === "-" ? "" : (editRow.refundAmount || "");
+        const order = smartRefundOrderRows.find((row) => row.orderNo === editRow.packageOrderNo && row.iccid === editRow.iccid);
+        smartRefundState.settlement = editRow.settlement ?? smartRefundOrderSettlement(order);
+        smartRefundState.actualRefundAmount = editRow.refundAmount === "-" ? "" : (editRow.refundAmount || "");
+        setSmartRefundAmountError();
         smartRefundState.screenshotName = editRow.paymentScreenshot === "-" ? "" : (editRow.paymentScreenshot || "");
         smartRefundState.customerNick = editRow.customerNick === "-" ? "" : (editRow.customerNick || "");
         smartRefundState.refundReason = editRow.refundReason || "";
@@ -15598,10 +15824,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     }
 
     function chooseSmartRefundOrder(orderNo) {
-      const order = smartRefundOrderRows.find((row) => row.orderNo === orderNo);
+      const order = smartRefundOrderRows.find((row) => row.orderNo === orderNo && row.iccid === smartRefundState.iccid);
       if (!order) return;
-      smartRefundState.packageOrderNo = order.orderNo;
-      smartRefundState.refundAmount = order.actualPayPrice;
+      if (smartRefundState.packageOrderNo !== order.orderNo || !smartRefundState.settlement) {
+        smartRefundState.packageOrderNo = order.orderNo;
+        smartRefundState.settlement = smartRefundOrderSettlement(order);
+        smartRefundState.actualRefundAmount = smartRefundState.settlement ? smartRefundYuan(smartRefundState.settlement.refundableCents) : "";
+        setSmartRefundAmountError();
+      }
       syncSmartRefundForm();
       closeSmartRefundOrderModal();
     }
@@ -15684,6 +15914,29 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         showToast("请选择套餐订单号", "error");
         return;
       }
+      const actualCents = smartRefundCents(document.getElementById("smartRefundActualAmount").value);
+      const editRow = smartRefundRecordRows.find((row) => row.refundNo === smartRefundState.editingRefundNo);
+      const legacyCents = editRow?.packageOrderNo === smartRefundState.packageOrderNo
+        ? smartRefundCents(editRow.refundAmount) : null;
+      const refundableCents = smartRefundState.settlement?.refundableCents ?? legacyCents;
+      if (refundableCents === null) {
+        setSmartRefundAmountError("当前订单暂无可退款金额，请重新选择订单。");
+        return;
+      }
+      if (refundableCents === 0) {
+        setSmartRefundAmountError("当前订单无可退款金额。");
+        return;
+      }
+      if (actualCents === null || actualCents <= 0) {
+        setSmartRefundAmountError("请输入大于0且最多两位小数的实际退款金额。");
+        return;
+      }
+      if (actualCents > refundableCents) {
+        setSmartRefundAmountError("实际退款金额不能超过可退款金额。");
+        return;
+      }
+      setSmartRefundAmountError();
+      const refundAmount = smartRefundYuan(actualCents);
       if (!smartRefundState.screenshotName) {
         showToast("请上传付款截图", "error");
         return;
@@ -15697,10 +15950,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         return;
       }
       if (smartRefundState.editingRefundNo) {
-        const editRow = smartRefundRecordRows.find((row) => row.refundNo === smartRefundState.editingRefundNo);
         if (editRow) {
           editRow.packageOrderNo = smartRefundState.packageOrderNo;
-          editRow.refundAmount = smartRefundState.refundAmount || "-";
+          editRow.refundAmount = refundAmount;
+          editRow.settlement = smartRefundState.settlement;
           editRow.paymentScreenshot = smartRefundState.screenshotName || "-";
           editRow.customerNick = smartRefundState.customerNick;
           editRow.refundReason = smartRefundState.refundReason;
@@ -15717,7 +15970,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         packageOrderNo: smartRefundState.packageOrderNo,
         auditStatus: "未审核",
         refundStatus: "未退费",
-        refundAmount: smartRefundState.refundAmount || "-",
+        refundAmount,
+        settlement: smartRefundState.settlement,
         paymentScreenshot: smartRefundState.screenshotName || "-",
         customerNick: smartRefundState.customerNick || "-",
         refundReason: smartRefundState.refundReason,
@@ -16090,15 +16344,17 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     }
 
     function getUserPackageAvailableSpeedStrategies() {
-      return speedLimitRows.filter(strategy => strategy.usageEnabled === true && strategy.scope?.mode !== "iccid");
+      return speedLimitRows.filter(strategy => strategy.usageEnabled === true && (strategy.scope?.mode ?? "package") === "package");
     }
 
     function renderUserPackageSpeedStrategyOptions(selectedId = "") {
       const available = getUserPackageAvailableSpeedStrategies(), selected = String(selectedId || "");
       const unavailable = selected && !available.some(strategy => strategy.id === selected);
       const existing = unavailable ? speedLimitRows.find(strategy => strategy.id === selected) : null;
-      const unavailableLabel = existing ? `${existing.strategyName}（${selected}，已停用，请重新选择）` : `${selected}（策略不可用，请重新选择）`;
-      return `<option value="" disabled hidden ${selected ? "" : "selected"}>请选择限速策略</option>
+      const unavailableLabel = existing
+        ? `${existing.strategyName}（${selected}，${existing.usageEnabled ? "监测范围不可绑定套餐" : "已停用"}，请重新选择）`
+        : `${selected}（策略不可用，请重新选择）`;
+      return `<option value="" ${selected ? "" : "selected"}>不绑定限速策略</option>
         ${unavailable ? `<option value="${escapeHtml(selected)}" disabled selected>${escapeHtml(unavailableLabel)}</option>` : ""}
         ${available.map(strategy => `<option value="${escapeHtml(strategy.id)}" ${strategy.id === selected ? "selected" : ""}>${escapeHtml(strategy.strategyName)}（${escapeHtml(strategy.id)}）</option>`).join("")}`;
     }
@@ -16107,45 +16363,21 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       return typeof row.needsSpeedLimit === "boolean" ? row.needsSpeedLimit : shouldRenderUserPackageTraffic(row.packageType);
     }
 
-    function renderUserPackageSpeedRequirement(packageType) {
-      const required = shouldRenderUserPackageTraffic(packageType);
-      return '<div class="modal-form-row" id="userPackageNeedsSpeedLimitRow"><span class="modal-label" id="userPackageNeedsSpeedLimitLabel"><span class="required" aria-hidden="true">*</span>是否需要限速</span><div class="wc-radio-line" role="radiogroup" aria-labelledby="userPackageNeedsSpeedLimitLabel"><label for="userPackageNeedsSpeedLimitYes"><input id="userPackageNeedsSpeedLimitYes" name="userPackageNeedsSpeedLimit" type="radio" value="true" ' + (required ? 'checked' : '') + '>是</label><label for="userPackageNeedsSpeedLimitNo"><input id="userPackageNeedsSpeedLimitNo" name="userPackageNeedsSpeedLimit" type="radio" value="false" ' + (required ? '' : 'checked') + '>否</label></div></div>';
-    }
-
-    function syncUserPackageSpeedRequirement() {
-      const selected = document.querySelector('input[name="userPackageNeedsSpeedLimit"]:checked');
-      const required = selected?.value === "true";
-      const row = document.getElementById("userPackageSpeedLimitStrategyRow"), select = document.getElementById("userPackageSpeedLimitStrategy");
-      if (!row || !select) return;
-      row.hidden = !required; row.classList.toggle("is-hidden", !required);
-      select.disabled = !required; select.setAttribute("aria-required", String(required));
-      if (required) select.setAttribute("data-user-package-required", "限速策略");
-      else { select.removeAttribute("data-user-package-required"); setUserPackageUsageStrategyError(select); }
-    }
-
-    function renderUserPackageSpeedStrategyField() {
+    function renderUserPackageSpeedStrategyField(selectedId) {
       const empty = !getUserPackageAvailableSpeedStrategies().length;
       return `<div class="modal-form-row" id="userPackageSpeedLimitStrategyRow">
-        <label class="modal-label" for="userPackageSpeedLimitStrategy"><span class="required" aria-hidden="true">*</span>限速策略</label>
+        <label class="modal-label" for="userPackageSpeedLimitStrategy">限速策略</label>
         <div class="modal-field-control">
           <div class="user-package-select-wrap">
-            <select class="batch-select is-placeholder" id="userPackageSpeedLimitStrategy" data-user-package-speed-limit-strategy data-user-package-required="限速策略" aria-required="true" aria-invalid="false" aria-describedby="userPackageSpeedLimitStrategyError userPackageSpeedLimitStrategyHint">
-              ${renderUserPackageSpeedStrategyOptions()}
+            <select class="batch-select is-placeholder" id="userPackageSpeedLimitStrategy" data-user-package-speed-limit-strategy aria-required="false" aria-invalid="false" aria-describedby="userPackageSpeedLimitStrategyError userPackageSpeedLimitStrategyHint">
+              ${renderUserPackageSpeedStrategyOptions(selectedId)}
             </select>
             <button class="user-package-select-clear is-hidden" type="button" data-user-package-clear="userPackageSpeedLimitStrategy" aria-label="清空限速策略">×</button>
           </div>
           <div class="modal-field-error" id="userPackageSpeedLimitStrategyError" aria-live="polite"></div>
-          <div class="user-package-strategy-hint" id="userPackageSpeedLimitStrategyHint">${empty ? "暂无可绑定用户套餐的已开启限速规则，请先在规则中心创建或开启套餐方式的限速规则。" : ""}</div>
+          <div class="user-package-strategy-hint" id="userPackageSpeedLimitStrategyHint">${empty ? "暂无已开启的「指定商户套餐」限速规则。" : ""}</div>
         </div>
       </div>`;
-    }
-
-    function setUserPackageSpeedStrategyValue(strategyId) {
-      const select = document.getElementById("userPackageSpeedLimitStrategy");
-      if (!select) return;
-      const selectedId = strategyId && strategyId !== "-" ? String(strategyId) : "";
-      select.innerHTML = renderUserPackageSpeedStrategyOptions(selectedId); select.value = selectedId;
-      syncUserPackageSelectPlaceholder(select); setUserPackageUsageStrategyError(select);
     }
 
     function userPackageSpeedStrategyText(strategyId, snapshotName = "") {
@@ -16182,7 +16414,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         </div>
         ${renderUserPackageUsageStrategyField("流量用量科学计算策略", "userPackageTrafficUsageStrategy", "流量用量科学计算策略", true)}
       ` : "";
-      const speedStrategyRow = renderUserPackageSpeedStrategyField();
+      const speedStrategyRow = renderUserPackageSpeedStrategyField(userPackageCreateState.speedStrategyId);
       const voiceRow = shouldRenderUserPackageVoice(packageType)
         ? userPackageRequiredRow("语音分钟数", "userPackageVoiceMinutes", "number")
           + (shouldRenderUserPackageTraffic(packageType) ? renderUserPackageUsageStrategyField("语音用量科学计算策略", "userPackageVoiceUsageStrategy", "语音用量科学计算策略") : "")
@@ -16214,7 +16446,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             <button class="user-package-select-clear is-hidden" type="button" data-user-package-clear="userPackageRechargePolicy" aria-label="清空充值策略">×</button>
           </div>
         </div>
-        ${renderUserPackageSpeedRequirement(packageType)}
         ${speedStrategyRow}
         <div class="modal-form-row">
           <label class="modal-label" for="userPackageRemark">备注</label>
@@ -16227,9 +16458,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       bindUserPackageSelectPlaceholder(document.getElementById("userPackageRechargePolicy"));
       container.querySelectorAll("[data-user-package-strategy-type]").forEach(bindUserPackageUsageStrategySelect);
       const speedStrategySelect = document.getElementById("userPackageSpeedLimitStrategy");
-      if (speedStrategySelect) bindUserPackageUsageStrategySelect(speedStrategySelect);
-      container.querySelectorAll('input[name="userPackageNeedsSpeedLimit"]').forEach(input => input.addEventListener("change", syncUserPackageSpeedRequirement));
-      syncUserPackageSpeedRequirement();
+      bindUserPackageUsageStrategySelect(speedStrategySelect);
+      speedStrategySelect.addEventListener("change", () => {
+        userPackageCreateState.speedStrategyId = speedStrategySelect.value;
+      });
       syncUserPackageTrafficValue();
     }
 
@@ -16295,10 +16527,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       setUserPackageFormValue("userPackageSort", row.sort);
       setUserPackageFormValue("userPackageTag", row.packageTag);
       setUserPackageFormValue("userPackageRemark", row.remark);
-      document.getElementById("userPackageNeedsSpeedLimitYes").checked = userPackageNeedsSpeedLimit(row);
-      document.getElementById("userPackageNeedsSpeedLimitNo").checked = !userPackageNeedsSpeedLimit(row);
-      setUserPackageSpeedStrategyValue(row.speedLimitStrategyId);
-      syncUserPackageSpeedRequirement();
 
       const trafficType = document.getElementById("userPackageTrafficType");
       if (trafficType) {
@@ -16401,6 +16629,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       userPackageCreateState.packageType = "";
       userPackageCreateState.mode = "create";
       userPackageCreateState.editPackageName = "";
+      userPackageCreateState.speedStrategyId = "";
       document.getElementById("userPackageCreateTitle").textContent = "用户套餐新增";
       const merchantTrigger = document.getElementById("userPackageMerchantTrigger");
       document.getElementById("userPackageMerchantText").textContent = "请选择所属商户";
@@ -16424,6 +16653,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       resetUserPackageCreateModal();
       userPackageCreateState.mode = "edit";
       userPackageCreateState.editPackageName = packageName;
+      userPackageCreateState.speedStrategyId = row.speedLimitStrategyId === "-" ? "" : row.speedLimitStrategyId || "";
       document.getElementById("userPackageCreateTitle").textContent = "用户套餐编辑";
       fillUserPackageCreateForm(row);
       document.getElementById("userPackageCreateModal").classList.add("open");
@@ -16458,10 +16688,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         return;
       }
 
-      const speedChoice = document.querySelector('input[name="userPackageNeedsSpeedLimit"]:checked');
-      if (!speedChoice) { showToast("请选择是否需要限速", "error"); document.getElementById("userPackageNeedsSpeedLimitYes")?.focus(); return; }
-      const needsSpeedLimit = speedChoice.value === "true";
-      syncUserPackageSpeedRequirement();
+      const editing = userPackageCreateState.mode === "edit";
+      const editRow = editing ? userPackageRows.find(item => item.packageName === userPackageCreateState.editPackageName) : null;
+      if (editing && !editRow) {
+        showToast("未找到可编辑的用户套餐", "error");
+        return;
+      }
       const requiredFields = Array.from(document.querySelectorAll("#userPackageCreateFields [data-user-package-required]"));
       const missingField = requiredFields.find((field) => !field.disabled && !field.value.trim());
       if (missingField) {
@@ -16491,10 +16723,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       }
 
       const speedStrategySelect = document.getElementById("userPackageSpeedLimitStrategy");
-      const speedStrategy = needsSpeedLimit
-        ? getUserPackageAvailableSpeedStrategies().find(strategy => strategy.id === speedStrategySelect?.value) : null;
-      if (needsSpeedLimit && !speedStrategy) {
-        const message = "请选择已开启的限速策略";
+      const selectedSpeedId = speedStrategySelect.value;
+      const speedStrategy = selectedSpeedId ? getUserPackageAvailableSpeedStrategies().find(strategy => strategy.id === selectedSpeedId) : null;
+      if (selectedSpeedId && !speedStrategy) {
+        const message = "请选择已开启且监测范围为「指定商户套餐」的限速规则";
         setUserPackageUsageStrategyError(speedStrategySelect, message); showToast(message, "error");
         speedStrategySelect?.focus(); return;
       }
@@ -16517,18 +16749,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         sort: document.getElementById("userPackageSort").value.trim(),
         packageTag: document.getElementById("userPackageTag").value.trim() || "-",
         rechargePolicy: document.getElementById("userPackageRechargePolicy").value,
-        needsSpeedLimit,
+        needsSpeedLimit: Boolean(speedStrategy) || userPackageNeedsSpeedLimit(editRow || { packageType }),
         speedLimitStrategyId: speedStrategy?.id || "",
         speedLimitStrategyName: speedStrategy?.strategyName || "",
         remark: document.getElementById("userPackageRemark").value.trim() || "-"
       };
 
-      if (userPackageCreateState.mode === "edit") {
-        const editRow = userPackageRows.find((item) => item.packageName === userPackageCreateState.editPackageName);
-        if (!editRow) {
-          showToast("未找到可编辑的用户套餐", "error");
-          return;
-        }
+      if (editRow) {
         Object.assign(editRow, formPayload);
       } else {
         userPackageRows.unshift({
@@ -22744,9 +22971,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       }
     }
 
+    function downloadIccidImportTemplate(filename) {
+      const bytes = Uint8Array.from(atob(iccidImportTemplateBase64), character => character.charCodeAt(0));
+      downloadAdminBlob(new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), filename);
+    }
+
     function downloadSimManualSpeedTemplate() {
-      const bytes = Uint8Array.from(atob(simManualSpeedTemplateBase64), character => character.charCodeAt(0));
-      downloadAdminBlob(new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), "SIM卡限速导入模板.xlsx");
+      downloadIccidImportTemplate("SIM卡限速导入模板.xlsx");
       showToast("SIM卡限速导入模板已下载", "success");
     }
 
@@ -28156,11 +28387,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           packageType: "套餐类型，如日/月/季度/半年/年套餐、语音加油包、流量加油包。",
           wechatVisible: "控制微信端是否展示。",
           status: "套餐上架或下架状态。",
-          speedLimitStrategyId: "选择需要限速的套餐绑定的限速策略，展示策略名称和ID；选择不需要限速时显示--，保存时清除策略绑定。",
+          speedLimitStrategyId: "已绑定时展示限速策略名称和 ID，未绑定时显示 --。",
           action: "编辑套餐。"
         }),
-        functions: ["用户套餐新增：打开新增弹窗。", "编辑：打开与新增字段一致的编辑弹窗。", "点击套餐名称：进入套餐详情页。"],
-        businessRules: ["新增及编辑时在充值策略下方单选是否需要限速；普通套餐默认是，加油包默认否，均可切换。选择是时在是否需要限速下方展示限速策略并必选，选择否时隐藏、停止必填校验且保存时清除策略绑定。", "选择需要限速时，限速策略选项取规则中心中已开启的套餐方式限速规则，提交时重新检查有效性；不可用的历史绑定展示原ID并要求重新选择。选择否时不校验隐藏策略。", "列表在充值策略后显示绑定的限速策略，详情同步展示。", "固定流量时流量值和流量用量科学计算策略为必填。", "除语音加油包、流量加油包外，套餐须绑定语音用量科学计算策略，字段位于语音分钟数下方。", "仅可绑定对应类型的已启用科学计算策略；编辑时无效绑定须重新选择。科学计算管理菜单及页面已移除，现有策略数据与套餐绑定保留。", "不同套餐类型显示字段不同，具体以弹窗当前展示为准。"],
+        functions: ["用户套餐新增：打开新增弹窗。", "编辑：打开编辑弹窗并展示现有配置。", "点击套餐名称：进入套餐详情页。"],
+        businessRules: ["新增及编辑时可直接选择限速策略，也可保存为不绑定。编辑已绑定的套餐时，选择不绑定并保存可解除套餐与该策略的绑定。", "限速策略选项取规则中心中已开启的「指定商户套餐」规则。提交时重新检查所选策略，历史绑定不可用时可重新选择或清空。", "列表在充值策略后显示绑定的限速策略，详情同步展示。", "固定流量时流量值和流量用量科学计算策略为必填。", "除语音加油包、流量加油包外，套餐须绑定语音用量科学计算策略，字段位于语音分钟数下方。", "仅可绑定对应类型的已启用科学计算策略；编辑时无效绑定须重新选择。科学计算管理菜单及页面已移除，现有策略数据与套餐绑定保留。", "不同套餐类型显示字段不同，具体以弹窗当前展示为准。"],
         interactions: ["弹窗下拉框可清空恢复初始状态。", "详情页按左右结构展示字段和值。"]
       },
       userPackageDetailPage: {
@@ -30008,6 +30239,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     });
     document.getElementById("clearSmartRefundBtn").addEventListener("click", () => resetSmartRefundForm(true));
     document.getElementById("submitSmartRefundBtn").addEventListener("click", submitSmartRefundApplication);
+    document.getElementById("smartRefundActualAmount").addEventListener("input", (event) => {
+      smartRefundState.actualRefundAmount = event.target.value;
+      setSmartRefundAmountError();
+    });
     document.getElementById("closeSmartRefundOrderModal").addEventListener("click", closeSmartRefundOrderModal);
     document.getElementById("cancelSmartRefundOrderBtn").addEventListener("click", closeSmartRefundOrderModal);
     document.getElementById("smartRefundOrderModal").addEventListener("click", (event) => {
@@ -30500,7 +30735,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   C.esc=escapeHtml; C.clone=value=>JSON.parse(JSON.stringify(value)); C.toast=showToast;
   C.now=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;};
   C.id=prefix=>`${prefix}-${Date.now().toString(36)}-${crypto.randomUUID().slice(0,8)}`;
-  const triggerTypePrefixes=Object.freeze({'限速策略':'XSCL','流量用量监测':'LLYLJC'});
+  const voiceRuleType='语音分钟数用量监测';
+  C.ruleTypeOptions=[
+    {id:'流量用量监测',name:'流量用量监测'},
+    {id:voiceRuleType,name:voiceRuleType},
+    {id:'限速策略',name:'限速规则'}
+  ];
+  const trafficMetric={event:'traffic',label:'数据使用量',queryLabel:'流量',unit:'MB',usageKey:'usageMB',currentVariable:'当前流量',thresholdVariable:'流量阈值',restoreService:'流量数据服务'};
+  const voiceMetric={event:'voice',label:'语音用量',queryLabel:'语音用量',unit:'分钟',usageKey:'usageMinutes',currentVariable:'当前语音用量',thresholdVariable:'语音用量阈值',restoreService:'语言服务'};
+  C.monitorMetric=type=>type===voiceRuleType?voiceMetric:trafficMetric;
+  const triggerTypePrefixes=Object.freeze({'限速策略':'XSCL','流量用量监测':'LLYLJC',[voiceRuleType]:'YYYLJC'});
   const reservedTriggerIds=new Set(),triggerIdCache=new Map();
   C.createTriggerId=(ruleType,triggeredAt,sourceKey='')=>{
     const prefix=triggerTypePrefixes[ruleType];
@@ -30522,9 +30766,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     throw new Error('该策略类型当天的触发记录ID已用尽，请调整编号规则后重试');
   };
   C.types=[{id:'email',name:'邮箱'},{id:'wechat',name:'企业微信'},{id:'sms',name:'短信通知'},{id:'inapp',name:'站内通知'}];
-  C.events=[{id:'traffic',name:'流量超阈值'},{id:'batch',name:'批量任务执行完成'},{id:'query',name:'卡流量查询完成'}];
-  C.monitorNote='规则生效后，系统将于每日凌晨 01:50 执行 SIM 卡流量批量查询任务，并根据监测规则识别、记录触发规则的 SIM 卡。待本次批量查询任务全部执行完成后，系统将汇总触发规则的 SIM 卡信息，并通知对应业务人员。';
-  C.typeHint=()=>`<span class="header-tip-icon wc-tooltip" tabindex="0" aria-label="${C.esc(C.monitorNote)}">i</span>`;
+  C.events=[{id:'traffic',name:'流量超阈值'},{id:'voice',name:'语音用量超阈值'},{id:'batch',name:'批量任务执行完成'},{id:'query',name:'卡流量查询完成'}];
+  C.monitorNote=type=>'规则生效后，系统将于每日凌晨 01:50 执行 SIM 卡'+C.monitorMetric(type).queryLabel+
+    '批量查询任务，并根据监测规则识别、记录触发规则的 SIM 卡。待本次批量查询任务全部执行完成后，系统将汇总触发规则的 SIM 卡信息，并通知对应业务人员。';
+  C.typeHint=type=>{
+    const note=C.esc(C.monitorNote(type));
+    return `<span class="header-tip-icon wc-tooltip" tabindex="0" aria-label="${note}" data-wc-tooltip="${note}">i</span>`;
+  };
   C.input=(name,value='',extra='')=>`<input class="control" id="wc-${C.esc(name)}" name="${C.esc(name)}" value="${C.esc(value??'')}" ${extra}>`;
   C.select=(name,value,options,placeholder='请选择')=>`<select class="control" id="wc-${C.esc(name)}" name="${C.esc(name)}">${placeholder?`<option value="" disabled hidden ${value?'':'selected'}>${C.esc(placeholder)}</option>`:''}${options.map(o=>{const v=typeof o==='object'?o.id:o,t=typeof o==='object'?o.name:o;return `<option value="${C.esc(v)}" ${String(value??'')===String(v)?'selected':''}>${C.esc(t)}</option>`;}).join('')}</select>`;
   C.field=(label,html,required=false)=>{const id=html.match(/\bid="([^"]+)"/);return `<div class="wc-field"><${id?'label for="'+id[1]+'"':'span'}>${required?'<span class="required" aria-hidden="true">*</span> ':''}${C.esc(label)}</${id?'label':'span'}><div>${html}</div></div>`;};
@@ -30543,7 +30791,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   const hideTooltip=()=>{cancelTooltipHide();tooltip.hidden=true;unlinkTooltip();tooltipTarget=null;};
   const showTooltip=target=>{
     cancelTooltipHide();if(tooltipTarget!==target)unlinkTooltip();tooltipTarget=target;
-    tooltip.textContent=target.dataset.wcTooltip||C.monitorNote;tooltip.scrollTop=0;tooltip.hidden=false;
+    tooltip.textContent=target.dataset.wcTooltip||C.monitorNote();tooltip.scrollTop=0;tooltip.hidden=false;
     const ids=(target.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean);if(!ids.includes(tooltip.id))ids.push(tooltip.id);target.setAttribute('aria-describedby',ids.join(' '));
     const rect=target.getBoundingClientRect(),vw=window.innerWidth||innerWidth,vh=window.innerHeight||innerHeight,width=Math.max(1,Math.min(target.dataset.wcTooltip?520:440,vw-24));
     tooltip.style.width=width+'px';tooltip.style.left=Math.max(12,Math.min(rect.left,vw-width-12))+'px';
@@ -30659,19 +30907,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   window.addEventListener('resize',()=>C.closeQuerySelects());
 
   C.parseIccids=text=>{const valid=[],invalid=[],seen=new Set();let duplicates=0;String(text||'').replace(/^\ufeff/,'').split(/[\s,，;；、]+/).filter(Boolean).forEach(token=>{const value=token.replace(/^['"]|['"]$/g,'');if(value.toUpperCase()==='ICCID')return;if(!/^\d{10,22}$/.test(value)){invalid.push(value);return;}if(seen.has(value))duplicates++;else{seen.add(value);valid.push(value);}});return {valid,invalid,duplicates};};
-  C.parseFile=async file=>{
-    if(!file||!file.size)throw new Error('文件为空，请重新选择');if(file.size>10*1024*1024)throw new Error('文件不能超过10MB');const ext=file.name.split('.').pop().toLowerCase();if(!['txt','csv','xlsx','xls'].includes(ext))throw new Error('请选择 TXT、CSV、XLSX 或 XLS 文件');
-    if(ext==='txt')return {...C.parseIccids(await file.text()),fileName:file.name};
-    const X=globalThis.XLSX;if(!X?.read)throw new Error('文件解析组件未就绪');let data=ext==='csv'?await file.text():new Uint8Array(await file.arrayBuffer());
-    if(ext==='xlsx'&&!(data[0]===0x50&&data[1]===0x4b)||ext==='xls'&&!(data[0]===0xd0&&data[1]===0xcf))throw new Error('文件内容与扩展名不符');
-    let book;try{book=X.read(data,{type:ext==='csv'?'string':'array',raw:true,cellFormula:true,cellHTML:false,sheets:0});}catch{throw new Error('无法解析文件，请检查文件是否损坏或加密');}
-    const sheet=book.Sheets[book.SheetNames[0]];if(!sheet?.['!ref'])throw new Error('文件中没有可识别的ICCID');const range=X.utils.decode_range(sheet['!ref']);if(range.e.r>100000||range.e.c>1000)throw new Error('工作表范围过大，请仅保留ICCID列后重试');let col=range.s.c,start=range.s.r,header=false;
-    for(let c=range.s.c;c<=range.e.c;c++){if(String(sheet[X.utils.encode_cell({r:start,c})]?.v??'').trim().toUpperCase()==='ICCID'){col=c;header=true;break;}}
-    if(header)start++;else if(range.e.c!==range.s.c)throw new Error('请在首行提供ICCID列标题');const values=[];
-    for(let r=start;r<=range.e.r;r++){const cell=sheet[X.utils.encode_cell({r,c:col})];if(!cell||cell.v==null||String(cell.v).trim()==='')continue;if(cell.f||cell.t==='n')throw new Error(`第${r+1}行ICCID是数值或公式，请改为文本，避免号码精度丢失`);values.push(String(cell.v));}
-    return {...C.parseIccids(values.join('\n')),fileName:file.name};
-  };
-  C.downloadTemplate=()=>C.csv('规则ICCID导入模板.csv',[{key:'iccid',label:'ICCID'}],[{iccid:'8986044219231000841'}]);
   const overlayStack=[];
   C.modal=({title,html,onSave,saveText='保存',width=720,drawer=false,confirm=false})=>{
     const id=C.id('wc-dialog'),mask=document.createElement('div');mask.id=id;mask.className='modal-mask wc-modal-mask'+(drawer?' wc-drawer-mask':'');mask.innerHTML=`<section class="modal wc-modal" style="--wc-modal-width:${Number(width)}px" role="${confirm?'alertdialog':'dialog'}" aria-modal="true" aria-labelledby="${id}-title"><header class="modal-head wc-modal-head"><h2 id="${id}-title">${C.esc(title)}</h2><button class="close wc-close" type="button" aria-label="关闭">×</button></header><div class="modal-body wc-modal-body"><form novalidate>${html}<div class="wc-modal-error wc-error" role="alert" hidden></div></form></div><footer class="modal-foot wc-modal-footer"><button class="btn secondary" type="button" data-wc-cancel>${onSave?'取消':'关闭'}</button>${onSave?`<button class="btn" type="button" data-wc-save>${C.esc(saveText)}</button>`:''}</footer></section>`;
@@ -30691,7 +30926,20 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     {id:'CH-WECHAT-001',type:'wechat',name:'运营企业微信',enabled:true,remark:'演示渠道',updatedAt:time,operator:'张敏',config:{corpId:'demo-corp',agentId:'1000002',secret:'demo-secret'}},
     {id:'CH-SMS-001',type:'sms',name:'运营短信',enabled:true,remark:'演示渠道',updatedAt:time,operator:'张敏',config:{secretId:'demo-secret-id',secretKey:'demo-secret-key',appId:'140000001'}},
     {id:'CH-INAPP-001',type:'inapp',name:'系统站内通知',enabled:true,remark:'系统内置',updatedAt:time,operator:'系统',config:{}}
-  ],templates:C.types.map(type=>({id:'TPL-'+type.id.toUpperCase()+'-001',type:type.id,name:'流量用量提醒',event:'traffic',title:'流量用量监测提醒',body:type.id==='sms'?'设备{{1}}流量达到{{2}}MB，请关注。':'设备{{设备编号}}当前流量为{{当前流量}}MB，触发时间：{{触发时间}}。',variables:type.id==='sms'?['1','2']:['设备编号','当前流量','触发时间'],attachment:false,channelId:type.id==='sms'?'CH-SMS-001':undefined,providerTemplateId:type.id==='sms'?'SMS_TRAFFIC_001':undefined,variableOrder:type.id==='sms'?['设备编号','当前流量']:undefined,updatedAt:time,operator:'张敏'})),cards:writableRows.map(row=>({...C.clone(row),group:row.cardGroup||'',usageMB:({'8986044219231000841':780,'8986044219231000842':420,'8986044219231000843':120,'8986044219231000844':990})[row.iccid]??360})),batches:[],triggers:[],triggerDetails:[],notifications:[],views:{}};
+  ],templates:C.types.map(type=>({id:'TPL-'+type.id.toUpperCase()+'-001',type:type.id,name:'流量用量提醒',event:'traffic',title:'流量用量监测提醒',body:type.id==='sms'?'设备{{1}}流量达到{{2}}MB，请关注。':'设备{{设备编号}}当前流量为{{当前流量}}MB，触发时间：{{触发时间}}。',variables:type.id==='sms'?['1','2']:['设备编号','当前流量','触发时间'],attachment:false,channelId:type.id==='sms'?'CH-SMS-001':undefined,providerTemplateId:type.id==='sms'?'SMS_TRAFFIC_001':undefined,variableOrder:type.id==='sms'?['设备编号','当前流量']:undefined,updatedAt:time,operator:'张敏'})),cards:writableRows.map(row=>({...C.clone(row),group:row.cardGroup||'',usageMB:({'8986044219231000841':780,'8986044219231000842':420,'8986044219231000843':120,'8986044219231000844':990})[row.iccid]??360,
+    usageMinutes:({'8986044219231000841':48,'8986044219231000842':12,'8986044219231000843':0,'8986044219231000844':95})[row.iccid]??0
+  })),batches:[],triggers:[],triggerDetails:[],notifications:[],views:{}};
+  C.store.templates.push(...C.types.map(type=>{
+    const sms=type.id==='sms';
+    const variables=['设备编号',voiceMetric.currentVariable,voiceMetric.thresholdVariable,'触发时间'];
+    return {
+      id:'TPL-'+type.id.toUpperCase()+'-VOICE',type:type.id,event:'voice',name:'语音分钟数用量提醒',title:'语音分钟数用量监测提醒',
+      body:sms?'设备{{1}}当前语音用量为{{2}}分钟，达到阈值{{3}}分钟。':'设备{{设备编号}}当前语音用量为{{当前语音用量}}分钟，触发时间：{{触发时间}}。',
+      variables:sms?['1','2','3']:variables,variableOrder:sms?variables.slice(0,3):undefined,
+      channelId:sms?'CH-SMS-001':undefined,providerTemplateId:sms?'SMS_VOICE_001':undefined,
+      attachment:false,updatedAt:time,operator:'张敏'
+    };
+  }));
   C.defaultNotification=()=>({timeMode:'immediate',time:'',methods:['email','inapp'],bindings:{email:{channelId:'CH-EMAIL-001',templateId:'TPL-EMAIL-001'},inapp:{channelId:'CH-INAPP-001',templateId:'TPL-INAPP-001'}}});
   C.store.rules=[{id:'RULE-20261015-001',name:'月累计流量用量提醒',type:'流量用量监测',enabled:true,remark:'演示规则，监测与发送均为模拟',scope:{mode:'range',entry:'file',iccids:[],fileName:'',manualText:'',merchant:'',group:'',supplier:'',operator:''},monitor:{mode:'threshold',thresholds:[300,600],interval:null,action:'notify',restoreNextMonth:true},effective:{mode:'immediate',month:'',at:'2026-10-01 00:00:00'},notification:{mode:'unified',recipientIds:['acct-admin','acct-wang'],unified:C.defaultNotification(),individual:{}},createdAt:'2026-10-01 09:00:00',updatedAt:time,operator:'张敏'}];
   const waiting=C.clone(C.store.rules[0]);Object.assign(waiting,{id:'RULE-20261015-002',name:'指定卡片流量预警',enabled:false});waiting.scope={mode:'iccid',entry:'manual',iccids:C.store.cards.slice(0,2).map(c=>c.iccid),manualText:C.store.cards.slice(0,2).map(c=>c.iccid).join('\n'),fileName:'',merchant:'',group:'',supplier:'',operator:''};waiting.notification={mode:'individual',recipientIds:['acct-admin','acct-li'],unified:C.defaultNotification(),individual:{'acct-admin':C.defaultNotification(),'acct-li':{timeMode:'specified',time:'10:30',methods:['wechat'],bindings:{wechat:{channelId:'CH-WECHAT-001',templateId:'TPL-WECHAT-001'}}}}};C.store.rules.push(waiting);
@@ -30704,21 +30952,60 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   C.createNotification=(rule,trigger,batch,outcome='pending')=>{
     if(batch.status!=='completed')throw new Error('本轮查询任务未全部完成，尚不能创建通知任务');
     const task={id:C.id('NOTICE'),batchId:batch.id,triggerId:trigger.id,ruleId:rule.id,ruleName:rule.name,ruleSnapshot:C.clone(rule),triggeredAt:trigger.triggeredAt,cardIds:[...trigger.cardIds],messages:[],completedAt:''};
-    const methods=C.types.map(t=>t.id);let ordinal=0;
+    const methods=C.types.map(t=>t.id),metric=C.monitorMetric(rule.type);let ordinal=0;
+    const batchCards=new Map((batch.cards||C.store.cards).map(card=>[card.iccid,card]));
+    const payload={
+      设备编号:trigger.cardIds.join('、'),
+      [metric.currentVariable]:trigger.cardIds.map(id=>batchCards.get(id)?.[metric.usageKey]??'--').join('、'),
+      [metric.thresholdVariable]:(rule.monitor.thresholds||[]).join('、'),
+      触发时间:trigger.triggeredAt
+    };
     rule.notification.recipientIds.forEach(accountId=>{const recipient=C.store.accounts.find(a=>a.id===accountId);const setting=rule.notification.mode==='individual'?rule.notification.individual[accountId]:rule.notification.unified;if(!recipient||!setting)return;(setting.methods||[]).filter(m=>methods.includes(m)).forEach(method=>{
       const binding=setting.bindings[method]||{},channel=C.store.channels.find(c=>c.id===binding.channelId&&c.type===method),template=C.store.templates.find(t=>t.id===binding.templateId&&t.type===method);const pending=outcome==='pending'||setting.timeMode==='specified';let status=pending?'发送中':outcome==='failure'?'失败':outcome==='mixed'&&ordinal%2===1?'失败':'成功';let reason=status==='失败'?'模拟发送失败：服务商返回演示错误':'';
       // Missing dependencies remain explicit failures in this simulation, never borrowed from another config.
       if(!channel||!channel.enabled||!template){status='失败';reason='当前绑定渠道已停用/删除或模板不存在（模拟校验）';}
-      const payload={设备编号:trigger.cardIds.join('、'),当前流量:trigger.cardIds.map(id=>C.store.cards.find(c=>c.iccid===id)?.usageMB??'--').join('、'),流量阈值:(rule.monitor.thresholds||[]).join('、'),触发时间:trigger.triggeredAt};let content=template?.body||'';content=content.replace(/\{\{([^}]+)\}\}/g,(all,key)=>/^\d+$/.test(key)?payload[(template.variableOrder||[])[Number(key)-1]]??all:payload[key]??all);
-      if(template?.event!=='traffic'||/\{\{[^}]+\}\}/.test(content)){status='失败';reason='模拟校验：模板变量缺少本次流量监测数据，待确认变量缺失处理策略';}
+      let content=template?.body||'';content=content.replace(/\{\{([^}]+)\}\}/g,(all,key)=>/^\d+$/.test(key)?payload[(template.variableOrder||[])[Number(key)-1]]??all:payload[key]??all);
+      if(template?.event!==metric.event||/\{\{[^}]+\}\}/.test(content)){status='失败';reason='模拟校验：模板变量缺少本次'+metric.queryLabel+'监测数据，待确认变量缺失处理策略';}
       if(template?.type==='sms'&&template.channelId&&template.channelId!==binding.channelId){status='失败';reason='模拟校验：短信模板不属于所选渠道';}
       const destination=method==='email'?recipient.email:method==='sms'?recipient.mobile:method==='wechat'?recipient.wechatId:recipient.account;if(!destination){status='失败';reason='模拟校验：通知对象缺少该方式的接收信息';}
       task.messages.push({id:C.id('MSG'),notificationId:task.id,accountId,recipientSnapshot:C.clone(recipient),method,channelId:binding.channelId||'',channelSnapshot:channel?C.clone(channel):null,templateId:binding.templateId||'',templateSnapshot:template?C.clone(template):null,content,status,failureReason:reason,sentAt:status==='发送中'?'':C.now(),scheduledAt:setting.timeMode==='specified'?setting.time:''});ordinal++;
     });});
-    if(!task.messages.some(m=>m.status==='发送中'))task.completedAt=C.now();C.store.notifications.unshift(task);trigger.notificationId=task.id;C.store.triggerDetails.filter(d=>d.triggerId===trigger.id).forEach(d=>d.notificationId=task.id);C.emit();return task;
+    if(!task.messages.some(m=>m.status==='发送中'))task.completedAt=C.now();
+    C.store.notifications.unshift(task);
+    trigger.notificationId=task.id;
+    C.store.triggerDetails.filter(d=>d.triggerId===trigger.id).forEach(d=>d.notificationId=task.id);
+    C.emit();
+    C.presentNotification?.(task);
+    return task;
   };
-  C.startSimulation=ruleId=>{const rule=C.store.rules.find(r=>r.id===ruleId);if(!rule)throw new Error('规则不存在');if(rule.type==='限速策略')throw new Error('限速策略由指定ICCID或绑定套餐的月用量触发，不通过通知监测模拟执行');if(!rule.enabled)throw new Error('规则已关闭，本轮不执行');if(rule.effective.at>C.now())throw new Error('规则尚未达到生效时间');if(rule.monitor.mode==='interval')throw new Error('间隔提醒基准及跨间隔补发口径待确认，本原型不模拟自动间隔判定');const cards=C.store.cards.filter(card=>rule.scope.mode==='iccid'?rule.scope.iccids.includes(card.iccid):['merchant','group','supplier','operator'].every(key=>!rule.scope[key]||rule.scope[key]===card[key]));const batch={id:C.id('QUERY'),ruleId,ruleSnapshot:C.clone(rule),startedAt:C.now(),completedAt:'',status:'running',cards:C.clone(cards)};C.store.batches.unshift(batch);return batch;};
-  C.finishSimulation=(batchId,outcome='pending')=>{const batch=C.store.batches.find(b=>b.id===batchId);if(!batch)throw new Error('模拟批次不存在');if(batch.status!=='running')throw new Error('本轮查询已经完成，请勿重复提交');const rule=batch.ruleSnapshot;const hits=batch.cards.filter(card=>rule.monitor.thresholds.some(value=>card.usageMB>=Number(value)));const triggeredAt=C.now(),triggerId=hits.length?C.createTriggerId(rule.type,triggeredAt,'query:'+batch.id):'';batch.status='completed';batch.completedAt=C.now();if(!hits.length)return null;const trigger={id:triggerId,batchId:batch.id,ruleId:rule.id,ruleName:rule.name,ruleType:rule.type,ruleSnapshot:C.clone(rule),triggeredAt,cardIds:hits.map(c=>c.iccid),notificationId:''};C.store.triggers.unshift(trigger);hits.forEach(card=>C.store.triggerDetails.push({id:C.id('HIT'),triggerId:trigger.id,ruleId:rule.id,ruleName:rule.name,ruleType:rule.type,triggeredAt:trigger.triggeredAt,msisdn:card.msisdn,iccid:card.iccid,merchant:card.merchant,supplier:card.supplier,operator:card.operator,usageMB:card.usageMB,condition:'单卡累计数据使用量达到 '+rule.monitor.thresholds.filter(v=>card.usageMB>=Number(v)).join(' / ')+' MB',action:rule.monitor.action==='closeData'?'通知并关闭流量数据服务':'仅通知',actionResult:'成功',notificationId:'',actionSnapshot:{simulated:true,requestedAction:rule.monitor.action,restoreNextMonth:rule.monitor.restoreNextMonth}}));return {trigger,notification:C.createNotification(rule,trigger,batch,outcome)};};
+  C.startSimulation=ruleId=>{const rule=C.store.rules.find(r=>r.id===ruleId);if(!rule)throw new Error('规则不存在');if(rule.type==='限速策略')throw new Error('限速规则按配置范围和月用量触发，请在限速管理查看记录');if(!rule.enabled)throw new Error('规则已关闭，本轮不执行');if(rule.effective.at>C.now())throw new Error('规则尚未达到生效时间');if(rule.monitor.mode==='interval')throw new Error('间隔提醒基准及跨间隔补发口径待确认，本原型不模拟自动间隔判定');const cards=C.rulesModule.cardsInScope(rule,C.store.cards);const batch={id:C.id('QUERY'),ruleId,ruleSnapshot:C.clone(rule),startedAt:C.now(),completedAt:'',status:'running',cards:C.clone(cards)};C.store.batches.unshift(batch);return batch;};
+  C.finishSimulation=(batchId,outcome='pending')=>{
+    const batch=C.store.batches.find(item=>item.id===batchId);
+    if(!batch)throw new Error('模拟批次不存在');
+    if(batch.status!=='running')throw new Error('本轮查询已经完成，请勿重复提交');
+    const rule=batch.ruleSnapshot,metric=C.monitorMetric(rule.type);
+    const hits=batch.cards.map(card=>{
+      const usage=card[metric.usageKey];
+      const thresholds=usage==null?[]:rule.monitor.thresholds.filter(value=>Number(usage)>=Number(value));
+      return {card,usage,thresholds};
+    }).filter(hit=>hit.thresholds.length>0);
+    const triggeredAt=C.now();
+    const triggerId=hits.length?C.createTriggerId(rule.type,triggeredAt,'query:'+batch.id):'';
+    batch.status='completed';
+    batch.completedAt=C.now();
+    if(!hits.length)return null;
+    const trigger={id:triggerId,batchId:batch.id,ruleId:rule.id,ruleName:rule.name,ruleType:rule.type,
+      ruleSnapshot:C.clone(rule),triggeredAt,cardIds:hits.map(({card})=>card.iccid),notificationId:''};
+    C.store.triggers.unshift(trigger);
+    hits.forEach(({card,usage,thresholds})=>C.store.triggerDetails.push({
+      id:C.id('HIT'),triggerId:trigger.id,ruleId:rule.id,ruleName:rule.name,ruleType:rule.type,triggeredAt,
+      msisdn:card.msisdn,iccid:card.iccid,merchant:card.merchant,supplier:card.supplier,operator:card.operator,
+      [metric.usageKey]:usage,condition:'单卡累计'+metric.label+'达到 '+thresholds.join(' / ')+' '+metric.unit,
+      action:rule.monitor.action==='closeData'?'通知并关闭流量数据服务':'仅通知',actionResult:'成功',notificationId:'',
+      actionSnapshot:{simulated:true,requestedAction:rule.monitor.action,restoreNextMonth:rule.monitor.restoreNextMonth}
+    }));
+    return {trigger,notification:C.createNotification(rule,trigger,batch,outcome)};
+  };
   // Explicit historical simulation samples; each task keeps independent immutable source snapshots.
   ['success','mixed','failure','pending'].forEach((outcome,index)=>{const rule=C.clone(C.store.rules[0]);const batch={id:'QUERY-DEMO-'+(index+1),ruleId:rule.id,ruleSnapshot:C.clone(rule),startedAt:`2026-10-${12+index} 01:50:00`,completedAt:`2026-10-${12+index} 02:05:00`,status:'completed',cards:C.clone(C.store.cards.slice(0,2))};C.store.batches.push(batch);const trigger={id:C.createTriggerId(rule.type,`2026-10-${12+index} 02:04:00`,'query:'+batch.id),batchId:batch.id,ruleId:rule.id,ruleName:rule.name,ruleType:rule.type,ruleSnapshot:C.clone(rule),triggeredAt:`2026-10-${12+index} 02:04:00`,cardIds:batch.cards.map(c=>c.iccid),notificationId:''};C.store.triggers.push(trigger);batch.cards.forEach(card=>C.store.triggerDetails.push({id:C.id('HIT'),triggerId:trigger.id,ruleId:rule.id,ruleName:rule.name,ruleType:rule.type,triggeredAt:trigger.triggeredAt,msisdn:card.msisdn,iccid:card.iccid,merchant:card.merchant,supplier:card.supplier,operator:card.operator,usageMB:card.usageMB,condition:'单卡累计数据使用量达到 300 MB',action:'仅通知',actionResult:'成功',notificationId:''}));const task=C.createNotification(rule,trigger,batch,outcome);task.id='NOTICE-DEMO-'+(index+1);task.messages.forEach(message=>message.notificationId=task.id);trigger.notificationId=task.id;C.store.triggerDetails.filter(d=>d.triggerId===trigger.id).forEach(d=>d.notificationId=task.id);task.messages.forEach(m=>{if(m.status!=='发送中')m.sentAt=batch.completedAt;});task.completedAt=outcome==='pending'?'':batch.completedAt;});
   const titles={rcRulePage:'规则管理',rcRuleFormPage:'规则新增',rcTriggerPage:'触发记录',mcChannelPage:'通知渠道',mcTemplatePage:'消息模板',mcRecordPage:'通知记录'};
@@ -30782,15 +31069,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   'use strict';
   const E=C.esc;
   const list={draft:{keyword:'',type:'',enabled:'',triggered:'',dateStart:'',dateEnd:''},applied:{},page:1,pageSize:20};
-  let draft=null, original=null, formErrors={}, saving=false, fileBusy=false, fileToken=0, composing=false;
-  const typeOptions=[{id:'流量用量监测',name:'流量用量监测'},{id:'限速策略',name:'限速策略'}];
+  let draft=null, original=null, formErrors={}, saving=false, composing=false;
+  const typeOptions=C.ruleTypeOptions;
+  const ruleTypeLabel=type=>typeOptions.find(option=>option.id===type)?.name||type;
   const account=id=>C.store.accounts.find(x=>x.id===id);
   const byId=(rows,id)=>rows.find(x=>x.id===id);
   const textArea=(name,value,placeholder,extra='')=>`<textarea class="control" id="wc-${E(name)}" name="${E(name)}" rows="4" placeholder="${E(placeholder)}" ${extra}>${E(value||'')}</textarea>`;
-  const button=(label,action,extra='',cls='secondary')=>`<button type="button" class="${action==='new'?'btn':action==='upload'?'file-btn':action==='remove-threshold'?'danger-link':action==='add-threshold'?'btn outline':'btn '+cls}" data-wcr-action="${E(action)}" ${extra}>${E(label)}</button>`;
+  const button=(label,action,extra='',cls='secondary')=>`<button type="button" class="${action==='new'?'btn':action==='remove-threshold'?'danger-link':action==='add-threshold'?'btn outline':'btn '+cls}" data-wcr-action="${E(action)}" ${extra}>${E(label)}</button>`;
   const errorMarkup=name=>formErrors[name]?`<span class="wc-rule-error" id="wc-rule-error-${E(name)}" role="alert" data-wcr-error="${E(name)}">${E(formErrors[name])}</span>`:'';
   const field=(label,html,name,required=true)=>`<div class="wc-field${formErrors[name]?' wc-invalid':''}" data-wcr-field="${E(name||'')}"><label class="wc-field-label" for="wc-${E(name||'')}">${required?'<span aria-hidden="true" class="required">*</span> ':''}${E(label)}</label><div class="wc-field-value">${html}${errorMarkup(name)}</div></div>`;
-  function radio(name,value,options){return `<div class="wc-radio-line" role="radiogroup" aria-label="${E(({"speed-scope-mode":"监测范围","scope-mode":"监测范围","scope-entry":"录入方式","monitor-action":"跟进动作","monitor-restore":"次月是否恢复流量数据服务","speed-restore":"次月恢复","effective-mode":"生效时间","notification-mode":"配置方式"})[name]||name)}">${options.map(o=>`<label><input type="radio" name="${E(name)}" value="${E(o.id)}" ${value===o.id?'checked':''}>${E(o.name)}</label>`).join('')}</div>`;}
+  function radio(name,value,options,label){return `<div class="wc-radio-line" role="radiogroup" aria-label="${E(label||({"monitor-action":"跟进动作","speed-restore":"次月恢复","effective-mode":"生效时间","notification-mode":"配置方式"})[name]||name)}">${options.map(o=>`<label><input type="radio" name="${E(name)}" value="${E(o.id)}" ${value===o.id?'checked':''}>${E(o.name)}</label>`).join('')}</div>`;}
   const section=(title,html)=>`<section class="wc-form-section"><h3>${E(title)}</h3>${html}</section>`;
   const plain=(label,value,raw=false)=>`<dt>${E(label)}</dt><dd>${raw?value:E(value===''||value===undefined||value===null?'--':value)}</dd>`;
   const dl=html=>`<dl class="wc-dl">${html}</dl>`;
@@ -30800,62 +31088,403 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     userPackageRows.forEach(row=>{if(!row.id)row.id=C.id('PACKAGE');});
   }
   function speedPackages(){ensurePackageIds();return userPackageRows.filter(userPackageNeedsSpeedLimit);}
-  function speedRuleScope(rule){
+  const legacyRangeFields={merchant:'商户',group:'卡组',supplier:'供应商',operator:'运营商'};
+  const scopeOptions=[{id:'global',name:'全局'},{id:'package',name:'指定商户套餐'},{id:'agent',name:'指定代理商'},{id:'iccid',name:'指定ICCID'}];
+  const scopeEntryOptions=[{id:'manual',name:'手动输入'},{id:'file',name:'上传文件'}];
+  const manualIccidLimit=100;
+  const iccidFormats=['txt','csv','xlsx','xls'];
+  const manualIccidText=scope=>scope.manualText??scope.iccids?.join('\n')??'';
+  const manualIccidCount=result=>result.valid.length+result.invalid.length+result.duplicates;
+  const iccidEntry=scope=>scope.entry==='file'||(!scope.entry&&scope.fileName)?'file':'manual';
+  function scopeIccids(scope){
+    return iccidEntry(scope)==='file'
+      ? scope.file?.iccids??scope.iccids??[]
+      : scope.manualText==null&&scope.iccids?scope.iccids:C.parseIccids(manualIccidText(scope)).valid;
+  }
+  async function readFile(file){
+    if(!file?.size)throw new Error('文件为空，请重新选择。');
+    if(file.size>10*1024*1024)throw new Error('文件不能超过 10 MB。');
+    const ext=file.name.split('.').pop().toLowerCase();
+    if(!iccidFormats.includes(ext))throw new Error('请选择 TXT、CSV、XLSX 或 XLS 文件。');
+    if(ext==='txt')return C.parseIccids(await file.text());
+
+    const X=globalThis.XLSX;
+    if(!X?.read)throw new Error('文件解析组件未就绪，请重新打开页面后重试。');
+    const data=ext==='csv'?await file.text():new Uint8Array(await file.arrayBuffer());
+    if((ext==='xlsx'&&(data[0]!==0x50||data[1]!==0x4b))||(ext==='xls'&&(data[0]!==0xd0||data[1]!==0xcf)))throw new Error('文件内容与扩展名不符。');
+    let book;
+    try{book=X.read(data,{type:ext==='csv'?'string':'array',raw:true,cellFormula:true,cellHTML:false,sheets:0});}
+    catch{throw new Error('无法读取文件，请检查文件是否损坏或加密。');}
+    const sheet=book.Sheets[book.SheetNames[0]];
+    if(!sheet?.['!ref'])throw new Error('文件中没有可导入的 ICCID。');
+    const range=X.utils.decode_range(sheet['!ref']);
+    if(range.e.r>100000||range.e.c>1000)throw new Error('工作表范围过大，请仅保留 ICCID 列后重试。');
+    let column=range.s.c,start=range.s.r,foundHeader=false;
+    for(let c=range.s.c;c<=range.e.c;c++){
+      const cell=sheet[X.utils.encode_cell({r:start,c})];
+      if(String(cell?.v??'').trim().toUpperCase()!=='ICCID')continue;
+      column=c;foundHeader=true;break;
+    }
+    if(foundHeader)start++;
+    else if(range.e.c!==range.s.c)throw new Error('请在首行提供 ICCID 列标题。');
+    const values=[];
+    for(let r=start;r<=range.e.r;r++){
+      const cell=sheet[X.utils.encode_cell({r,c:column})];
+      if(!cell||cell.v==null||String(cell.v).trim()==='')continue;
+      if(cell.f||cell.t==='n')throw new Error(`第 ${r+1} 行 ICCID 为数值或公式，请改为文本后重新上传。`);
+      values.push(cell.v);
+    }
+    return C.parseIccids(values.join('\n'));
+  }
+  function scopePackages(rule){
+    if(isSpeedRule(rule))return speedPackages();
+    ensurePackageIds();
+    return userPackageRows;
+  }
+  function ruleScope(rule){
     const scope=rule.scope||{};
-    if(scope.mode==='iccid')return {...scope,mode:'iccid',entry:'file',iccids:scope.iccids||[],fileName:scope.fileName||'',manualText:'',packageIds:[]};
-    return {mode:'package',entry:'file',iccids:[],fileName:'',manualText:'',packageIds:Array.isArray(scope.packageIds)?[...scope.packageIds]:speedPackages().filter(row=>row.speedLimitStrategyId===rule.id).map(row=>row.id)};
+    if(scope.mode==='global'||(scope.mode==='range'&&Object.keys(legacyRangeFields).every(key=>!scope[key])))return {mode:'global',packageIds:[]};
+    if(scope.mode==='agent')return {mode:'agent',agentIds:[...new Set(scope.agentIds||[])],packageIds:[]};
+    if(scope.mode==='iccid'){
+      const entry=iccidEntry(scope),iccids=[...new Set(scopeIccids(scope))];
+      const fileName=entry==='file'&&(scope.file?.name??scope.fileName);
+      return {mode:'iccid',entry,iccids,...(fileName?{fileName}:{})};
+    }
+    if(scope.mode==='package'||(!scope.mode&&isSpeedRule(rule))){
+      const ids=scope.packageIds??(isSpeedRule(rule)?speedPackages().filter(row=>row.speedLimitStrategyId===rule.id).map(row=>row.id):[]);
+      return {mode:'package',packageIds:[...new Set(ids)]};
+    }
+    return scope;
+  }
+  function cardsInScope(rule,cards){
+    const scope=ruleScope(rule);
+    if(scope.mode==='global')return cards;
+    if(scope.mode==='agent'){
+      const merchants=new Set(agentCoverage(scope.agentIds).flatMap(agent=>agent.children));
+      return cards.filter(card=>merchants.has(card.merchant));
+    }
+    if(scope.mode==='package'){
+      const packages=scopePackages(rule);
+      const selected=new Set(packages.filter(row=>scope.packageIds.includes(row.id)).map(row=>row.id));
+      const mockPackages=new Map(smartDiagnosisMockCards.filter(card=>card.packageInfo?.status==='生效中').map(card=>[card.iccid,card.packageInfo.name]));
+      return cards.filter(card=>{
+        if(card.userPackageId)return selected.has(card.userPackageId);
+        const name=mockPackages.get(card.iccid);
+        const matches=packages.filter(row=>row.packageName===name);
+        return matches.length===1&&selected.has(matches[0].id);
+      });
+    }
+    if(scope.mode==='range')return cards.filter(card=>Object.keys(legacyRangeFields).every(key=>!scope[key]||scope[key]===card[key]));
+    if(scope.mode==='iccid'){
+      const ids=new Set(scope.iccids);
+      return cards.filter(card=>ids.has(card.iccid));
+    }
+    return [];
   }
   function refreshPackageBindings(){
     const packages=speedPackages();
     C.store.rules.filter(isSpeedRule).forEach(rule=>{
-      if(rule.scope?.mode==='iccid')return;
-      rule.scope={...speedRuleScope(rule),packageIds:packages.filter(row=>row.speedLimitStrategyId===rule.id).map(row=>row.id)};
+      if((rule.scope?.mode??'package')!=='package')return;
+      rule.scope={mode:'package',packageIds:packages.filter(row=>row.speedLimitStrategyId===rule.id).map(row=>row.id)};
       const policy=speedLimitRows.find(row=>row.id===rule.id);if(policy)policy.scope=C.clone(rule.scope);
     });
   }
-  function scopeFileMarkup(scope){
-    return field('上传ICCID文件',`<div class="wc-inline-config">${button(fileBusy?'正在解析…':'上传ICCID文件','upload',fileBusy?'disabled':'','search-btn')}<button type="button" class="template-link" data-wcr-action="template">下载模板</button><input type="file" id="wc-scope-file" name="scope-file" accept=".txt,.csv,.xlsx,.xls" hidden></div><div class="wc-note">支持 TXT、CSV、XLSX、XLS${isSpeedRule(draft)?'，ICCID须为18–22位数字':''}</div>${scope.fileName?`<div class="wc-inline-config"><span class="wc-note">${E(scope.fileName)} · 已识别 ${scope.iccids.length} 个有效ICCID${scope.duplicates?`，去重 ${scope.duplicates} 个`:''}</span>${button('移除文件','remove-scope-file')}</div>`:''}${scope.fileInvalid?.length?`<div class="wc-rule-error">无效项：${E(scope.fileInvalid.join('、'))}</div>`:''}`,'scope-file');
+  const speedAgents=()=>riskStrategyMerchantDirectory.filter(merchant=>!merchant.parentId);
+  function agentCoverage(agentIds){
+    const eligible=new Map(speedAgents().map(agent=>[agent.id,agent]));
+    return agentIds.map(id=>{
+      const agent=eligible.get(id);
+      const children=[];
+      if(agent){
+        const seen=new Set([id]),pending=merchantChildren(id);
+        for(const merchant of pending){
+          if(seen.has(merchant.id))continue;
+          seen.add(merchant.id);
+          children.push(merchant.name);
+          pending.push(...merchantChildren(merchant.id));
+        }
+      }
+      return {name:agent?.name||'代理商已不可用',children};
+    });
   }
-  function speedScopeMarkup(){
-    const scope=draft.scope=speedRuleScope(draft);
-    let html=field('监测范围',radio('speed-scope-mode',scope.mode,[{id:'iccid',name:'指定ICCID'},{id:'package',name:'绑定用户套餐'}]),'speed-scope-mode');
-    if(scope.mode==='iccid')return html+scopeFileMarkup(scope);
-    const packages=speedPackages();
-    return html+field('绑定用户套餐',`<div class="wc-inline-config">${button('选择用户套餐','packages','id="wc-speed-packages"','outline')}<span class="wc-note">已选择 ${scope.packageIds.length} 个套餐</span></div><div class="wc-tags">${scope.packageIds.map(id=>{const row=packages.find(item=>item.id===id);return `<span class="wc-tag">${E(row?`${row.packageName}（${row.merchant}）`:'套餐已不存在')}<button type="button" data-wcr-action="remove-package" data-id="${E(id)}" aria-label="移除${E(row?.packageName||'套餐')}">×</button></span>`;}).join('')}</div>`,'speed-packages');
+  function scopeLabel(scope){
+    return scopeOptions.find(option=>option.id===scope.mode)?.name||
+      (scope.mode==='range'?'指定范围':'待重新配置');
   }
-  function speedScopeDetail(rule){
-    const scope=speedRuleScope(rule);
-    if(scope.mode==='iccid')return plain('监测范围','指定ICCID')+plain('ICCID文件',scope.fileName||'--')+plain('ICCID',scope.iccids.join('\n')||'--');
-    const packages=speedPackages();return plain('监测范围','绑定用户套餐')+plain('绑定用户套餐',scope.packageIds.map(id=>{const row=packages.find(item=>item.id===id);return row?`${row.packageName}（${row.merchant}）`:'套餐已不存在';}).join('\n')||'--');
+  function packagesByMerchant(packages){
+    const groups=new Map();
+    packages.forEach(row=>{
+      const merchant=row?.merchant||'商户已不可用';
+      if(!groups.has(merchant))groups.set(merchant,[]);
+      groups.get(merchant).push(row);
+    });
+    return groups;
   }
-  function speedScopeErrors(rule,errors){
-    const scope=speedRuleScope(rule);
-    if(rule.scope?.mode!=='iccid'&&rule.scope?.mode!=='package')errors['speed-scope-mode']='请选择监测范围。';
-    if(scope.mode==='iccid'){
-      if(fileBusy)errors['scope-file']='文件仍在解析，请稍候再保存。';
-      else if(!scope.fileName||!scope.iccids.length)errors['scope-file']='请上传包含有效ICCID的文件。';
-      else if(scope.fileInvalid?.length||scope.iccids.some(id=>!/^\d{18,22}$/.test(String(id))))errors['scope-file']='文件中存在无效ICCID，请修正后重新上传。';
-    }else{
-      const ids=new Set(speedPackages().map(row=>row.id));
-      if(!scope.packageIds.length)errors['speed-packages']='请至少选择一个用户套餐。';
-      else if(scope.packageIds.some(id=>!ids.has(id)))errors['speed-packages']='部分用户套餐已不存在或未启用限速，请重新选择。';
+  function scopeTable(columns,rows){
+    if(!rows.length)return '';
+    const headings=columns.map(label=>`<th scope="col">${E(label)}</th>`).join('');
+    const body=rows.map(([name,coverage])=>`<tr><th scope="row">${E(name)}</th><td>${E(coverage)}</td></tr>`).join('');
+    return `<table class="wc-scope-table" aria-label="已选监测范围"><thead><tr>${headings}</tr></thead><tbody>${body}</tbody></table>`;
+  }
+  function iccidScopeMarkup(scope){
+    const entry=iccidEntry(scope);
+    const method=radio('scope-entry',entry,scopeEntryOptions,'ICCID 录入方式');
+    if(entry==='manual'){
+      const value=manualIccidText(scope),count=manualIccidCount(C.parseIccids(value));
+      const hint=`最多输入 ${manualIccidLimit} 个 ICCID，支持换行、逗号或空格分隔。`;
+      const guide=`<span id="wc-scope-manual-help" hidden>${hint}</span><div class="wc-note wc-iccid-guide"><output id="wc-scope-manual-count" for="wc-scope-manual" class="${count>manualIccidLimit?'wc-danger':''}">${count} / ${manualIccidLimit}</output></div>`;
+      const control=textArea('scope-manual',value,hint,'aria-describedby="wc-scope-manual-help"');
+      return `<div class="wc-scope-iccid">${method}${field('ICCID',control+guide,'scope-manual')}</div>`;
     }
+    const file=scope.file;
+    const name=file?.name??scope.fileName??'';
+    const count=scopeIccids(scope).length;
+    const status=file?.pending?'正在读取 '+name+'…':file?.error?'':count?`${name?name+' · ':''}已导入 ${count} 个 ICCID`:'';
+    const controls=button(name||count?'重新上传':'上传 ICCID 文件','choose-scope-file','id="wc-scope-file-button" aria-describedby="wc-scope-file-help"','outline')+
+      button('下载模板','download-scope-template')+
+      (file||name||count?button('移除','remove-scope-file'):'');
+    const error=file?.error&&!formErrors['scope-file']?`<span class="wc-rule-error" role="alert">${E(file.error)}</span>`:'';
+    return `<div class="wc-scope-iccid">${method}<div data-wcr-field="scope-file"><div class="wc-inline-config">${controls}<input id="wc-scope-file" name="scope-file" type="file" accept="${iccidFormats.map(ext=>'.'+ext).join(',')}" hidden></div><div id="wc-scope-file-help" class="wc-note">在模板的 ICCID 列每行填写一个卡号。上传支持 TXT、CSV、XLSX、XLS，ICCID 请使用文本格式。</div><div class="wc-iccid-file-status" role="status" ${status?'':'hidden'}>${E(status)}</div>${error}${errorMarkup('scope-file')}</div></div>`;
+  }
+  function scopeMarkup(){
+    const {mode,packageIds=[],agentIds=[]}=draft.scope;
+    const modes=scopeOptions.map(option=>`<label><input type="radio" name="speed-scope-mode" value="${option.id}" ${mode===option.id?'checked':''}><span>${option.name}</span></label>`).join('');
+    const selector=`<div data-wcr-field="speed-scope-mode"><div class="wc-scope-modes" role="radiogroup" aria-label="监测范围">${modes}</div>${errorMarkup('speed-scope-mode')}</div>`;
+    if(mode==='global')return selector+'<p class="wc-scope-description">监测范围覆盖所有商户及其套餐。</p>';
+    if(mode==='iccid')return selector+iccidScopeMarkup(draft.scope);
+    if(mode==='agent'){
+      const agents=agentCoverage(agentIds);
+      const summary=agents.length?`已选 ${agents.length} 个代理商`:'尚未选择代理商';
+      const details=scopeTable(['代理商名称','覆盖子商户'],agents.map(agent=>[agent.name,agent.children.join('、')||'暂无子商户']));
+      return selector+'<p class="wc-scope-description">代理商为一级商户，监测范围覆盖所选代理商下所有子商户的卡。</p>'+
+        `<div class="wc-scope-selection" data-wcr-field="speed-agents"><div class="wc-scope-summary"><strong>${summary}</strong>${button(agents.length?'编辑代理商':'选择代理商','agents','id="wc-speed-agents"','outline')}</div>${details}${errorMarkup('speed-agents')}</div>`;
+    }
+    if(mode!=='package'){
+      const previous=original?ruleScope(original):{};
+      const message=previous.mode==='range'
+        ? '原监测范围为「'+scopeLabel(previous)+'」，请选择新的监测范围。'
+        : '请选择监测范围。';
+      return selector+'<p class="wc-scope-description">'+E(message)+'</p>';
+    }
+    const groups=packagesByMerchant(packageIds.map(id=>byId(userPackageRows,id)));
+    const summary=groups.size?`已选 ${groups.size} 个商户 · ${packageIds.length} 个套餐`:'选择要监测的商户及套餐';
+    const details=scopeTable(['商户名称','套餐名称'],Array.from(groups,([merchant,packages])=>[merchant,packages.map(pkg=>pkg?.packageName||'套餐已不存在').join('、')]));
+    return selector+`<div class="wc-scope-selection" data-wcr-field="speed-packages"><div class="wc-scope-summary"><strong>${summary}</strong>${button(groups.size?'编辑范围':'选择商户和套餐','packages','id="wc-speed-packages"','outline')}</div>${details}${errorMarkup('speed-packages')}</div>`;
+  }
+  function scopeFields(rule,showIccids=false){
+    const scope=ruleScope(rule);
+    const fields=[['范围类型',scopeLabel(scope)]];
+    if(scope.mode==='agent'){
+      const agents=agentCoverage(scope.agentIds);
+      fields.push(['代理商',agents.map(agent=>agent.name).join('、')],
+        ['覆盖范围','所选代理商下所有子商户的卡'],
+        ['覆盖子商户',agents.flatMap(agent=>agent.children).join('、')]);
+    }else if(scope.mode==='package'){
+      const packages=scopePackages(rule);
+      fields.push(['商户套餐',scope.packageIds.map(id=>{
+        const row=byId(packages,id);
+        return row?row.merchant+'－'+row.packageName:'套餐已不存在或不可用';
+      }).join('、')]);
+    }else if(scope.mode==='range'){
+      Object.entries(legacyRangeFields).forEach(([key,label])=>fields.push([label,scope[key]||'全部']));
+    }else if(scope.mode==='iccid'){
+      fields.push(['录入方式',scopeEntryOptions.find(option=>option.id===scope.entry).name],['ICCID 数量',scope.iccids.length]);
+      if(scope.fileName)fields.push(['已上传文件',scope.fileName]);
+      if(showIccids)fields.push(['ICCID',scope.iccids.join('\n')]);
+    }
+    return fields;
+  }
+  function scopeDetail(rule){
+    return dl(scopeFields(rule,true).map(([label,value])=>label==='ICCID'&&value
+      ? plain(label,`<div class="wc-iccid-detail" tabindex="0" role="region" aria-label="ICCID 清单">${E(value)}</div>`,true)
+      : plain(label,value)).join(''));
+  }
+  function scopeErrors(rule,errors){
+    if(rule.scope?.mode==='global')return errors;
+    if(rule.scope?.mode==='iccid'){
+      const scope=rule.scope;
+      if(iccidEntry(scope)==='manual'){
+        const result=C.parseIccids(manualIccidText(scope));
+        if(manualIccidCount(result)>manualIccidLimit)errors['scope-manual']=`手动输入最多支持 ${manualIccidLimit} 个 ICCID。`;
+        else if(result.invalid.length)errors['scope-manual']=`有 ${result.invalid.length} 个 ICCID 格式不正确，请输入 10 至 22 位数字。`;
+        else if(!result.valid.length)errors['scope-manual']='请至少输入一个 ICCID。';
+      }else if(scope.file?.pending)errors['scope-file']='正在读取文件，请稍候。';
+      else if(scope.file?.error)errors['scope-file']=scope.file.error;
+      else if(!scopeIccids(scope).length)errors['scope-file']='请上传包含 ICCID 的文件。';
+      return errors;
+    }
+    if(rule.scope?.mode==='agent'){
+      const ids=new Set(speedAgents().map(agent=>agent.id));
+      if(!rule.scope.agentIds?.length)errors['speed-agents']='请至少选择一个代理商。';
+      else if(rule.scope.agentIds.some(id=>!ids.has(id)))errors['speed-agents']='部分代理商已不可用，请重新选择。';
+      return errors;
+    }
+    if(rule.scope?.mode!=='package'){
+      errors['speed-scope-mode']='请选择监测范围。';
+      return errors;
+    }
+    const ids=new Set(scopePackages(rule).map(row=>row.id));
+    if(!rule.scope.packageIds?.length)errors['speed-packages']='请至少选择一个商户下的套餐。';
+    else if(rule.scope.packageIds.some(id=>!ids.has(id)))errors['speed-packages']='部分套餐已不可用，请重新选择。';
     return errors;
   }
-  function openPackages(){
-    const selected=new Set(draft.scope.packageIds||[]),query={keyword:''},pager={page:1,pageSize:20};let modal;
-    function render(){
-      const form=modal.el.querySelector('form'),error=form.querySelector('.wc-modal-error');
-      const rows=speedPackages().filter(row=>`${row.packageName} ${row.merchant} ${row.packageType}`.toLowerCase().includes(query.keyword.toLowerCase()));
-      form.innerHTML=`<div class="filter-wrap">${C.field('套餐名称/商户',C.input('package-keyword',query.keyword,'placeholder="请输入套餐名称或商户"'))}<div class="form-actions">${button('搜索','package-search','','search-btn')}${button('重置','package-reset')}</div></div><p class="wc-note" data-package-count>已选择 ${selected.size} 个用户套餐</p>${C.grid(rows,[{key:'choice',label:'选择',render:(value,row)=>`<input type="checkbox" name="package-choice" data-package-id="${E(row.id)}" aria-label="选择${E(row.packageName)}" ${selected.has(row.id)?'checked':''}>`},{key:'packageName',label:'用户套餐名称'},{key:'merchant',label:'商户名称'},{key:'packageType',label:'套餐类型'},{key:'speedLimitStrategyId',label:'当前限速策略',render:(value,row)=>E(userPackageSpeedStrategyText(value,row.speedLimitStrategyName))}],pager,1050)}`;
-      if(error)form.appendChild(error);C.bindPager(form,pager,render);
-      form.onchange=event=>{if(event.target.name==='package-choice'){event.target.checked?selected.add(event.target.dataset.packageId):selected.delete(event.target.dataset.packageId);form.querySelector('[data-package-count]').textContent=`已选择 ${selected.size} 个用户套餐`;}};
-      const search=()=>{query.keyword=form.elements.namedItem('package-keyword').value.trim();pager.page=1;render();};
-      form.onclick=event=>{const action=event.target.closest('[data-wcr-action]')?.dataset.wcrAction;if(action==='package-search')search();if(action==='package-reset'){query.keyword='';pager.page=1;render();}};
-      form.onkeydown=event=>{if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229&&event.target.name==='package-keyword'){event.preventDefault();search();}};
-      C.adaptQueryUI(form);
+  const scopeSelectAllMarkup=name=>`<label class="wc-scope-select-all"><input type="checkbox" name="${name}" data-scope-select-all disabled><span>全选当前结果</span></label>`;
+  function bindScopeSelection(selectAll,list,selected,onSelectionChange){
+    const choices=()=>Array.from(list.querySelectorAll('input[type="checkbox"]'));
+    function updateSelectAll(){
+      const visible=choices();
+      const count=visible.filter(input=>input.checked).length;
+      selectAll.disabled=visible.length===0;
+      selectAll.checked=visible.length>0&&count===visible.length;
+      selectAll.indeterminate=count>0&&count<visible.length;
     }
-    modal=C.modal({title:'选择用户套餐',html:'',width:1120,saveText:'确认选择',onSave:()=>{const ids=new Set(speedPackages().map(row=>row.id));draft.scope.packageIds=Array.from(selected).filter(id=>ids.has(id));delete formErrors['speed-packages'];modal.close();C.render('rcRuleFormPage');}});render();return modal;
+    function setSelected(input){
+      if(input.checked)selected.add(input.value);
+      else selected.delete(input.value);
+    }
+    function publish(){
+      updateSelectAll();
+      onSelectionChange();
+    }
+    list.addEventListener('change',event=>{
+      const input=event.target;
+      if(input.type!=='checkbox')return;
+      setSelected(input);
+      publish();
+    });
+    selectAll.addEventListener('change',()=>{
+      const checked=selectAll.checked;
+      choices().forEach(input=>{
+        input.checked=checked;
+        setSelected(input);
+      });
+      publish();
+    });
+    return updateSelectAll;
+  }
+  function openAgents(){
+    if(!draft||draft.scope.mode!=='agent')return;
+    const editingDraft=draft;
+    const selected=new Set(draft.scope.agentIds||[]);
+    const html=`<div class="wc-scope-picker wc-scope-agent-picker"><div class="wc-scope-picker-head">${C.input('agent-keyword','','type="search" placeholder="搜索代理商名称" aria-label="搜索代理商名称" autocomplete="off"')}</div>${scopeSelectAllMarkup('agent-select-all')}<div class="wc-scope-picker-list" data-agent-options role="group" aria-label="一级商户"></div></div>`;
+    const modal=C.modal({title:'选择代理商',html,width:560,saveText:'确认选择',onSave:()=>{
+      if(draft===editingDraft&&draft.scope.mode==='agent'){
+        draft.scope.agentIds=speedAgents().filter(agent=>selected.has(agent.id)).map(agent=>agent.id);
+        delete formErrors['speed-agents'];
+        setTimeout(()=>{
+          if(draft!==editingDraft)return;
+          C.render('rcRuleFormPage');
+          document.getElementById('wc-speed-agents')?.focus();
+        },0);
+      }
+      modal.close();
+    }});
+    const form=modal.el.querySelector('form'),search=form.elements.namedItem('agent-keyword');
+    const options=form.querySelector('[data-agent-options]');
+    const count=document.createElement('span');
+    count.className='wc-scope-picker-count';
+    count.setAttribute('role','status');
+    modal.el.querySelector('.wc-modal-footer').prepend(count);
+    const updateCount=()=>{count.textContent=`已选 ${speedAgents().filter(agent=>selected.has(agent.id)).length} 个代理商`;};
+    const updateSelectAll=bindScopeSelection(form.elements.namedItem('agent-select-all'),options,selected,updateCount);
+    function renderOptions(){
+      const keyword=search.value.trim().toLowerCase();
+      const agents=speedAgents().filter(agent=>`${agent.name} ${agent.shortName||''}`.toLowerCase().includes(keyword));
+      options.innerHTML=agents.map(agent=>`<label class="wc-scope-package"><input type="checkbox" name="agent-choice" value="${E(agent.id)}" ${selected.has(agent.id)?'checked':''}><span>${E(agent.name)}</span></label>`).join('')||`<p class="wc-scope-picker-empty" role="status">${keyword?'未找到匹配的代理商':'当前没有可选择的代理商'}</p>`;
+      options.scrollTop=0;
+      updateSelectAll();
+    }
+    search.addEventListener('input',renderOptions);
+    search.addEventListener('keydown',event=>{if(event.key==='Enter')event.preventDefault();});
+    renderOptions();updateCount();
+    return modal;
+  }
+  function openPackages(){
+    if(!draft||draft.scope.mode!=='package')return;
+    const editingDraft=draft;
+    const groups=packagesByMerchant(scopePackages(editingDraft));
+    const selected=new Set(draft.scope.packageIds);
+    let merchant=Array.from(groups.keys()).find(name=>groups.get(name).some(row=>selected.has(row.id)))||groups.keys().next().value||'';
+    const html=`<div class="wc-scope-picker">
+      <section class="wc-scope-picker-pane" aria-label="商户">
+        <div class="wc-scope-picker-head"><h3>商户</h3>${C.input('scope-merchant-keyword','','type="search" placeholder="搜索商户" aria-label="搜索商户" autocomplete="off"')}</div>
+        <div class="wc-scope-picker-list" data-scope-merchant-list></div>
+      </section>
+      <section class="wc-scope-picker-pane" aria-labelledby="wc-scope-package-heading">
+        <div class="wc-scope-picker-head"><h3 id="wc-scope-package-heading" data-scope-package-heading>套餐</h3>${C.input('package-keyword','','type="search" placeholder="搜索套餐" aria-label="搜索当前商户的套餐" autocomplete="off"')}</div>
+        ${scopeSelectAllMarkup('package-select-all')}
+        <div class="wc-scope-picker-list" data-scope-package-list role="group" aria-labelledby="wc-scope-package-heading"></div>
+      </section>
+    </div>`;
+    const modal=C.modal({title:'选择商户和套餐',html,width:800,saveText:'确认选择',onSave:()=>{
+      if(draft===editingDraft&&draft.scope.mode==='package'){
+        const ids=new Set(scopePackages(editingDraft).map(row=>row.id));
+        draft.scope.packageIds=Array.from(selected).filter(id=>ids.has(id));
+        delete formErrors['speed-packages'];
+        setTimeout(()=>{
+          if(draft!==editingDraft)return;
+          C.render('rcRuleFormPage');
+          document.getElementById('wc-speed-packages')?.focus();
+        },0);
+      }
+      modal.close();
+    }});
+    const form=modal.el.querySelector('form');
+    const merchantSearch=form.elements.namedItem('scope-merchant-keyword');
+    const packageSearch=form.elements.namedItem('package-keyword');
+    const merchantList=form.querySelector('[data-scope-merchant-list]');
+    const packageList=form.querySelector('[data-scope-package-list]');
+    const heading=form.querySelector('[data-scope-package-heading]');
+    const count=document.createElement('span');
+    count.className='wc-scope-picker-count';
+    count.setAttribute('role','status');
+    count.setAttribute('data-package-count','');
+    modal.el.querySelector('.wc-modal-footer').prepend(count);
+    const updateSelectAll=bindScopeSelection(form.elements.namedItem('package-select-all'),packageList,selected,updateCounts);
+    const selectionCount=rows=>rows.filter(row=>selected.has(row.id)).length;
+    const empty=message=>`<p class="wc-scope-picker-empty" role="status">${message}</p>`;
+    function updateCounts(){
+      const counts=Array.from(groups.values(),selectionCount).filter(Boolean);
+      count.textContent=`已选 ${counts.length} 个商户 · ${counts.reduce((sum,value)=>sum+value,0)} 个套餐`;
+      merchantList.querySelectorAll('[data-scope-merchant]').forEach(button=>{
+        const selectedCount=selectionCount(groups.get(button.dataset.scopeMerchant));
+        button.querySelector('small').textContent=selectedCount?`已选 ${selectedCount}`:'';
+      });
+    }
+    function renderMerchants(){
+      const keyword=merchantSearch.value.trim().toLowerCase();
+      const names=Array.from(groups.keys()).filter(name=>name.toLowerCase().includes(keyword));
+      merchantList.innerHTML=names.map(name=>`<button class="wc-scope-merchant" type="button" data-scope-merchant="${E(name)}" aria-pressed="${name===merchant}"><span>${E(name)}</span><small></small></button>`).join('')||empty(keyword?'未找到匹配的商户':'当前没有可选择的商户');
+      updateCounts();
+    }
+    function renderPackages(){
+      const keyword=packageSearch.value.trim().toLowerCase();
+      const rows=(groups.get(merchant)||[]).filter(row=>row.packageName.toLowerCase().includes(keyword));
+      heading.textContent=merchant?`${merchant}的套餐`:'套餐';
+      packageSearch.disabled=!merchant;
+      packageList.innerHTML=rows.map(row=>{
+        const linkedRule=isSpeedRule(editingDraft)&&row.speedLimitStrategyId&&row.speedLimitStrategyId!==editingDraft.id
+          ? `<small>当前限速规则 ${E(userPackageSpeedStrategyText(row.speedLimitStrategyId,row.speedLimitStrategyName))}</small>`:'';
+        return `<label class="wc-scope-package"><input type="checkbox" name="package-choice" value="${E(row.id)}" data-package-id="${E(row.id)}" ${selected.has(row.id)?'checked':''}><span>${E(row.packageName)}${linkedRule}</span></label>`;
+      }).join('')||empty(!merchant?'选择商户后可查看套餐':keyword?'未找到匹配的套餐':'当前商户没有可选择的套餐');
+      packageList.scrollTop=0;
+      updateSelectAll();
+    }
+    merchantSearch.addEventListener('input',renderMerchants);
+    packageSearch.addEventListener('input',renderPackages);
+    form.addEventListener('keydown',event=>{
+      if(event.key==='Enter'&&event.target.type==='search')event.preventDefault();
+    });
+    merchantList.addEventListener('click',event=>{
+      const target=event.target.closest('[data-scope-merchant]');
+      if(!target||target.dataset.scopeMerchant===merchant)return;
+      merchant=target.dataset.scopeMerchant;
+      merchantList.querySelectorAll('[data-scope-merchant]').forEach(button=>button.setAttribute('aria-pressed',String(button===target)));
+      packageSearch.value='';
+      renderPackages();
+    });
+    renderMerchants();renderPackages();
+    return modal;
   }
   const speedHistoryIds=new Map(speedLimitRecordRows.map(row=>[row,row.strategyId||speedLimitRows.find(policy=>policy.strategyName===row.strategyName)?.id||'']));
   function syncSpeedPolicy(rule){
@@ -30876,7 +31505,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       if(C.store.rules.some(rule=>rule.id===policy.id))return;
       C.store.rules.push({id:policy.id,name:policy.strategyName,type:'限速策略',enabled:policy.usageEnabled,remark:policy.remark||'',
         speedLimit:{restoreNextMonth:speedLimitRestoreNextMonth(policy),usageTiers:C.clone(policy.usageTiers)},
-        scope:speedRuleScope({id:policy.id,scope:policy.scope}),monitor:{mode:'threshold',thresholds:policy.usageTiers.map(tier=>tier.monthlyMb),action:'speedLimit',restoreNextMonth:speedLimitRestoreNextMonth(policy)},
+        scope:ruleScope({id:policy.id,type:'限速策略',scope:policy.scope}),monitor:{mode:'threshold',thresholds:policy.usageTiers.map(tier=>tier.monthlyMb),action:'speedLimit',restoreNextMonth:speedLimitRestoreNextMonth(policy)},
         effective:{mode:'immediate',month:'',at:policy.createdAt},notification:policy.notification?C.clone(policy.notification):{mode:'unified',recipientIds:[],unified:defaultSetting(),individual:{}},createdAt:policy.createdAt,updatedAt:policy.updatedAt,operator:policy.updatedBy||policy.createdBy});
     });
   }
@@ -30902,21 +31531,27 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   }
   function speedDetailMarkup(rule){
     const config=rule.speedLimit;
-    return section('基础信息',dl(plain('规则类型',rule.type)+plain('规则ID',rule.id)+plain('规则名称',rule.name)+plain('生效状态',rule.enabled?'开启':'关闭')+plain('创建时间',rule.createdAt)+plain('更新时间',rule.updatedAt)+plain('操作人',rule.operator)+plain('备注',rule.remark)))+
-      section('规则配置',dl(speedScopeDetail(rule)+plain('次月恢复',config.restoreNextMonth?'恢复':'不恢复'))+`<div class="wc-speed-tier-scroll"><table class="wc-speed-tier-table"><thead><tr><th>限速等级</th><th>月限速流量（MB）</th><th>限速值</th></tr></thead><tbody>${config.usageTiers.map((tier,index)=>`<tr><td>第${index+1}级限速</td><td>${E(tier.monthlyMb??'--')}</td><td>${E(speedLimitRateLabels[tier.monthlySpeed]||'--')}</td></tr>`).join('')}</tbody></table></div>`)+notificationDetailMarkup(rule.notification);
+    return section('基础信息',dl(plain('规则类型',ruleTypeLabel(rule.type))+plain('规则ID',rule.id)+plain('规则名称',rule.name)+plain('生效状态',rule.enabled?'开启':'关闭')+plain('创建时间',rule.createdAt)+plain('更新时间',rule.updatedAt)+plain('操作人',rule.operator)+plain('备注',rule.remark)))+
+      section('监测范围',scopeDetail(rule))+
+      section('规则配置',dl(plain('次月恢复',config.restoreNextMonth?'恢复':'不恢复'))+`<div class="wc-speed-tier-scroll"><table class="wc-speed-tier-table"><thead><tr><th>限速等级</th><th>月限速流量（MB）</th><th>限速值</th></tr></thead><tbody>${config.usageTiers.map((tier,index)=>`<tr><td>第${index+1}级限速</td><td>${E(tier.monthlyMb??'--')}</td><td>${E(speedLimitRateLabels[tier.monthlySpeed]||'--')}</td></tr>`).join('')}</tbody></table></div>`)+notificationDetailMarkup(rule.notification);
   }
   migrateSpeedRules();
 
   function newRule(){
-    fileToken++; fileBusy=false; original=null; formErrors={};
-    draft={id:'',name:'',type:'流量用量监测',enabled:true,remark:'',speedLimit:{restoreNextMonth:true,usageTiers:[{monthlyMb:'',monthlySpeed:''}]},scope:{mode:'iccid',entry:'file',iccids:[],fileName:'',manualText:'',merchant:'',group:'',supplier:'',operator:''},monitor:{mode:'threshold',thresholds:[''],interval:'',action:'notify',restoreNextMonth:true},effective:{mode:'immediate',month:'',at:''},notification:{mode:'unified',recipientIds:[],unified:defaultSetting(),individual:{}},createdAt:'',updatedAt:'',operator:''};
+    original=null; formErrors={};
+    draft={id:'',name:'',type:'流量用量监测',enabled:true,remark:'',speedLimit:{restoreNextMonth:true,usageTiers:[{monthlyMb:'',monthlySpeed:''}]},scope:{mode:'package',packageIds:[]},monitor:{mode:'threshold',thresholds:[''],interval:'',action:'notify',restoreNextMonth:true},effective:{mode:'immediate',month:'',at:''},notification:{mode:'unified',recipientIds:[],unified:defaultSetting(),individual:{}},createdAt:'',updatedAt:'',operator:''};
     C.setFormTitle?.(original?'规则编辑':'规则新增'); C.open('rcRuleFormPage'); return draft;
   }
   function editRule(id){
     const found=byId(C.store.rules,id); if(!found){C.toast('规则不存在，请刷新列表后重试。','error');return null;}
-    fileToken++; fileBusy=false; original=C.clone(found); draft=C.clone(found); formErrors={};
-    if(isSpeedRule(draft))draft.scope=speedRuleScope(draft);
-    draft.scope.manualText=draft.scope.manualText||draft.scope.iccids.join('\n');
+    original=C.clone(found); draft=C.clone(found); formErrors={};
+    const scope=ruleScope(draft);
+    draft.scope=scopeOptions.some(option=>option.id===scope.mode)?scope:{mode:'',packageIds:[]};
+    if(scope.mode==='iccid'){
+      draft.scope=scope.entry==='file'
+        ? {mode:'iccid',entry:'file',file:{name:scope.fileName||'',iccids:scope.iccids}}
+        : {mode:'iccid',entry:'manual',manualText:scope.iccids.join('\n')};
+    }
     draft.monitor.thresholds=draft.monitor.thresholds.length?draft.monitor.thresholds:[''];
     draft.notification.individual=draft.notification.individual||{};
     draft.notification.unified=draft.notification.unified||defaultSetting();
@@ -30929,42 +31564,34 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     const value=v=>v===null||v===undefined||v===''?'未配置':String(v);
     if(speed){
       const config=rule.speedLimit||{},tiers=config.usageTiers||[];
-      const scope=speedRuleScope(rule);
-      lines.push('监测范围：'+(scope.mode==='iccid'?'指定ICCID':'绑定用户套餐'));
-      if(scope.mode==='iccid')lines.push('ICCID文件：'+(scope.fileName||'未配置'),`ICCID（${scope.iccids.length}个）：`+scope.iccids.join('\n'));
-      else{const packages=speedPackages();lines.push('绑定用户套餐：'+(scope.packageIds.map(id=>{const row=packages.find(item=>item.id===id);return row?`${row.packageName}（${row.merchant}）`:'套餐已不存在';}).join('、')||'未配置'));}
       lines.push('月用量限速');
       tiers.forEach((tier,index)=>lines.push(`第${index+1}级限速：月用量达到 ${value(tier.monthlyMb)} MB，限速值 ${speedLimitRateLabels[tier.monthlySpeed]||'未配置'}`));
       if(!tiers.length)lines.push('限速等级：未配置');
       lines.push('次月恢复：'+(config.restoreNextMonth===false?'不恢复':'恢复'));
       summary=tiers.length?`月用量达到 ${value(tiers[0].monthlyMb)} MB，限速值 ${speedLimitRateLabels[tiers[0].monthlySpeed]||'未配置'}；共 ${tiers.length} 级；次月${config.restoreNextMonth===false?'不恢复':'恢复'}`:'尚未配置限速等级';
-      summary+='；'+(scope.mode==='iccid'?`指定ICCID（${scope.iccids.length}张）`:`绑定用户套餐（${scope.packageIds.length}个）`);
     }else{
-      const scope=rule.scope||{},monitor=rule.monitor||{},action=monitor.action==='closeData'?'通知并关闭流量数据服务':'仅通知';
-      if(scope.mode==='range'){
-        lines.push('监测范围：指定范围');
-        ['merchant','group','supplier','operator'].forEach((key,index)=>lines.push(['商户','卡组','供应商','运营商'][index]+'：'+(scope[key]||'全部')));
-      }else{
-        const iccids=scope.iccids||[];
-        lines.push('监测范围：指定ICCID','录入方式：'+(scope.entry==='manual'?'手动录入':'文件导入'));
-        if(scope.entry!=='manual'&&scope.fileName)lines.push('文件名称：'+scope.fileName);
-        lines.push(`ICCID（${iccids.length}个）：`+(iccids.length?'\n'+iccids.join('\n'):'未配置'));
-      }
+      const monitor=rule.monitor||{},metric=C.monitorMetric(rule.type),action=monitor.action==='closeData'?'通知并关闭流量数据服务':'仅通知';
       if(monitor.mode==='interval'){
-        lines.push('提醒方式：间隔提醒',`数据使用每增加 ${value(monitor.interval)} MB，通知一次`);
-        summary=`每增加 ${value(monitor.interval)} MB 通知一次；${action}`;
+        lines.push('提醒方式：间隔提醒',`${metric.label}每增加 ${value(monitor.interval)} ${metric.unit}，通知一次`);
+        summary=`每增加 ${value(monitor.interval)} ${metric.unit} 通知一次；${action}`;
       }else{
         const thresholds=monitor.thresholds||[];
         lines.push('提醒方式：阈值提醒');
-        thresholds.forEach((threshold,index)=>lines.push(`第${index+1}次提醒：单卡累计数据使用量达到 ${value(threshold)} MB`));
+        thresholds.forEach((threshold,index)=>lines.push(`第${index+1}次提醒：单卡累计${metric.label}达到 ${value(threshold)} ${metric.unit}`));
         if(!thresholds.length)lines.push('提醒阈值：未配置');
-        summary=`阈值提醒：${thresholds.length?thresholds.map(value).join(' / ')+' MB':'未配置'}；${action}`;
+        summary=`阈值提醒：${thresholds.length?thresholds.map(value).join(' / ')+' '+metric.unit:'未配置'}；${action}`;
       }
       lines.push('跟进动作：'+action);
-      if(monitor.action==='closeData')lines.push('次月是否恢复流量数据服务：'+(monitor.restoreNextMonth===false?'不恢复':'恢复'));
-      summary+='；'+(scope.mode==='range'?'指定范围':'指定ICCID');
+      if(monitor.action==='closeData')lines.push('次月是否恢复'+metric.restoreService+'：'+(monitor.restoreNextMonth===false?'不恢复':'恢复'));
     }
-    return {summary,full:lines.join('\n')};
+    const [[,label],...fields]=scopeFields(rule);
+    const scope=ruleScope(rule);
+    let scopeSummary=label;
+    if(scope.mode==='package')scopeSummary='已选套餐（'+scope.packageIds.length+'个）';
+    if(scope.mode==='agent')scopeSummary=label+'（'+scope.agentIds.length+'个）';
+    if(scope.mode==='iccid')scopeSummary=label+'（'+scope.iccids.length+'个）';
+    const scopeLines=['监测范围：'+label,...fields.map(([name,value])=>name+'：'+(value||'未配置'))];
+    return {summary:summary+'；'+scopeSummary,full:[...scopeLines,...lines].join('\n')};
   }
   function ruleContentMarkup(rule){
     const content=ruleContent(rule),characters=Array.from(content.summary),preview=characters.length>90?characters.slice(0,90).join('')+'…':content.summary;
@@ -30976,7 +31603,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     const q=list.draft;
     host.innerHTML=`<div class="query-panel"><form class="filter-wrap" data-wcr-query novalidate>${C.field('规则ID / 规则名称',C.input('ruleKeyword',q.keyword,'placeholder="请输入规则ID或规则名称"'))}${C.field('规则类型',C.select('ruleQueryType',q.type,[{id:'',name:'全部'},...typeOptions],''))}${C.field('生效状态',C.select('ruleEnabled',q.enabled,[{id:'',name:'全部'},{id:'true',name:'开启'},{id:'false',name:'关闭'}],''))}${C.field('触发状态',C.select('ruleTriggered',q.triggered,[{id:'',name:'全部'},{id:'true',name:'已触发'},{id:'false',name:'未触发'}],''))}<div class="field writable-date-range" data-wcr-range></div><div class="form-actions"><button type="submit" class="btn search-btn">搜索</button>${button('重置','reset')}</div></form></div><div class="wc-actions">${button('规则新增','new','','search-btn')}</div><div data-wcr-table></div>`;
     C.range(host.querySelector('[data-wcr-range]'),'wcRuleRecent',q,()=>{});
-    const cols=[{key:'id',label:'规则ID'},{key:'name',label:'规则名称'},{key:'type',label:'规则类型',render:v=>`${E(v)} ${v==='流量用量监测'?C.typeHint():''}`},{key:'ruleContent',label:'规则内容',render:(value,rule)=>ruleContentMarkup(rule)},{key:'enabled',label:'生效状态',render:(v,r)=>`<button type="button" class="wc-switch${v?' is-on':''}" role="switch" aria-checked="${!!v}" aria-label="${E((v?'关闭':'开启')+r.name)}" data-wcr-action="toggle" data-id="${E(r.id)}"><span class="scientific-calculation-status-switch${v?' is-on':''}" aria-hidden="true"></span><span>${v?'开启':'关闭'}</span></button>`},{key:'triggered',label:'触发状态',render:(v,r)=>{const t=triggerInfo(r);return `<span class="${t.triggered?'wc-danger':'wc-success'}">${t.triggered?'已触发':'未触发'}</span>`;}},{key:'effective',label:'生效时间',render:(v,r)=>E(r.effective.at||'--')},{key:'last',label:'最近触发时间',render:(v,r)=>E(triggerInfo(r).last||'--')},{key:'createdAt',label:'创建时间'},{key:'updatedAt',label:'更新时间'},{key:'operator',label:'操作人'},{key:'actions',label:'操作',render:(v,r)=>`<button type="button" class="link-btn" data-wcr-action="edit" data-id="${E(r.id)}">编辑</button> <button type="button" class="link-btn" data-wcr-action="view" data-id="${E(r.id)}">查看</button>`}];
+    const cols=[{key:'id',label:'规则ID'},{key:'name',label:'规则名称'},{key:'type',label:'规则类型',render:v=>`${E(ruleTypeLabel(v))} ${v==='限速策略'?'':C.typeHint(v)}`},{key:'ruleContent',label:'规则内容',render:(value,rule)=>ruleContentMarkup(rule)},{key:'enabled',label:'生效状态',render:(v,r)=>`<button type="button" class="wc-switch${v?' is-on':''}" role="switch" aria-checked="${!!v}" aria-label="${E((v?'关闭':'开启')+r.name)}" data-wcr-action="toggle" data-id="${E(r.id)}"><span class="scientific-calculation-status-switch${v?' is-on':''}" aria-hidden="true"></span><span>${v?'开启':'关闭'}</span></button>`},{key:'triggered',label:'触发状态',render:(v,r)=>{const t=triggerInfo(r);return `<span class="${t.triggered?'wc-danger':'wc-success'}">${t.triggered?'已触发':'未触发'}</span>`;}},{key:'effective',label:'生效时间',render:(v,r)=>E(r.effective.at||'--')},{key:'last',label:'最近触发时间',render:(v,r)=>E(triggerInfo(r).last||'--')},{key:'createdAt',label:'创建时间'},{key:'updatedAt',label:'更新时间'},{key:'operator',label:'操作人'},{key:'actions',label:'操作',render:(v,r)=>`<button type="button" class="link-btn" data-wcr-action="edit" data-id="${E(r.id)}">编辑</button> <button type="button" class="link-btn" data-wcr-action="view" data-id="${E(r.id)}">查看</button>`}];
     host.querySelector('[data-wcr-table]').innerHTML=C.grid(filteredRules(),cols,list,2260);
     C.bindPager(host,list,()=>renderList(host));
     host.querySelector('[data-wcr-query]').addEventListener('input',()=>readQuery(host));
@@ -30987,42 +31614,38 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     C.adaptQueryUI(host);
   }
   function readQuery(host){const f=host.querySelector('[data-wcr-query]');list.draft.keyword=f.elements.ruleKeyword.value.trim();list.draft.type=f.elements.ruleQueryType.value;list.draft.enabled=f.elements.ruleEnabled.value;list.draft.triggered=f.elements.ruleTriggered.value;}
-  function toggleRule(id){const row=byId(C.store.rules,id);if(!row)return;const enabled=!row.enabled;if(enabled&&isSpeedRule(row)){const problems=validateRule({...row,enabled:true});if(Object.keys(problems).length){C.toast('请先编辑并补全限速与通知配置，再开启此规则。','error');editRule(id);return;}}C.confirm(enabled?'开启规则':'关闭规则',`确定${enabled?'开启':'关闭'}“${row.name}”规则？${enabled?'开启后将按规则配置生效。':'关闭后不再执行此规则，已有记录保留。'}`,()=>{const current=byId(C.store.rules,id);if(!current)throw new Error('规则已不存在，请刷新列表。');const previous={enabled:current.enabled,updatedAt:current.updatedAt,operator:current.operator};try{current.enabled=enabled;current.updatedAt=C.now();current.operator=account(C.store.currentAccountId)?.name||C.store.currentAccountId;if(isSpeedRule(current))syncSpeedPolicy(current);C.emit();C.render('rcRulePage');C.toast(`已${enabled?'开启':'关闭'}规则（原型配置）。`);}catch(error){Object.assign(current,previous);if(isSpeedRule(current))syncSpeedPolicy(current);throw error;}},enabled?'开启':'关闭');}
+  function toggleRule(id){const row=byId(C.store.rules,id);if(!row)return;const enabled=!row.enabled;if(enabled&&isSpeedRule(row)){const problems=validateRule({...row,enabled:true});if(Object.keys(problems).length){C.toast('请先补全监测范围、限速规则和通知配置，再开启此规则。','error');editRule(id);return;}}C.confirm(enabled?'开启规则':'关闭规则',`确定${enabled?'开启':'关闭'}“${row.name}”规则？${enabled?'开启后将按规则配置生效。':'关闭后不再执行此规则，已有记录保留。'}`,()=>{const current=byId(C.store.rules,id);if(!current)throw new Error('规则已不存在，请刷新列表。');const previous={enabled:current.enabled,updatedAt:current.updatedAt,operator:current.operator};try{current.enabled=enabled;current.updatedAt=C.now();current.operator=account(C.store.currentAccountId)?.name||C.store.currentAccountId;if(isSpeedRule(current))syncSpeedPolicy(current);C.emit();C.render('rcRulePage');C.toast(`已${enabled?'开启':'关闭'}规则（原型配置）。`);}catch(error){Object.assign(current,previous);if(isSpeedRule(current))syncSpeedPolicy(current);throw error;}},enabled?'开启':'关闭');}
   function ensureSetting(setting){setting.methods=setting.methods||[];setting.bindings=setting.bindings||{};setting.methods.forEach(m=>{setting.bindings[m]=setting.bindings[m]||{channelId:'',templateId:''};});return setting;}
   function settingFor(key){if(key==='unified')return ensureSetting(draft.notification.unified);draft.notification.individual[key]=draft.notification.individual[key]||defaultSetting();return ensureSetting(draft.notification.individual[key]);}
+  function matchesRuleTemplate(template,type,method,binding){
+    const voice=C.monitorMetric(type).event==='voice';
+    return template.type===method&&(template.event==='voice')===voice&&(method!=='sms'||template.channelId===binding.channelId);
+  }
   function settingMarkup(key){
     const s=settingFor(key),prefix=`notify-${key}`,times=(s.time||'').split(':');
     const schedule=`<span class="wc-inline-config" ${s.timeMode==='specified'?'':'hidden'}>${C.select(`${prefix}-hour`,times[0]||'',Array.from({length:24},(_,i)=>({id:String(i).padStart(2,'0'),name:String(i).padStart(2,'0')})),'时')}<span>时</span>${C.select(`${prefix}-minute`,times[1]||'',Array.from({length:60},(_,i)=>({id:String(i).padStart(2,'0'),name:String(i).padStart(2,'0')})),'分')}<span>分</span></span>`;
     const time=`<div class="wc-radio-line" role="radiogroup" aria-label="通知时间"><label><input type="radio" name="${E(prefix)}-timeMode" value="immediate" ${s.timeMode==='immediate'?'checked':''}>规则触发后立即通知</label><label><input type="radio" name="${E(prefix)}-timeMode" value="specified" ${s.timeMode==='specified'?'checked':''}>指定通知时间</label>${schedule}</div>`;
     const methods=`<div class="wc-radio-line" role="group" aria-label="通知方式">${C.types.map(t=>`<label><input type="checkbox" name="${E(prefix)}-methods" value="${E(t.id)}" ${s.methods.includes(t.id)?'checked':''}>${E(t.name)}</label>`).join('')}</div>`;
     return `<div class="wc-setting-card" data-wcr-setting="${E(key)}">${key!=='unified'?`<h4>通知对象：${E(account(key)?.name||key)}（${E(account(key)?.account||'--')}）</h4>`:''}${field('通知时间',time,`${prefix}-time`)}${field('通知方式',methods,`${prefix}-methods`)}${s.methods.map(m=>{
-      const type=C.types.find(t=>t.id===m),bind=s.bindings[m]||{},chs=C.store.channels.filter(ch=>ch.type===m&&ch.enabled),tmps=C.store.templates.filter(t=>t.type===m&&(m!=='sms'||t.channelId===bind.channelId));
+      const type=C.types.find(t=>t.id===m),bind=s.bindings[m]||{},chs=C.store.channels.filter(ch=>ch.type===m&&ch.enabled),tmps=C.store.templates.filter(t=>matchesRuleTemplate(t,draft.type,m,bind));
       const channelOpts=chs.map(ch=>({id:ch.id,name:`${ch.name}（${ch.id}）`}));
       if(bind.channelId&&!chs.some(ch=>ch.id===bind.channelId))channelOpts.unshift({id:bind.channelId,name:`${bind.channelId}（渠道已停用或不存在，请重选）`});
       const templateOpts=tmps.map(t=>({id:t.id,name:`${t.name}（${t.id}）`}));
-      if(bind.templateId&&!tmps.some(t=>t.id===bind.templateId))templateOpts.unshift({id:bind.templateId,name:`${bind.templateId}（模板不存在或不属于当前渠道，请重选）`});
+      if(bind.templateId&&!tmps.some(t=>t.id===bind.templateId))templateOpts.unshift({id:bind.templateId,name:`${bind.templateId}（模板不适用于当前规则或渠道，请重选）`});
       const template=tmps.find(t=>t.id===bind.templateId);
       return `<section class="wc-method"><h4>通知方式：${E(type?.name||m)}</h4>${field('通知渠道',C.select(`${prefix}-${m}-channel`,bind.channelId,channelOpts),`${prefix}-${m}-channel`)}${field('通知模板',C.select(`${prefix}-${m}-template`,bind.templateId,templateOpts),`${prefix}-${m}-template`)}${template?field('模板内容预览',`<div class="wc-preview">${E(template.title||'')}${template.title?'\n':''}${E(template.body||'--')}</div>`,`${prefix}-${m}-preview`,false):''}</section>`;
     }).join('')}</div>`;
   }
-  function scopeMarkup(){const s=draft.scope;let branch='';if(s.mode==='range'){
-    const names={merchant:'商户',group:'卡组',supplier:'供应商',operator:'运营商'};
-    branch=Object.keys(names).map(k=>{const opts=[{id:'',name:'全部'},...Array.from(new Set(C.store.cards.map(c=>c[k]).filter(Boolean))).sort().map(v=>({id:v,name:v}))];if(s[k]&&!opts.some(o=>o.id===s[k]))opts.push({id:s[k],name:s[k]});return field(names[k],C.select(`scope-${k}`,s[k],opts,''),`scope-${k}`,false);}).join('');
-  }else{
-    branch=field('录入方式',radio('scope-entry',s.entry,[{id:'file',name:'文件导入'},{id:'manual',name:'手动录入'}]),'scope-entry');
-    if(s.entry==='manual'){
-      const p=C.parseIccids(s.manualText||'');branch+=field('ICCID',`${textArea('scope-manual',s.manualText,'请输入ICCID，支持换行、逗号、空格分隔')}<div class="wc-note" aria-live="polite" data-wcr-parse-summary>${E(parseSummary(p))}</div><div class="wc-rule-error" data-wcr-parse-invalid ${p.invalid.length?'':'hidden'}>${p.invalid.length?'无效项：'+E(p.invalid.join('、')):''}</div>`,'scope-manual');
-    }else{
-      branch+=scopeFileMarkup(s);
-    }
-  }return field('监测范围',radio('scope-mode',s.mode,[{id:'iccid',name:'指定ICCID'},{id:'range',name:'指定范围'}]),'scope-mode')+branch;}
-  const parseSummary=p=>`已识别 ${p.valid.length} 个有效ICCID${p.duplicates?`，已去重 ${p.duplicates} 个`:''}${p.invalid.length?`，${p.invalid.length} 个无效项，请修正`:''}`;
-  function monitorMarkup(){const m=draft.monitor;let html=field('提醒方式',C.select('monitor-mode',m.mode,[{id:'threshold',name:'阈值提醒'},{id:'interval',name:'间隔提醒'}]),'monitor-mode');
+  function monitorMarkup(){const m=draft.monitor,metric=C.monitorMetric(draft.type);let html=field('提醒方式',C.select('monitor-mode',m.mode,[{id:'threshold',name:'阈值提醒'},{id:'interval',name:'间隔提醒'}]),'monitor-mode');
     if(m.mode==='threshold'){
-      html+=`<div class="wc-field"><div class="wc-field-label"></div><div class="wc-field-value">${m.thresholds.map((v,i)=>`<div class="wc-threshold-row" data-wcr-field="monitor-threshold-${i}"><span>第${ordinal(i+1)}次通知提醒：单卡累计数据使用量达到</span>${C.input(`monitor-threshold-${i}`,v,'type="number" step="any" placeholder="请输入流量数值" aria-label="第'+ordinal(i+1)+'次提醒阈值"')}<span>MB</span>${button('删除','remove-threshold',`data-index="${i}" ${m.thresholds.length===1?'disabled':''}`)}${errorMarkup(`monitor-threshold-${i}`)}</div>`).join('')}${button('+ 添加','add-threshold')}</div></div>`;
+      html+=`<div class="wc-field"><div class="wc-field-label"></div><div class="wc-field-value">${m.thresholds.map((v,i)=>`<div class="wc-threshold-row" data-wcr-field="monitor-threshold-${i}"><span>第${ordinal(i+1)}次通知提醒：单卡累计${metric.label}达到</span>${C.input(`monitor-threshold-${i}`,v,'type="number" step="any" placeholder="请输入用量数值" aria-label="第'+ordinal(i+1)+'次提醒阈值（'+metric.unit+'）"')}<span>${metric.unit}</span>${button('删除','remove-threshold',`data-index="${i}" ${m.thresholds.length===1?'disabled':''}`)}${errorMarkup(`monitor-threshold-${i}`)}</div>`).join('')}${button('+ 添加','add-threshold')}</div></div>`;
       html+=field('跟进动作',radio('monitor-action',m.action,[{id:'notify',name:'仅通知'},{id:'closeData',name:'通知并关闭流量数据服务'}]),'monitor-action');
-      if(m.action==='closeData')html+=field('次月是否恢复流量数据服务',radio('monitor-restore',m.restoreNextMonth?'yes':'no',[{id:'yes',name:'次月恢复流量数据服务'},{id:'no',name:'不恢复'}]),'monitor-restore');
-    }else html+=`<div class="wc-field" data-wcr-field="monitor-interval"><div class="wc-field-label"></div><div class="wc-field-value"><div class="wc-threshold-row"><span>数据使用每增加</span>${C.input('monitor-interval',m.interval??'','type="number" step="any" min="0" placeholder="请输入间隔数值" aria-label="流量提醒间隔"')}<span>MB，下发一次提醒，直到不再触发。</span></div>${errorMarkup('monitor-interval')}</div></div>`;
+      if(m.action==='closeData'){
+        const label='次月是否恢复'+metric.restoreService;
+        const options=[{id:'yes',name:'次月恢复'+metric.restoreService},{id:'no',name:'不恢复'}];
+        html+=field(label,radio('monitor-restore',m.restoreNextMonth?'yes':'no',options,label),'monitor-restore');
+      }
+    }else html+=`<div class="wc-field" data-wcr-field="monitor-interval"><div class="wc-field-label"></div><div class="wc-field-value"><div class="wc-threshold-row"><span>${metric.label}每增加</span>${C.input('monitor-interval',m.interval??'','type="number" step="any" min="0" placeholder="请输入间隔数值" aria-label="提醒间隔（'+metric.unit+'）"')}<span>${metric.unit}，下发一次提醒，直到不再触发。</span></div>${errorMarkup('monitor-interval')}</div></div>`;
     return html;
   }
   function ordinal(n){return ['','一','二','三','四','五','六','七','八','九','十'][n]||String(n);}
@@ -31030,6 +31653,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   function notificationMarkup(){const n=draft.notification;return section('通知配置',field('通知对象',recipientsMarkup(),'recipients')+field('配置方式',radio('notification-mode',n.mode,[{id:'unified',name:'所有通知对象统一配置'},{id:'individual',name:'按通知对象分别配置'}]),'notification-mode')+(n.mode==='unified'?settingMarkup('unified'):n.recipientIds.map(settingMarkup).join('')));}
   const editorSectionInfo={
     '基础信息':{key:'base',icon:'<path d="M4 7h16M4 17h16M8 4v6m8 4v6"/>'},
+    '监测范围':{key:'scope',icon:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/>'},
     monitor:{key:'monitor',icon:'<path d="M3 12h4l3-7 4 14 3-7h4"/>'},
     speed:{key:'speed',icon:'<path d="M4 18a9 9 0 1 1 16 0M12 13l5-5M5 18h14"/><circle cx="12" cy="13" r="1"/>'},
     '生效时间':{key:'effective',icon:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'},
@@ -31052,19 +31676,35 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   function renderForm(host){
     if(!draft){newRule();return;}
     const focusBefore=document.activeElement,focusMemo=host.contains(focusBefore)?{id:focusBefore.id,name:focusBefore.name,value:focusBefore.value,action:focusBefore.dataset?.wcrAction}:null;
-    if(isSpeedRule(draft))draft.scope=speedRuleScope(draft);
-    if(isSpeedRule(draft)&&!draft.speedLimit)draft.speedLimit={restoreNextMonth:true,usageTiers:[{monthlyMb:"",monthlySpeed:""}]};
-    const configuration=(isSpeedRule(draft)?section("规则配置",speedMarkup()):section('规则配置','<div class="wc-monitor-scope-config">'+scopeMarkup()+'</div><div class="wc-monitor-condition-config">'+monitorMarkup()+'</div>')+section('生效时间',field('生效时间',radio('effective-mode',draft.effective.mode,[{id:'immediate',name:'立即生效'},{id:'month',name:'指定日期生效'}]),'effective-mode')+(draft.effective.mode==='month'?field('生效年月',`<div class="wc-inline-config">${C.input('effective-month',draft.effective.month,'type="month" aria-label="生效年月"')}${button('清空','clear-month')}</div><span class="wc-note">所选月份的1日00:00生效</span>`,'effective-month'):'')))+notificationMarkup();
-    host.innerHTML=`<form class="wc-rule-form" data-wcr-form novalidate><div class="wc-rule-error" role="alert" data-wcr-form-error ${Object.keys(formErrors).length?'':'hidden'}>${E(formErrors._form||(Object.keys(formErrors).length?'有 '+Object.keys(formErrors).length+' 项配置需要完善，请检查下方标记的字段。':''))}</div><div class="wc-rule-editor-body"><div class="wc-editor-sections">${section('基础信息',field('规则类型',`${C.select('rule-type',draft.type,typeOptions,'请选择规则类型',original?'disabled':'')}${draft.type==='流量用量监测'?'<div class="wc-note wc-rule-type-note"><span aria-hidden="true">ⓘ</span> '+E(C.monitorNote)+'</div>':''}`,'rule-type')+field('规则名称',C.input('rule-name',draft.name,'placeholder="请输入规则名称"'),'rule-name')+field('备注',textArea('rule-remark',draft.remark,'请输入备注'),'rule-remark',false))}${configuration}</div></div><div class="wc-rule-footer"><div class="wc-editor-footer-actions">${button('取消','cancel')}<button type="submit" class="btn" ${saving||(fileBusy&&draft.scope.mode==='iccid'&&draft.scope.entry==='file')?'disabled':''}>${saving?'正在保存…':'保存规则'}</button></div></div></form>`;
+    if(isSpeedRule(draft)&&!draft.speedLimit)draft.speedLimit={restoreNextMonth:true,usageTiers:[{monthlyMb:'',monthlySpeed:''}]};
+    const speed=isSpeedRule(draft);
+    const importing=draft.scope.mode==='iccid'&&iccidEntry(draft.scope)==='file'&&draft.scope.file?.pending;
+    const configuration=section('监测范围',scopeMarkup())+section('规则配置',speed?speedMarkup():monitorMarkup())
+      +(speed?'':section('生效时间',field('生效时间',radio('effective-mode',draft.effective.mode,[{id:'immediate',name:'立即生效'},{id:'month',name:'指定日期生效'}]),'effective-mode')+(draft.effective.mode==='month'?field('生效年月',`<div class="wc-inline-config">${C.input('effective-month',draft.effective.month,'type="month" aria-label="生效年月"')}${button('清空','clear-month')}</div><span class="wc-note">所选月份的1日00:00生效</span>`,'effective-month'):'')))+notificationMarkup();
+    host.innerHTML=`<form class="wc-rule-form" data-wcr-form novalidate><div class="wc-rule-error" role="alert" data-wcr-form-error ${Object.keys(formErrors).length?'':'hidden'}>${E(formErrors._form||(Object.keys(formErrors).length?'有 '+Object.keys(formErrors).length+' 项配置需要完善，请检查下方标记的字段。':''))}</div><div class="wc-rule-editor-body"><div class="wc-editor-sections">${section('基础信息',field('规则类型',`${C.select('rule-type',draft.type,typeOptions,'请选择规则类型',original?'disabled':'')}${!speed?'<div class="wc-note wc-rule-type-note"><span aria-hidden="true">ⓘ</span> '+E(C.monitorNote(draft.type))+'</div>':''}`,'rule-type')+field('规则名称',C.input('rule-name',draft.name,'placeholder="请输入规则名称"'),'rule-name')+field('备注',textArea('rule-remark',draft.remark,'请输入备注'),'rule-remark',false))}${configuration}</div></div><div class="wc-rule-footer"><div class="wc-editor-footer-actions">${button('取消','cancel')}<button type="submit" class="btn" ${saving?'disabled':''}>${saving?'正在保存…':'保存规则'}</button></div></div></form>`;
     enhanceRuleEditor(host);
     const form=host.querySelector('[data-wcr-form]');if(original)form.elements.namedItem('rule-type').disabled=true;
-    form.querySelectorAll('[data-wcr-error]').forEach(error=>{const control=error.closest('[data-wcr-field]')?.querySelector('input:not([hidden]),select,textarea,button:not([disabled])');if(control){control.setAttribute('aria-invalid','true');control.setAttribute('aria-describedby',error.id);}});
+    if(importing)form.querySelector('button[type="submit"]').disabled=true;
+    form.querySelectorAll('[data-wcr-error]').forEach(error=>{const control=error.closest('[data-wcr-field]')?.querySelector('input:not([hidden]),select,textarea,button:not([disabled])');if(control){control.setAttribute('aria-invalid','true');control.setAttribute('aria-describedby',[control.getAttribute('aria-describedby'),error.id].filter(Boolean).join(' '));}});
     form.addEventListener('compositionstart',()=>{composing=true;});form.addEventListener('compositionend',()=>{composing=false;});
-    form.addEventListener('input',()=>{syncDraft(form);});
-    form.addEventListener('change',e=>{const name=e.target.name;if(name==='scope-file'){readFile(e.target.files?.[0]);return;}syncDraft(form);if(name==='scope-manual')return;if(name==='speed-scope-mode'||name==='rule-type'||name==='monitor-mode'||name==='monitor-action'||name==='scope-mode'||name==='scope-entry'||name==='effective-mode'||name==='notification-mode'||/-timeMode$|-methods$|-template$|-channel$/.test(name))renderForm(host);});
+    form.addEventListener('input',e=>{
+      syncDraft(form);
+      if(e.target.name==='scope-manual'){
+        const count=manualIccidCount(C.parseIccids(e.target.value));
+        const output=form.querySelector('#wc-scope-manual-count');
+        output.value=`${count} / ${manualIccidLimit}`;
+        output.classList.toggle('wc-danger',count>manualIccidLimit);
+      }
+    });
+    form.addEventListener('change',e=>{
+      const name=e.target.name;
+      syncDraft(form);
+      if(name==='scope-file'&&e.target.files[0])loadScopeFile(e.target.files[0],host);
+      if(name==='speed-scope-mode'||name==='scope-entry'||name==='rule-type'||name==='monitor-mode'||name==='monitor-action'||name==='effective-mode'||name==='notification-mode'||/-timeMode$|-methods$|-template$|-channel$/.test(name))renderForm(host);
+    });
     form.addEventListener('submit',e=>{e.preventDefault();if(e.isComposing||composing)return;syncDraft(form);saveRule();});
     host.onclick=e=>{const b=e.target.closest('[data-wcr-action]');if(!b)return;const action=b.dataset.wcrAction;syncDraft(form);
-      if(action==='cancel'){fileToken++;fileBusy=false;draft=null;original=null;C.open('rcRulePage');}
+      if(action==='cancel'){draft=null;original=null;C.open('rcRulePage');}
       else if(action==='add-speed-tier'){if(draft.speedLimit.usageTiers.length>=3){C.toast('限速等级最多支持3级','error');return;}draft.speedLimit.usageTiers.push({monthlyMb:'',monthlySpeed:''});formErrors={};renderForm(host);host.querySelector('[name="speed-tier-'+(draft.speedLimit.usageTiers.length-1)+'-monthlyMb"]')?.focus();}
       else if(action==='remove-speed-tier'&&draft.speedLimit.usageTiers.length>1){const index=Number(b.dataset.index);draft.speedLimit.usageTiers.splice(index,1);formErrors={};renderForm(host);host.querySelector('[name="speed-tier-'+Math.min(index,draft.speedLimit.usageTiers.length-1)+'-monthlyMb"]')?.focus();}
       else if(action==='add-threshold'){draft.monitor.thresholds.push('');renderForm(host);host.querySelector(`[name="monitor-threshold-${draft.monitor.thresholds.length-1}"]`)?.focus();}
@@ -31072,13 +31712,36 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       else if(action==='remove-recipient'){const id=b.dataset.id;draft.notification.recipientIds=draft.notification.recipientIds.filter(x=>x!==id);delete draft.notification.individual[id];renderForm(host);host.querySelector('[data-wcr-action="recipients"]')?.focus();}
       else if(action==='recipients')openRecipients();
       else if(action==='packages')openPackages();
-      else if(action==='remove-package'){draft.scope.packageIds=draft.scope.packageIds.filter(id=>id!==b.dataset.id);renderForm(host);}
-      else if(action==='remove-scope-file'){fileToken++;fileBusy=false;Object.assign(draft.scope,{fileName:'',iccids:[],fileInvalid:[],duplicates:0});delete formErrors['scope-file'];renderForm(host);}
-      else if(action==='upload')host.querySelector('[name="scope-file"]')?.click();
-      else if(action==='template')C.downloadTemplate();
+      else if(action==='agents')openAgents();
+      else if(action==='choose-scope-file')form.querySelector('#wc-scope-file').click();
+      else if(action==='download-scope-template')downloadIccidImportTemplate('规则ICCID导入模板.xlsx');
+      else if(action==='remove-scope-file'){
+        delete draft.scope.file;
+        delete formErrors['scope-file'];
+        renderForm(host);
+        host.querySelector('#wc-scope-file-button').focus();
+      }
       else if(action==='clear-month'){draft.effective.month='';renderForm(host);host.querySelector('[name="effective-month"]')?.focus();}
     };
     if(focusMemo){const target=(focusMemo.id&&host.querySelector('[id="'+focusMemo.id+'"]'))||Array.from(host.querySelectorAll('[name]')).find(e=>e.name===focusMemo.name&&(e.type!=='radio'&&e.type!=='checkbox'||e.value===focusMemo.value))||(focusMemo.action&&Array.from(host.querySelectorAll('[data-wcr-action]')).find(e=>e.dataset.wcrAction===focusMemo.action));target?.focus();}
+  }
+  async function loadScopeFile(file,host){
+    const scope=draft.scope;
+    const selection={name:file.name,iccids:[],pending:true};
+    scope.file=selection;
+    delete formErrors['scope-file'];
+    renderForm(host);
+    try{
+      const result=await readFile(file);
+      if(result.invalid.length)throw new Error(`文件中有 ${result.invalid.length} 个 ICCID 格式不正确，请检查后重新上传。`);
+      if(!result.valid.length)throw new Error('文件中没有可导入的 ICCID。');
+      selection.iccids=result.valid;
+    }catch(error){
+      selection.error=error.message||'无法读取文件，请重新上传。';
+    }finally{
+      selection.pending=false;
+      if(draft?.scope===scope&&scope.file===selection&&scope.mode==='iccid'&&iccidEntry(scope)==='file'&&host.classList.contains('active'))renderForm(host);
+    }
   }
   function syncNotificationDraft(form){
     const value=name=>{const e=form.elements.namedItem(name);return e?e.value:undefined;};
@@ -31089,23 +31752,29 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   function syncDraft(form){if(!draft)return;const el=name=>form.elements.namedItem(name);const value=name=>{const e=el(name);return e?e.value:undefined;};
     const set=(name,obj,key)=>{const v=value(name);if(v!==undefined)obj[key]=v;};
     const previousType=draft.type;set('rule-type',draft,'type');
-    if(previousType!==draft.type){fileToken++;fileBusy=false;draft.scope={mode:isSpeedRule(draft)?'package':'iccid',entry:'file',iccids:[],fileName:'',manualText:'',packageIds:[]};}
+    if(previousType!==draft.type)formErrors={};
     set('rule-name',draft,'name');set('rule-remark',draft,'remark');
     syncNotificationDraft(form);
+    const mode=value('speed-scope-mode');
+    const entry=value('scope-entry');
+    if(mode&&mode!==draft.scope.mode){
+      draft.scope.mode=mode;
+      ['speed-scope-mode','speed-packages','speed-agents','scope-manual','scope-file'].forEach(key=>delete formErrors[key]);
+    }
+    if(entry&&entry!==draft.scope.entry){
+      draft.scope.entry=entry;
+      delete formErrors['scope-manual'];
+      delete formErrors['scope-file'];
+    }
+    set('scope-manual',draft.scope,'manualText');
     if(isSpeedRule(draft)){
       if(!draft.speedLimit)draft.speedLimit={restoreNextMonth:true,usageTiers:[{monthlyMb:'',monthlySpeed:''}]};
-      const mode=value('speed-scope-mode');
-      if(mode!==undefined&&mode!==draft.scope.mode){fileToken++;fileBusy=false;draft.scope.mode=mode;draft.scope.entry='file';delete formErrors['scope-file'];delete formErrors['speed-packages'];}
       const restore=value('speed-restore');if(restore!==undefined)draft.speedLimit.restoreNextMonth=restore==='yes';
       draft.speedLimit.usageTiers.forEach((tier,index)=>['monthlyMb','monthlySpeed'].forEach(key=>{const next=value('speed-tier-'+index+'-'+key);if(next!==undefined)tier[key]=next;}));return;
     }
-    set('scope-mode',draft.scope,'mode');set('scope-entry',draft.scope,'entry');set('scope-manual',draft.scope,'manualText');
-    ['merchant','group','supplier','operator'].forEach(k=>set(`scope-${k}`,draft.scope,k));
     set('monitor-mode',draft.monitor,'mode');set('monitor-action',draft.monitor,'action');if(value('monitor-restore')!==undefined)draft.monitor.restoreNextMonth=value('monitor-restore')==='yes';
     draft.monitor.thresholds=draft.monitor.thresholds.map((v,i)=>value(`monitor-threshold-${i}`)??v);set('monitor-interval',draft.monitor,'interval');set('effective-mode',draft.effective,'mode');set('effective-month',draft.effective,'month');
-    if(draft.scope.mode==='iccid'&&draft.scope.entry==='manual'){const p=C.parseIccids(draft.scope.manualText||'');const summary=form.querySelector('[data-wcr-parse-summary]');if(summary)summary.textContent=parseSummary(p);const invalid=form.querySelector('[data-wcr-parse-invalid]');if(invalid){invalid.hidden=!p.invalid.length;invalid.textContent=p.invalid.length?'无效项：'+p.invalid.join('、'):'';}}
   }
-  async function readFile(file){if(!file||!draft)return;const current=draft,token=++fileToken;fileBusy=true;formErrors['scope-file']='';C.render('rcRuleFormPage');try{const parsed=await C.parseFile(file);if(token!==fileToken||draft!==current)return;if(isSpeedRule(current)){const invalid=parsed.valid.filter(id=>!/^\d{18,22}$/.test(id));parsed.valid=parsed.valid.filter(id=>/^\d{18,22}$/.test(id));parsed.invalid=[...parsed.invalid,...invalid];}draft.scope.iccids=parsed.valid;draft.scope.fileName=parsed.fileName||file.name;draft.scope.fileInvalid=parsed.invalid;draft.scope.duplicates=parsed.duplicates;if(!parsed.valid.length)formErrors['scope-file']='文件未识别到有效ICCID，请检查内容或下载模板重试。';}catch(error){if(token!==fileToken||draft!==current)return;draft.scope.fileName='';draft.scope.iccids=[];draft.scope.fileInvalid=[];formErrors['scope-file']=error.message||'文件解析失败，请检查文件格式后重试。';}finally{if(token===fileToken&&draft===current){fileBusy=false;C.render('rcRuleFormPage');}}}
   function openRecipients(){
     const selected=new Set(draft.notification.recipientIds),query={merchant:'',keyword:''},pager={page:1,pageSize:20};let modal;
     const merchants=[{id:'',name:'全部'},...Array.from(new Set(C.store.accounts.map(a=>a.merchant).filter(Boolean))).map(v=>({id:v,name:v}))];
@@ -31119,23 +31788,18 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   }
   function validateNotification(rule,errors={}){
     const n=rule.notification;if(!n.recipientIds.length)errors.recipients='请至少选择一个通知对象。';else if(n.recipientIds.some(id=>!account(id)))errors.recipients='部分通知对象已不存在，请重新选择。';if(!['unified','individual'].includes(n.mode))errors['notification-mode']='请选择配置方式。';
-    function validateSetting(key,setting){const s=setting||{},p=`notify-${key}`;if(!['immediate','specified'].includes(s.timeMode)||s.timeMode==='specified'&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(s.time||''))errors[`${p}-time`]='请选择有效的通知时、分。';if(!s.methods?.length)errors[`${p}-methods`]='请至少选择一种通知方式。';(s.methods||[]).forEach(m=>{const bind=s.bindings?.[m]||{};if(!C.types.some(t=>t.id===m))errors[`${p}-methods`]='存在无效通知方式，请重新选择。';if(!C.store.channels.some(ch=>ch.id===bind.channelId&&ch.type===m&&ch.enabled))errors[`${p}-${m}-channel`]='请选择同类型且已启用的通知渠道。';if(!C.store.templates.some(t=>t.id===bind.templateId&&t.type===m&&(m!=='sms'||t.channelId===bind.channelId)))errors[`${p}-${m}-template`]=m==='sms'?'请选择当前短信渠道下的通知模板。':'请选择同类型的通知模板。';});}
+    function validateSetting(key,setting){const s=setting||{},p=`notify-${key}`;if(!['immediate','specified'].includes(s.timeMode)||s.timeMode==='specified'&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(s.time||''))errors[`${p}-time`]='请选择有效的通知时、分。';if(!s.methods?.length)errors[`${p}-methods`]='请至少选择一种通知方式。';(s.methods||[]).forEach(m=>{const bind=s.bindings?.[m]||{};if(!C.types.some(t=>t.id===m))errors[`${p}-methods`]='存在无效通知方式，请重新选择。';if(!C.store.channels.some(ch=>ch.id===bind.channelId&&ch.type===m&&ch.enabled))errors[`${p}-${m}-channel`]='请选择同类型且已启用的通知渠道。';if(!C.store.templates.some(t=>t.id===bind.templateId&&matchesRuleTemplate(t,rule.type,m,bind)))errors[`${p}-${m}-template`]=m==='sms'?'请选择当前短信渠道下的通知模板。':'请选择同类型的通知模板。';});}
     if(n.mode==='unified')validateSetting('unified',n.unified);else if(n.mode==='individual')n.recipientIds.forEach(id=>validateSetting(id,n.individual[id]));return errors;
   }
   function validateRule(rule){
-    if(isSpeedRule(rule))return validateNotification(rule,speedRuleErrors(rule));
+    if(isSpeedRule(rule))return validateNotification(rule,scopeErrors(rule,speedRuleErrors(rule)));
     const errors={};if(!typeOptions.some(t=>t.id===rule.type))errors['rule-type']='请选择规则类型。';if(!String(rule.name||'').trim())errors['rule-name']='请输入规则名称。';
-    if(!['iccid','range'].includes(rule.scope.mode))errors['scope-mode']='请选择监测范围。';
-    if(rule.scope.mode==='iccid'){
-      if(!['file','manual'].includes(rule.scope.entry))errors['scope-entry']='请选择录入方式。';
-      else if(rule.scope.entry==='manual'){const p=C.parseIccids(rule.scope.manualText||'');if(!p.valid.length)errors['scope-manual']='请至少输入一个有效ICCID（10–22位数字）。';else if(p.invalid.length)errors['scope-manual']='存在无效ICCID，请修正后保存。';}
-      else if(fileBusy)errors['scope-file']='文件仍在解析，请稍候再保存。';else if(!rule.scope.fileName||!rule.scope.iccids.length)errors['scope-file']='请上传包含有效ICCID的文件。';else if(rule.scope.fileInvalid?.length)errors['scope-file']='文件中存在无效ICCID，请修正后重新上传。';
-    }
+    scopeErrors(rule,errors);
     if(!['threshold','interval'].includes(rule.monitor.mode))errors['monitor-mode']='请选择提醒方式。';
     if(rule.monitor.mode==='threshold'){
       if(!rule.monitor.thresholds.length)errors['monitor-threshold-0']='至少配置一次阈值提醒。';rule.monitor.thresholds.forEach((v,i)=>{if(String(v??'').trim()===''||!Number.isFinite(Number(v)))errors[`monitor-threshold-${i}`]='请输入有效数值。';});
       if(!['notify','closeData'].includes(rule.monitor.action))errors['monitor-action']='请选择跟进动作。';
-      if(rule.monitor.action==='closeData'&&typeof rule.monitor.restoreNextMonth!=='boolean')errors['monitor-restore']='请选择次月是否恢复流量数据服务。';
+      if(rule.monitor.action==='closeData'&&typeof rule.monitor.restoreNextMonth!=='boolean')errors['monitor-restore']='请选择次月是否恢复'+C.monitorMetric(rule.type).restoreService+'。';
     }else if(rule.monitor.mode==='interval'&&(String(rule.monitor.interval??'').trim()===''||!Number.isFinite(Number(rule.monitor.interval))||Number(rule.monitor.interval)<=0))errors['monitor-interval']='请输入大于0的有效间隔，避免零间隔重复通知。';
     if(!['immediate','month'].includes(rule.effective.mode))errors['effective-mode']='请选择生效时间。';
     if(rule.effective.mode==='month'&&!/^[1-9]\d{3}-(0[1-9]|1[0-2])$/.test(rule.effective.month||''))errors['effective-month']='请选择有效年月。';
@@ -31147,24 +31811,27 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     if(n.mode==='unified'){n.unified=cleanSetting(n.unified);n.individual={};}else{n.individual=Object.fromEntries(n.recipientIds.map(id=>[id,cleanSetting(n.individual[id])]));n.unified=null;}
     return n;
   }
-  function normalizedRule(rule){const out=C.clone(rule);out.name=out.name.trim();if(isSpeedRule(out)){
+  function normalizedRule(rule){const out=C.clone(rule);out.name=out.name.trim();out.scope=ruleScope(out);if(isSpeedRule(out)){
       out.speedLimit={restoreNextMonth:out.speedLimit.restoreNextMonth,usageTiers:out.speedLimit.usageTiers.map(tier=>Object.fromEntries(['monthlyMb','monthlySpeed'].map(key=>[key,String(tier[key]??'').trim()&&Number.isFinite(Number(tier[key]))?Number(tier[key]):null])))};
-      const scope=speedRuleScope(out);out.scope=scope.mode==='iccid'?{mode:'iccid',entry:'file',fileName:scope.fileName,iccids:Array.from(new Set(scope.iccids)),duplicates:scope.duplicates||0,manualText:'',packageIds:[]}:{mode:'package',entry:'file',fileName:'',iccids:[],manualText:'',packageIds:Array.from(new Set(scope.packageIds))};out.monitor={mode:'threshold',action:'speedLimit',thresholds:out.speedLimit.usageTiers.map(tier=>tier.monthlyMb),restoreNextMonth:out.speedLimit.restoreNextMonth};out.effective={mode:'immediate',month:'',at:out.effective.at||''};out.notification=normalizedNotification(out.notification);return out;
-    }delete out.speedLimit;if(out.scope.mode==='iccid'){if(out.scope.entry==='manual'){out.scope.iccids=C.parseIccids(out.scope.manualText||'').valid;out.scope.fileName='';delete out.scope.fileInvalid;delete out.scope.duplicates;}else out.scope.manualText='';['merchant','group','supplier','operator'].forEach(k=>{out.scope[k]='';});}else{out.scope.iccids=[];out.scope.fileName='';out.scope.manualText='';delete out.scope.fileInvalid;delete out.scope.duplicates;}
+      out.monitor={mode:'threshold',action:'speedLimit',thresholds:out.speedLimit.usageTiers.map(tier=>tier.monthlyMb),restoreNextMonth:out.speedLimit.restoreNextMonth};out.effective={mode:'immediate',month:'',at:out.effective.at||''};out.notification=normalizedNotification(out.notification);return out;
+    }delete out.speedLimit;
     if(out.monitor.mode==='threshold'){out.monitor.thresholds=out.monitor.thresholds.map(Number);out.monitor.interval=null;if(out.monitor.action==='notify')out.monitor.restoreNextMonth=true;}else{out.monitor.thresholds=[];out.monitor.interval=Number(out.monitor.interval);out.monitor.action='notify';out.monitor.restoreNextMonth=true;}
     out.notification=normalizedNotification(out.notification);
     return out;
   }
-  async function saveRule(){if(!draft||saving)return false;formErrors=validateRule(draft);if(Object.keys(formErrors).length){C.render('rcRuleFormPage');focusError();return false;}
-    saving=true;C.render('rcRuleFormPage');try{const out=normalizedRule(draft),stamp=C.now();if(original){const index=C.store.rules.findIndex(r=>r.id===original.id);if(index<0)throw new Error('该规则已不存在，请返回规则列表后重试。');out.id=original.id;out.createdAt=original.createdAt;out.enabled=C.store.rules[index].enabled;out.effective.at=out.effective.mode==='month'?`${out.effective.month}-01 00:00:00`:original.effective.mode==='immediate'?original.effective.at:stamp;out.updatedAt=stamp;out.operator=account(C.store.currentAccountId)?.name||C.store.currentAccountId;C.store.rules[index]=out;}else{out.id=C.id('RULE');out.createdAt=stamp;out.updatedAt=stamp;out.operator=account(C.store.currentAccountId)?.name||C.store.currentAccountId;out.effective.at=out.effective.mode==='month'?`${out.effective.month}-01 00:00:00`:stamp;C.store.rules.unshift(out);}if(out.effective.mode==='immediate')out.effective.month='';if(isSpeedRule(out))syncSpeedPolicy(out);draft=null;original=null;fileToken++;C.emit();C.open('rcRulePage');C.toast('规则已保存到原型数据。');return out;}catch(error){formErrors._form=error.message||'保存失败，请稍后重试。';return false;}finally{saving=false;if(draft){C.render('rcRuleFormPage');focusError();}}}
+  async function saveRule(){
+    if(!draft||saving)return false;
+    formErrors=validateRule(draft);
+    if(Object.keys(formErrors).length){C.render('rcRuleFormPage');focusError();return false;}
+    saving=true;C.render('rcRuleFormPage');try{const out=normalizedRule(draft),stamp=C.now();if(original){const index=C.store.rules.findIndex(r=>r.id===original.id);if(index<0)throw new Error('该规则已不存在，请返回规则列表后重试。');out.id=original.id;out.createdAt=original.createdAt;out.enabled=C.store.rules[index].enabled;out.effective.at=out.effective.mode==='month'?`${out.effective.month}-01 00:00:00`:original.effective.mode==='immediate'?original.effective.at:stamp;out.updatedAt=stamp;out.operator=account(C.store.currentAccountId)?.name||C.store.currentAccountId;C.store.rules[index]=out;}else{out.id=C.id('RULE');out.createdAt=stamp;out.updatedAt=stamp;out.operator=account(C.store.currentAccountId)?.name||C.store.currentAccountId;out.effective.at=out.effective.mode==='month'?`${out.effective.month}-01 00:00:00`:stamp;C.store.rules.unshift(out);}if(out.effective.mode==='immediate')out.effective.month='';if(isSpeedRule(out))syncSpeedPolicy(out);draft=null;original=null;C.emit();C.open('rcRulePage');C.toast('规则已保存到原型数据。');return out;}catch(error){formErrors._form=error.message||'保存失败，请稍后重试。';return false;}finally{saving=false;if(draft){C.render('rcRuleFormPage');focusError();}}}
   function settingDetail(s){if(!s)return dl(plain('通知配置','--'));const typeName=id=>C.types.find(t=>t.id===id)?.name||id;return dl(plain('通知时间',s.timeMode==='specified'?`指定通知时间 ${s.time||'--'}`:'规则触发后立即通知')+plain('通知方式',(s.methods||[]).map(typeName).join('、')||'--'))+(s.methods||[]).map(m=>{const b=s.bindings?.[m]||{},ch=byId(C.store.channels,b.channelId),t=byId(C.store.templates,b.templateId);return `<section class="wc-method"><h4>通知方式：${E(typeName(m))}</h4>${dl(plain('通知渠道',b.channelId?`${ch?.name||'渠道已不存在'}（${b.channelId}）`:'--')+plain('通知模板',b.templateId?`${t?.name||'模板已不存在'}（${b.templateId}）`:'--')+plain('模板内容预览',t?`${t.title||''}\n${t.body||''}`:'--'))}</section>`;}).join('');}
   function notificationDetailMarkup(n){return section('通知配置',dl(plain('通知对象',n.recipientIds.map(id=>{const a=account(id);return a?`${a.name}（${a.account}）`:id;}).join('\n'))+plain('配置方式',n.mode==='individual'?'按通知对象分别配置':'所有通知对象统一配置'))+(n.mode==='unified'?settingDetail(n.unified):n.recipientIds.map(id=>`<section class="wc-setting-card"><h4>通知对象：${E(account(id)?.name||id)}（${E(account(id)?.account||'--')}）</h4>${settingDetail(n.individual[id])}</section>`).join('')));}
-  function detailMarkup(r){if(isSpeedRule(r))return speedDetailMarkup(r);const t=triggerInfo(r),s=r.scope,m=r.monitor,n=r.notification;let scope=plain('监测范围',s.mode==='range'?'指定范围':'指定ICCID');if(s.mode==='range')scope+=['merchant','group','supplier','operator'].map((k,i)=>plain(['商户','卡组','供应商','运营商'][i],s[k]||'全部')).join('');else scope+=plain('录入方式',s.entry==='manual'?'手动录入':'文件导入')+(s.entry==='file'?plain('已上传文件',s.fileName||'--'):'')+plain('ICCID',s.iccids?.join('\n')||'--');let monitor=plain('提醒方式',m.mode==='threshold'?'阈值提醒':'间隔提醒');if(m.mode==='threshold'){monitor+=plain('提醒阈值',m.thresholds.map((v,i)=>`第${ordinal(i+1)}次通知提醒：单卡累计数据使用量达到 ${v} MB`).join('\n'))+plain('跟进动作',m.action==='closeData'?'通知并关闭流量数据服务':'仅通知');if(m.action==='closeData')monitor+=plain('次月是否恢复流量数据服务',m.restoreNextMonth?'次月恢复流量数据服务':'不恢复');}else monitor+=plain('间隔提醒',`数据使用每增加 ${m.interval} MB，下发一次提醒，直到不再触发。`);
-    return section('基础信息',dl(plain('规则类型',`${E(r.type)} ${C.typeHint()}`,true)+plain('规则名称',r.name)+plain('规则ID',r.id)+plain('生效状态',r.enabled?'开启':'关闭')+plain('触发状态',`<span class="${t.triggered?'wc-danger':'wc-success'}">${t.triggered?'已触发':'未触发'}</span>`,true)+plain('创建时间',r.createdAt)+plain('更新时间',r.updatedAt)+plain('操作人',r.operator)+plain('备注',r.remark)))+section('监测范围',dl(scope))+section('规则配置',dl(monitor))+section('生效时间',dl(plain('生效模式',r.effective.mode==='month'?'指定日期生效':'立即生效')+plain('生效时间',r.effective.at)))+notificationDetailMarkup(n);
+  function detailMarkup(r){if(isSpeedRule(r))return speedDetailMarkup(r);const t=triggerInfo(r),m=r.monitor,n=r.notification,metric=C.monitorMetric(r.type);let monitor=plain('提醒方式',m.mode==='threshold'?'阈值提醒':'间隔提醒');if(m.mode==='threshold'){monitor+=plain('提醒阈值',m.thresholds.map((v,i)=>`第${ordinal(i+1)}次通知提醒：单卡累计${metric.label}达到 ${v} ${metric.unit}`).join('\n'))+plain('跟进动作',m.action==='closeData'?'通知并关闭流量数据服务':'仅通知');if(m.action==='closeData')monitor+=plain('次月是否恢复'+metric.restoreService,m.restoreNextMonth?'次月恢复'+metric.restoreService:'不恢复');}else monitor+=plain('间隔提醒',`${metric.label}每增加 ${m.interval} ${metric.unit}，下发一次提醒，直到不再触发。`);
+    return section('基础信息',dl(plain('规则类型',`${E(r.type)} ${C.typeHint(r.type)}`,true)+plain('规则名称',r.name)+plain('规则ID',r.id)+plain('生效状态',r.enabled?'开启':'关闭')+plain('触发状态',`<span class="${t.triggered?'wc-danger':'wc-success'}">${t.triggered?'已触发':'未触发'}</span>`,true)+plain('创建时间',r.createdAt)+plain('更新时间',r.updatedAt)+plain('操作人',r.operator)+plain('备注',r.remark)))+section('监测范围',scopeDetail(r))+section('规则配置',dl(monitor))+section('生效时间',dl(plain('生效模式',r.effective.mode==='month'?'指定日期生效':'立即生效')+plain('生效时间',r.effective.at)))+notificationDetailMarkup(n);
   }
   function viewRule(id){const row=byId(C.store.rules,id);if(!row){C.toast('规则不存在。','error');return null;}return C.drawer('规则详情',detailMarkup(row));}
   C.register('rcRulePage',renderList);C.register('rcRuleFormPage',renderForm);
-  C.rulesModule={openPackages,refreshPackageBindings,speedRuleScope,speedHistoryRuleId:row=>row.strategyId||speedHistoryIds.get(row)||'',ruleContent,newRule,editRule,validateRule,saveRule,normalizedRule,viewRule,detailMarkup,toggleRule,triggerInfo,filteredRules,openRecipients,readFile,getDraft:()=>draft,getOriginal:()=>original,getErrors:()=>C.clone(formErrors),list,defaultSetting};
+  C.rulesModule={openPackages,refreshPackageBindings,speedRuleScope:ruleScope,cardsInScope,speedHistoryRuleId:row=>row.strategyId||speedHistoryIds.get(row)||'',ruleContent,newRule,editRule,validateRule,saveRule,normalizedRule,viewRule,detailMarkup,toggleRule,triggerInfo,filteredRules,openRecipients,getDraft:()=>draft,getOriginal:()=>original,getErrors:()=>C.clone(formErrors),list,defaultSetting};
 })(window.WatchCenters);
 
 (function(C){
@@ -31173,9 +31840,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   const templateState={type:'email',page:1,pageSize:20};
   const typeNames={email:'邮箱',wechat:'企业微信',sms:'短信',inapp:'站内通知'};
   const templateTypeNames={email:'企业邮箱消息',wechat:'企业微信消息',sms:'短信消息',inapp:'站内消息'};
-  const eventNames={traffic:'流量超阈值',batch:'批量任务执行完成',query:'卡流量查询完成'};
+  const eventNames=Object.fromEntries(C.events.map(event=>[event.id,event.name]));
   const variableMap={
     traffic:['设备编号','当前流量','流量阈值','触发时间'],
+    voice:['设备编号','当前语音用量','语音用量阈值','触发时间'],
     batch:['任务编号','任务名称','任务发起人','任务总数','成功数量','失败数量','执行结果','完成时间','任务详情地址'],
     query:['任务编号','任务名称','任务发起人','任务总数','查询总数','成功数量','失败数量','执行结果','完成时间','任务详情地址']
   };
@@ -31321,7 +31989,28 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   }
   function deleteTemplate(id){const row=C.store.templates.find(t=>t.id===id);if(!row||row.type==='sms')return;const refs=templateReferences(id);if(refs.length){C.toast('该模板已被规则引用（'+refNames(refs)+'），禁止删除','error');return;}C.confirm('删除消息模板','确定删除模板“'+row.name+'”？删除后无法恢复。',()=>{if(templateReferences(id).length){C.toast('模板现已被规则引用，删除未执行','error');return;}const i=C.store.templates.findIndex(t=>t.id===id);if(i<0){C.toast('模板已不存在，删除未执行','error');return;}C.store.templates.splice(i,1);C.emit();C.render('mcTemplatePage');C.toast('模板已删除');},'确认删除');}
   function previewTemplate(id){const t=C.store.templates.find(r=>r.id===id);if(!t)return;const html='<dl class="wc-dl"><dt>模板消息ID</dt><dd>'+display(t.id)+'</dd><dt>模板消息名称</dt><dd>'+display(t.name)+'</dd><dt>绑定规则</dt><dd>'+display(eventNames[t.event]||t.event)+'</dd>'+(t.type==='sms'?'':'<dt>'+(t.type==='wechat'?'消息标题':'通知标题')+'</dt><dd>'+display(t.title)+'</dd>')+'<dt>'+(t.type==='wechat'?'消息正文':'通知正文')+'</dt><dd style="white-space:pre-wrap;overflow-wrap:anywhere">'+display(t.body)+'</dd>'+(t.type==='sms'?'<dt>服务商模板标识</dt><dd>'+display(t.providerTemplateId||t.id)+'</dd><dt>变量映射</dt><dd>'+display((t.variableOrder||[]).map((v,i)=>'{{'+(i+1)+'}}：'+v).join('；'))+'</dd>':'<dt>是否携带附件通知</dt><dd>'+(t.attachment?'携带附件':'不携带附件')+'</dd>')+'</dl>';C.drawer('模板完整内容',html);}
-  function syncSms(mode){if(mode==='fail')return {ok:false,reason:'模拟服务商同步失败，请重试；原模板数据未改变'};const channels=C.store.channels.filter(c=>c.type==='sms');if(!channels.length)return {ok:false,reason:'尚无短信渠道，请先新增短信渠道后重试'};let count=0;channels.forEach(channel=>{const providerTemplateId='SMS_TRAFFIC_001',id='SMS-'+channel.id+'-'+providerTemplateId;let row=C.store.templates.find(t=>t.type==='sms'&&t.channelId===channel.id&&t.providerTemplateId===providerTemplateId);if(!row)row=C.store.templates.find(t=>t.id===id);const values={type:'sms',event:'traffic',name:'流量用量监测提醒（模拟已审核）',title:'',body:'设备{{1}}当前流量为{{2}}MB，达到阈值{{3}}MB，触发时间{{4}}。',variables:['1','2','3','4'],variableOrder:['设备编号','当前流量','流量阈值','触发时间'],providerTemplateId,channelId:channel.id,attachment:false,updatedAt:now(),operator:operator()};if(row)Object.assign(row,values);else C.store.templates.push(Object.assign({id},values));count++;});C.emit();return {ok:true,count};}
+  function syncSms(mode){
+    if(mode==='fail')return {ok:false,reason:'模拟服务商同步失败，请重试；原模板数据未改变'};
+    const channels=C.store.channels.filter(channel=>channel.type==='sms');
+    if(!channels.length)return {ok:false,reason:'尚无短信渠道，请先新增短信渠道后重试'};
+    const samples=[
+      {event:'traffic',providerTemplateId:'SMS_TRAFFIC_001',name:'流量用量监测提醒',unit:'MB',usage:'当前流量'},
+      {event:'voice',providerTemplateId:'SMS_VOICE_001',name:'语音分钟数用量监测提醒',unit:'分钟',usage:'当前语音用量'}
+    ];
+    channels.forEach(channel=>samples.forEach(sample=>{
+      const id='SMS-'+channel.id+'-'+sample.providerTemplateId;
+      const row=C.store.templates.find(item=>item.type==='sms'&&item.channelId===channel.id&&item.providerTemplateId===sample.providerTemplateId)
+        ||C.store.templates.find(item=>item.id===id);
+      const values={type:'sms',event:sample.event,name:sample.name+'（模拟已审核）',title:'',
+        body:'设备{{1}}'+sample.usage+'为{{2}}'+sample.unit+'，达到阈值{{3}}'+sample.unit+'，触发时间{{4}}。',
+        variables:['1','2','3','4'],variableOrder:eventVariables(sample.event),providerTemplateId:sample.providerTemplateId,
+        channelId:channel.id,attachment:false,updatedAt:now(),operator:operator()};
+      if(row)Object.assign(row,values);
+      else C.store.templates.push({id,...values});
+    }));
+    C.emit();
+    return {ok:true,count:channels.length*samples.length};
+  }
   function openSmsSync(){return C.modal({title:'同步短信模板',width:560,saveText:'开始模拟同步',html:'<p class="wc-note">原型仅模拟读取服务商已审核模板，不调用真实同步接口。失败时保留已有数据，可再次重试。</p>'+C.field('模拟结果',C.select('syncMode','success',[{id:'success',name:'模拟成功'},{id:'fail',name:'模拟失败'}]),true)+'<div data-wc-sync-result role="status" aria-live="polite"></div>',async onSave(form,m){const result=syncSms(text(form,'syncMode'));if(!result.ok){const out=m.el.querySelector('[data-wc-sync-result]');out.className='wc-error';out.textContent=result.reason;return;}m.close();C.render('mcTemplatePage');C.toast('模拟同步完成，已刷新 '+result.count+' 个服务商模板；未调用真实接口');}});}
   C.configsModule={channelState,templateState,renderChannels,renderTemplates,channelColumns,templateColumns,channelReferences,templateReferences,validateChannel,saveChannel,openChannelModal,toggleChannel,deleteChannel,validateRecipient,runTest,openChannelTest,eventOptions,eventVariables,parsedVariables,validateTemplate,saveTemplate,insertVariable,openTemplateModal,deleteTemplate,syncSms,openSmsSync};
   C.register('mcChannelPage',renderChannels);
@@ -31343,7 +32032,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   }
   const batchColumn={key:'processingBatchNo',label:'处理批次号',render:renderProcessingBatch};
   const columns=[{key:'id',label:'触发记录ID',render:value=>`<button class="link-text" type="button" data-wc-trigger="${C.esc(value)}">${C.esc(value)}</button>`},{key:'ruleType',label:'触发规则类型'},{key:'ruleId',label:'触发规则ID'},{key:'ruleName',label:'触发规则名称'},{key:'triggeredAt',label:'触发时间'},{key:'count',label:'触发卡数'},{key:'notificationId',label:'通知记录ID'}];
-  const detailColumns=[{key:'triggerId',label:'触发记录ID'},{key:'ruleType',label:'触发规则类型'},{key:'ruleId',label:'触发规则ID'},{key:'ruleName',label:'触发规则名称'},{key:'triggeredAt',label:'触发时间'},batchColumn,{key:'msisdn',label:'MSISDN'},{key:'iccid',label:'ICCID'},{key:'merchant',label:'所属商户'},{key:'supplier',label:'供应商'},{key:'operator',label:'运营商'},{key:'usageMB',label:'使用量（MB）'},{key:'condition',label:'触发条件'},{key:'action',label:'触发动作'},{key:'actionResult',label:'动作结果'},{key:'notificationId',label:'通知记录ID'}];
+  function triggerUsage(row){
+    const metric=C.monitorMetric(row.ruleType),value=row[metric.usageKey];
+    return value==null||value==='--'?'--':value+' '+metric.unit;
+  }
+  const detailColumns=[{key:'triggerId',label:'触发记录ID'},{key:'ruleType',label:'触发规则类型'},{key:'ruleId',label:'触发规则ID'},{key:'ruleName',label:'触发规则名称'},{key:'triggeredAt',label:'触发时间'},batchColumn,{key:'msisdn',label:'MSISDN'},{key:'iccid',label:'ICCID'},{key:'merchant',label:'所属商户'},{key:'supplier',label:'供应商'},{key:'operator',label:'运营商'},{key:'usage',label:'使用量',render:(value,row)=>C.esc(triggerUsage(row)),export:triggerUsage},{key:'condition',label:'触发条件'},{key:'action',label:'触发动作'},{key:'actionResult',label:'动作结果'},{key:'notificationId',label:'通知记录ID'}];
   function sources(){
     const records=C.store.triggers.map(row=>({...row,processingBatchNo:processingBatchNo(row),count:row.cardIds.length}));
     const details=C.store.triggerDetails.map(row=>({...row,processingBatchNo:processingBatchNo(row)}));
@@ -31408,7 +32101,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   }
   function render(host){
     const s=state[state.tab],f=s.draft,details=state.tab==='details';
-    host.innerHTML=`<div class="chip-page-tabs" role="tablist" aria-label="触发记录页签"><button class="chip-page-tab ${details?'':'active'}" type="button" role="tab" aria-selected="${!details}" tabindex="${details?-1:0}" data-trigger-tab="records">触发记录</button><button class="chip-page-tab ${details?'active':''}" type="button" role="tab" aria-selected="${details}" tabindex="${details?0:-1}" data-trigger-tab="details">触发明细</button></div><div class="query-panel"><div class="filter-wrap">${details?C.field('触发记录ID',C.input('triggerId',f.triggerId||'','placeholder="请输入触发记录ID"')):''}${C.field('触发规则类型',C.select('type',f.type||'',[{id:'',name:'全部'},{id:'流量用量监测',name:'流量用量监测'},{id:'限速策略',name:'限速策略'}],''))}${C.field('触发规则ID/触发规则名称',C.input('keyword',f.keyword||'','placeholder="请输入规则ID或名称"'))}${C.field('触发时间范围','<div id="wc-trigger-range"></div>')}${details?C.field('MSISDN/ICCID',C.input('card',f.card||'','placeholder="请输入MSISDN或ICCID"')):''}<div class="form-actions"><button class="btn search-btn" data-trigger-search>搜索</button><button class="btn secondary" data-trigger-reset>重置</button></div></div></div>${details?'<div class="wc-actions"><button class="btn" data-trigger-export>导出</button></div>':''}${C.grid(filtered(),details?detailColumns:columns,s,details?3250:1550)}`;
+    host.innerHTML=`<div class="chip-page-tabs" role="tablist" aria-label="触发记录页签"><button class="chip-page-tab ${details?'':'active'}" type="button" role="tab" aria-selected="${!details}" tabindex="${details?-1:0}" data-trigger-tab="records">触发记录</button><button class="chip-page-tab ${details?'active':''}" type="button" role="tab" aria-selected="${details}" tabindex="${details?0:-1}" data-trigger-tab="details">触发明细</button></div><div class="query-panel"><div class="filter-wrap">${details?C.field('触发记录ID',C.input('triggerId',f.triggerId||'','placeholder="请输入触发记录ID"')):''}${C.field('触发规则类型',C.select('type',f.type||'',[{id:'',name:'全部'},...C.ruleTypeOptions.map(option=>({id:option.id,name:option.id}))],''))}${C.field('触发规则ID/触发规则名称',C.input('keyword',f.keyword||'','placeholder="请输入规则ID或名称"'))}${C.field('触发时间范围','<div id="wc-trigger-range"></div>')}${details?C.field('MSISDN/ICCID',C.input('card',f.card||'','placeholder="请输入MSISDN或ICCID"')):''}<div class="form-actions"><button class="btn search-btn" data-trigger-search>搜索</button><button class="btn secondary" data-trigger-reset>重置</button></div></div></div>${details?'<div class="wc-actions"><button class="btn" data-trigger-export>导出</button></div>':''}${C.grid(filtered(),details?detailColumns:columns,s,details?3250:1550)}`;
     C.range(host.querySelector('#wc-trigger-range'),'wcTrigger'+state.tab,f);
     host.querySelectorAll('[name]').forEach(input=>{input.addEventListener('input',()=>f[input.name]=input.value);input.addEventListener('change',()=>f[input.name]=input.value);});
     const tabs=Array.from(host.querySelectorAll('[data-trigger-tab]'));tabs.forEach((button,index)=>{button.addEventListener('click',()=>{state.tab=button.dataset.triggerTab;C.render('rcTriggerPage');});button.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?1:(index+(event.key==='ArrowRight'?1:-1)+2)%2;tabs[next].click();document.querySelector(`[data-trigger-tab="${state.tab}"]`)?.focus();});});
@@ -31428,6 +32121,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   const EMPTY={recordId:'',ruleId:'',ruleName:'',status:'',dateStart:'',dateEnd:''};
   const state={draft:{...EMPTY},applied:{...EMPTY},scope:'mine',page:1,pageSize:20,highlightId:''};
   const statusOptions=['发送中','全部成功','部分成功','全部失败'];
+  const popupPreferenceKey='watch.notification.popups.v1';
+  const popupStack=document.createElement('section');
+  popupStack.id='wcNotificationPopups';
+  popupStack.setAttribute('aria-label','消息卡片');
+  const popupAnnouncement=document.createElement('div');
+  popupAnnouncement.className='wc-popup-announcement';
+  popupAnnouncement.setAttribute('role','status');
+  document.body.append(popupStack,popupAnnouncement);
+  let popupsEnabled=true;
+  try{popupsEnabled=localStorage.getItem(popupPreferenceKey)!=='off';}catch{}
   let recordHost=null,topbarOpen=false;
   const esc=C.esc;
   const text=value=>value===null||value===undefined||String(value)===''?'--':String(value);
@@ -31561,6 +32264,69 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     if(typeof window.requestAnimationFrame==='function')window.requestAnimationFrame(locate);else setTimeout(locate,0);
   }
   const bell='<svg class="wc-message-bell-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 21h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  const closeIcon='<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  function popupSwitchMarkup(){
+    return `<label class="wc-popup-switch"><input type="checkbox" role="switch" data-wc-popup-toggle data-wc-message-focus="popup" ${popupsEnabled?'checked':''}><span class="scientific-calculation-status-switch${popupsEnabled?' is-on':''}" aria-hidden="true"></span><span>弹出消息卡片</span></label>`;
+  }
+  function focusMessageBell(){
+    C.topbarHost.querySelector('[data-wc-message-toggle]')?.focus({preventScroll:true});
+  }
+  function setPopupsEnabled(enabled){
+    popupsEnabled=enabled;
+    try{localStorage.setItem(popupPreferenceKey,enabled?'on':'off');}catch{}
+    const restoreFocus=popupStack.contains(document.activeElement);
+    if(!enabled){
+      popupStack.replaceChildren();
+      popupAnnouncement.textContent='';
+    }
+    refreshMessages();
+    if(restoreFocus)focusMessageBell();
+  }
+  function dismissPopup(card){
+    const restoreFocus=card.contains(document.activeElement);
+    card.remove();
+    if(restoreFocus)focusMessageBell();
+  }
+  function latestPopupMessage(task){
+    const timeOf=message=>message.sentAt||task.triggeredAt||'';
+    return task.messages.filter(message=>message.accountId===C.store.currentAccountId).reduce((latest,message)=>{
+      if(!latest)return message;
+      const time=timeOf(message),previous=timeOf(latest);
+      return time>previous||(time===previous&&message.method==='inapp')?message:latest;
+    },null);
+  }
+  function presentNotification(task,preview=false){
+    if(!task||!popupsEnabled||!C.isMine(task)||(!preview&&!C.isUnread(task)))return;
+    const existing=popupStack.firstElementChild;
+    if(existing?.dataset.wcPopupCard===task.id)return existing;
+    const restoreFocus=existing?.contains(document.activeElement);
+    const message=latestPopupMessage(task);
+    const name=message.templateSnapshot?.title||snapshotRuleName(task);
+    const body=message.content?`<p class="wc-popup-message">${esc(message.content)}</p>`:'';
+    const title=preview?'消息卡片预览':'新消息通知';
+    const card=document.createElement('article');
+    card.className='wc-notification-popup';
+    card.dataset.wcPopupCard=task.id;
+    if(preview)card.dataset.preview='';
+    card.setAttribute('aria-label',title);
+    card.innerHTML=`<header class="wc-popup-header"><span class="wc-popup-icon">${bell}</span><strong>${title}</strong><button class="wc-popup-close" type="button" data-wc-popup-close aria-label="关闭此消息卡片">${closeIcon}</button></header>
+      <div class="wc-popup-content"><p class="wc-popup-title" title="${esc(name)}">${esc(name)}</p>${body}</div>
+      <footer class="wc-popup-footer">${popupSwitchMarkup()}<button class="wc-popup-action" type="button" data-wc-popup-open>查看通知</button></footer>`;
+    popupStack.replaceChildren(card);
+    if(restoreFocus)focusMessageBell();
+    if(!preview)popupAnnouncement.textContent='新消息通知，'+name;
+    return card;
+  }
+  popupStack.addEventListener('change',event=>{
+    if(event.target.matches('[data-wc-popup-toggle]'))setPopupsEnabled(event.target.checked);
+  });
+  popupStack.addEventListener('click',event=>{
+    const control=event.target.closest('[data-wc-popup-open],[data-wc-popup-close]');
+    if(!control)return;
+    const card=control.closest('[data-wc-popup-card]');
+    dismissPopup(card);
+    if(control.hasAttribute('data-wc-popup-open'))jumpToRecord(card.dataset.wcPopupCard);
+  });
   function positionPopover(){
     const host=document.getElementById('wcTopbarMessages'),panel=host&&host.querySelector('[data-wc-message-panel]'),button=host&&host.querySelector('[data-wc-message-toggle]');
     if(!panel||!button)return;
@@ -31575,16 +32341,29 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     if(!host)return;
     const mine=sortedTasks().filter(task=>C.isMine(task));
     const unread=mine.filter(task=>C.isUnread(task));
+    const card=popupStack.firstElementChild;
+    if(card){
+      const relevant=card.hasAttribute('data-preview')?mine:unread;
+      if(!relevant.some(task=>task.id===card.dataset.wcPopupCard))dismissPopup(card);
+    }
     const active=document.activeElement;
     const focusRole=active&&host.contains(active)?active.getAttribute('data-wc-message-focus'):'';
     host.classList.add('wc-topbar-messages');
     host.innerHTML='<button class="wc-message-toggle '+(unread.length?'wc-message-has-unread':'')+'" type="button" data-wc-message-toggle data-wc-message-focus="toggle" aria-expanded="'+topbarOpen+'" aria-controls="wcNotificationMessagePanel" aria-label="消息通知'+(unread.length?'，'+unread.length+'条未查看':'，暂无未查看消息')+'">'+bell+(unread.length?'<span class="wc-message-badge" aria-hidden="true">'+(unread.length>99?'99+':unread.length)+'</span>':'')+'</button>'+
-      (topbarOpen?'<section class="wc-message-panel" id="wcNotificationMessagePanel" data-wc-message-panel role="region" aria-label="消息列表"><div class="wc-message-panel-heading"><strong>消息通知</strong><button type="button" class="wc-text-button" data-wc-message-read-all data-wc-message-focus="readall" '+(!unread.length?'disabled':'')+'>全部已读</button></div><p class="wc-message-reading-note">已读仅表示已查看，发送结果独立记录。</p><div class="wc-message-list">'+(mine.length?mine.map(task=>{
+      (topbarOpen?'<section class="wc-message-panel" id="wcNotificationMessagePanel" data-wc-message-panel role="region" aria-label="消息列表"><div class="wc-message-panel-heading"><strong>消息通知</strong><button type="button" class="wc-text-button" data-wc-message-read-all data-wc-message-focus="readall" '+(!unread.length?'disabled':'')+'>全部已读</button></div><div class="wc-message-popup-settings">'+popupSwitchMarkup()+'<button type="button" class="wc-text-button" data-wc-popup-preview '+(!popupsEnabled||!mine.length?'disabled':'')+'>预览卡片</button></div><p class="wc-message-reading-note">已读仅表示已查看，发送结果独立记录。</p><div class="wc-message-list">'+(mine.length?mine.map(task=>{
         const counts=summary(task),isUnread=C.isUnread(task);
         return '<button type="button" class="wc-message-item '+(isUnread?'is-unread':'')+'" data-wc-message-id="'+esc(task.id)+'" data-wc-message-focus="'+esc(task.id)+'"><span class="wc-message-item-title">'+esc('规则通知：'+snapshotRuleName(task))+'</span><span class="wc-message-item-time">'+esc(text(task.triggeredAt))+'</span><span class="wc-message-item-summary">'+esc('共'+counts.total+'条通知消息，'+counts.status)+'</span><span class="wc-message-item-read">'+(isUnread?'未查看':'已查看')+'</span></button>';
       }).join(''):'<p class="wc-message-empty">暂无与我相关的消息</p>')+'</div></section>':'');
     host.querySelector('[data-wc-message-toggle]').addEventListener('click',()=>{topbarOpen=!topbarOpen;refreshMessages();});
     host.querySelectorAll('[data-wc-message-id]').forEach(button=>button.addEventListener('click',()=>jumpToRecord(button.getAttribute('data-wc-message-id'))));
+    host.querySelector('[data-wc-popup-toggle]')?.addEventListener('change',event=>setPopupsEnabled(event.target.checked));
+    host.querySelector('[data-wc-popup-preview]')?.addEventListener('click',()=>{
+      const card=presentNotification(C.store.notifications.find(C.isMine),true);
+      if(card){
+        closeMessages(true);
+        card.querySelector('[data-wc-popup-open]').focus({preventScroll:true});
+      }
+    });
     const readAll=host.querySelector('[data-wc-message-read-all]');
     if(readAll)readAll.addEventListener('click',()=>{mine.filter(task=>C.isUnread(task)).forEach(task=>C.markViewed(task.id));syncReadMarkers();refreshMessages();const toggle=host.querySelector('[data-wc-message-toggle]');if(toggle)toggle.focus({preventScroll:true});});
     positionPopover();
@@ -31618,10 +32397,37 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     .wc-message-item.is-unread{background:#f4f9ff;}.wc-message-item:hover{background:#eaf4ff;}.wc-message-item-title{grid-column:1 / -1;font-weight:600;overflow-wrap:anywhere;}.wc-message-item-time{grid-column:1 / -1;color:#8290a4;font-size:12px;}.wc-message-item-summary{color:#586679;font-size:12px;overflow-wrap:anywhere;}.wc-message-item-read{align-self:end;white-space:nowrap;color:#7c8797;font-size:12px;}.wc-message-item.is-unread .wc-message-item-read{color:#1687e8;}.wc-message-empty{padding:28px 16px;text-align:center;color:#8290a4;}
     .wc-message-panel .wc-text-button{border:0;background:transparent;color:var(--blue,#1687e8);padding:0;cursor:pointer;font:inherit;}.wc-message-panel .wc-text-button:disabled{color:#a0aabb;cursor:default;}
     .wc-topbar-messages button:focus-visible{outline:2px solid #94c5ff;outline-offset:2px;}.wc-message-item:focus-visible{outline-offset:-3px;}
+    .wc-message-popup-settings{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 16px;border-bottom:1px solid var(--line-soft);flex:0 0 auto}
+    .wc-message-popup-settings .wc-text-button{min-height:28px;color:#1d5f99;font-size:12px;white-space:nowrap}
+    .wc-message-popup-settings .wc-text-button:disabled{color:#667085}
+    .wc-popup-switch{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:28px;color:#46566b;font-size:12px;cursor:pointer}
+    .wc-popup-switch input,.wc-popup-announcement{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .wc-popup-switch input:focus-visible+.scientific-calculation-status-switch{outline:2px solid var(--blue);outline-offset:2px}
+    .wc-popup-switch .scientific-calculation-status-switch{width:34px;height:19px;flex:none}
+    .wc-popup-switch .scientific-calculation-status-switch::after{width:13px;height:13px}
+    .wc-popup-switch .scientific-calculation-status-switch.is-on::after{transform:translateX(15px)}
+    #wcNotificationPopups{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:75;width:min(382px,calc(100% - 16px));max-height:calc(100dvh - 88px);padding:10px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;pointer-events:none}
+    #wcNotificationPopups:empty{display:none}
+    .wc-notification-popup{overflow:hidden;border:1px solid #dce5ef;border-radius:var(--radius);background:var(--panel);color:var(--ink);box-shadow:0 5px 18px rgba(31,54,85,.14);pointer-events:auto;animation:wc-popup-enter .23s cubic-bezier(.2,.7,.25,1) both}
+    .wc-popup-header{display:flex;align-items:center;gap:9px;padding:11px 14px 0;font-size:13px}
+    .wc-popup-icon{display:grid;place-items:center;width:29px;height:29px;border-radius:6px;background:var(--blue-soft);color:#1d5f99}
+    .wc-popup-icon .wc-message-bell-icon{width:17px;height:17px}
+    .wc-popup-close{margin-left:auto;width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:4px;background:transparent;color:#526276;cursor:pointer}
+    .wc-popup-close svg{width:16px;height:16px}
+    .wc-popup-close:hover{background:#eff4f9;color:var(--ink)}
+    .wc-popup-content{padding:9px 14px 12px}
+    .wc-popup-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;margin:0;font-size:14px;font-weight:600;line-height:1.45}
+    .wc-popup-message{max-height:min(156px,28dvh);margin:5px 0 0;overflow:auto;overscroll-behavior:contain;white-space:pre-wrap;overflow-wrap:anywhere;color:#38485b;font-size:13px;line-height:1.6}
+    .wc-popup-footer{display:flex;justify-content:space-between;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 14px;border-top:1px solid var(--line-soft);background:#f8fafc}
+    .wc-popup-action{min-height:28px;padding:0 7px;border:0;border-radius:4px;background:transparent;color:#1d5f99;font:inherit;font-size:12px;font-weight:500;white-space:nowrap;cursor:pointer}
+    .wc-popup-action:hover{background:var(--blue-soft);text-decoration:underline;text-underline-offset:2px}
+    .wc-notification-popup button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+    @keyframes wc-popup-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
     @keyframes wc-message-bell{0%,40%,100%{transform:rotate(0)}8%{transform:rotate(-13deg)}16%{transform:rotate(11deg)}24%{transform:rotate(-8deg)}32%{transform:rotate(5deg)}}
-    @media(prefers-reduced-motion:reduce){.wc-message-has-unread .wc-message-bell-icon{animation:none;}}
+    @media(prefers-reduced-motion:reduce){.wc-message-has-unread .wc-message-bell-icon,.wc-notification-popup{animation:none;}}
   `;
   document.head.appendChild(style);
+  C.presentNotification=presentNotification;
   C.refreshMessages=refreshMessages;
   C.recordsModule={render,openRecord,jumpToRecord,filteredRecords,detailRows,detailColumns,recordColumns,refreshMessages,getState:()=>state};
   C.register('mcRecordPage',render);
